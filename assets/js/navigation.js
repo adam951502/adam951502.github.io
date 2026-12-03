@@ -19,14 +19,6 @@ export function createNavigationController({ prefersReducedMotion, closeLanguage
     })
     .filter(Boolean);
 
-  function smoothScrollTo(target) {
-    if (!target) return;
-    target.scrollIntoView({
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-      block: "start"
-    });
-  }
-
   function highlightSection() {
     const scrollPosition = window.scrollY + 180;
     let activeLink = null;
@@ -53,25 +45,10 @@ export function createNavigationController({ prefersReducedMotion, closeLanguage
 
   function bind() {
     navLinks.forEach((link) => {
-      link.addEventListener("click", (event) => {
-        const href = link.getAttribute("href") || "";
-        if (!href.startsWith("#")) {
-          closeMobileMenu();
-          return;
-        }
-
-        event.preventDefault();
-        const target = document.querySelector(href);
-        closeMobileMenu();
-        smoothScrollTo(target);
-      });
+      link.addEventListener("click", () => closeMobileMenu());
     });
 
-    brandLink?.addEventListener("click", (event) => {
-      event.preventDefault();
-      closeMobileMenu();
-      smoothScrollTo(document.querySelector("#hero"));
-    });
+    brandLink?.addEventListener("click", () => closeMobileMenu());
 
     backToTop?.addEventListener("click", () => {
       window.scrollTo({

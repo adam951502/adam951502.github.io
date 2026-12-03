@@ -1,3 +1,23 @@
+const featuredProjects = ["production-copilot", "chatbot", "mcp-graphdb"];
+
+export function sortProjects(items) {
+  return [...items].sort((left, right) => {
+    const leftRank = featuredProjects.indexOf(left.id);
+    const rightRank = featuredProjects.indexOf(right.id);
+    const featuredOrder = (leftRank < 0 ? featuredProjects.length : leftRank)
+      - (rightRank < 0 ? featuredProjects.length : rightRank);
+    if (featuredOrder !== 0) return featuredOrder;
+
+    const endDateOrder = String(right.sortEnd || "").localeCompare(String(left.sortEnd || ""));
+    if (endDateOrder !== 0) return endDateOrder;
+    const updatedDateOrder = String(right.sortUpdated || right.sortStart || "").localeCompare(
+      String(left.sortUpdated || left.sortStart || "")
+    );
+    if (updatedDateOrder !== 0) return updatedDateOrder;
+    return String(right.sortStart || "").localeCompare(String(left.sortStart || ""));
+  });
+}
+
 export function createDataStore(dataPaths) {
   const dataCache = {};
   let experienceData = [];
@@ -38,15 +58,7 @@ export function createDataStore(dataPaths) {
 
   async function loadAllData() {
     experienceData = await loadData("experience");
-    projectsData = [...(await loadProjects())].sort((left, right) => {
-      const endDateOrder = String(right.sortEnd || "").localeCompare(String(left.sortEnd || ""));
-      if (endDateOrder !== 0) return endDateOrder;
-      const updatedDateOrder = String(right.sortUpdated || right.sortStart || "").localeCompare(
-        String(left.sortUpdated || left.sortStart || "")
-      );
-      if (updatedDateOrder !== 0) return updatedDateOrder;
-      return String(right.sortStart || "").localeCompare(String(left.sortStart || ""));
-    });
+    projectsData = sortProjects(await loadProjects());
   }
 
   function ensureData() {
