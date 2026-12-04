@@ -56,7 +56,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261204-mobile-navigation">
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261204-footer-version">
   <!-- No-JS visibility fallback -->
   <noscript><style>.reveal,.reveal-target{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -3542,13 +3542,13 @@
   <button id="backToTop" class="btn ghost to-top" type="button" aria-label="Back to top" hidden>
     <i class="ri-arrow-up-line" aria-hidden="true"></i>
   </button>
-  <footer class="footer">
+  <footer class="footer" id="footer">
     <div class="footer-main">
       <div class="footer-brand">
         <span class="footer-mark" aria-hidden="true">AT</span>
         <div>
           <p class="footer-name">Adam Tang</p>
-          <p class="footer-tagline" data-i18n="footer.tagline">AI, data, and software products built for real-world use.</p>
+          <p class="footer-tagline" data-i18n="footer.tagline">Applied AI, data &amp; software</p>
         </div>
       </div>
 
@@ -3572,10 +3572,14 @@
         <a href="assets/resume/CV_Adam_US_20260730.pdf" target="_blank" rel="noopener" download><i class="ri-download-line" aria-hidden="true"></i><span data-i18n="footer.resumeUs">US resume</span></a>
         <a href="assets/resume/CV_Adam_EU_20260730.pdf" target="_blank" rel="noopener" download><i class="ri-download-line" aria-hidden="true"></i><span data-i18n="footer.resumeEu">EU CV</span></a>
       </div>
-      <p><span data-i18n="footer.copyright">© 2026 Adam Tang.</span> <span data-i18n="footer.rights">All rights reserved.</span></p>
+      <div class="footer-meta">
+        <p class="footer-copyright"><span data-i18n="footer.copyright">© 2026 Adam Tang.</span> <span data-i18n="footer.rights">All rights reserved.</span></p>
+        <a class="footer-version" hidden><span data-i18n="footer.version">Version</span> <code></code></a>
+      </div>
     </div>
   </footer>
 
+  <script type="module" src="./assets/js/site-version.js"></script>
   <script src="./assets/js/script.js?v=20260805-certification-continuous-loop-2"></script>
 </body>
 </html>

@@ -65,6 +65,11 @@ const browser = await chromium.launch({
 });
 
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const deployedRevision = "abcdef0123456789abcdef0123456789abcdef01";
+await page.route("**/assets/data/site-version.txt", route => route.fulfill({
+  contentType: "text/plain",
+  body: deployedRevision
+}));
 const pageErrors = [];
 const consoleErrors = [];
 page.on("pageerror", (error) => pageErrors.push(error.message));
@@ -487,11 +492,51 @@ try {
   const menuFocusRestored = await page.evaluate(() => document.activeElement === document.querySelector(".mobile-menu-toggle"));
   if (!menuFocusRestored) throw new Error("Mobile menu did not restore focus after Escape");
 
+  const version = page.locator(".footer-version");
+  await version.waitFor({ state: "visible" });
+  if (await version.getAttribute("href") !== `https://github.com/adam951502/adam951502.github.io/commit/${deployedRevision}`) {
+    throw new Error("Footer version does not link to the deployed commit");
+  }
+  if (await version.locator("code").textContent() !== deployedRevision.slice(0, 7)) {
+    throw new Error("Footer does not show the short deployed revision");
+  }
+
+  for (const language of ["en", "zh"]) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.click(`.lang-quick-option[data-lang="${language}"]`);
+    const label = language === "en" ? "Version" : "版本";
+    await page.waitForFunction(expected => document.querySelector('[data-i18n="footer.version"]').textContent === expected, label);
+
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      const layout = await page.evaluate(() => {
+        const footer = document.getElementById("footer");
+        const labels = footer.querySelectorAll(".footer-tagline, .footer-nav a span, .footer-resumes a span, .footer-copyright, .footer-version code");
+        const wrapping = [...labels].some(label => {
+          const range = document.createRange();
+          range.selectNodeContents(label);
+          const lines = [...range.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.top));
+          return Math.max(...lines) - Math.min(...lines) > 3;
+        });
+        const resumes = footer.querySelector(".footer-resumes").getBoundingClientRect();
+        const meta = footer.querySelector(".footer-meta").getBoundingClientRect();
+        return {
+          wrapping,
+          overflow: footer.scrollWidth > footer.clientWidth,
+          alignmentOffset: Math.abs((resumes.top + resumes.bottom) - (meta.top + meta.bottom)) / 2
+        };
+      });
+      if (layout.wrapping || layout.overflow || (width === 1280 && layout.alignmentOffset > 1)) {
+        throw new Error(`Footer lines are misaligned at ${width}px in ${language}: ${JSON.stringify(layout)}`);
+      }
+    }
+  }
+
   if (pageErrors.length) throw new Error(`Browser page errors:\n${pageErrors.join("\n")}`);
   if (consoleErrors.length) throw new Error(`Browser console errors:\n${consoleErrors.join("\n")}`);
 
   console.log(
-    `Runtime smoke passed: ${initial.projects} projects, ${initial.experiences} experience entries, affiliation marquee rightward/reduced-motion-safe, skill icons contained at desktop/mobile, expanded project clear of sticky navbar, persisted theme and language, mobile menu focus, no browser errors.`
+    `Runtime smoke passed: ${initial.projects} projects, ${initial.experiences} experience entries, affiliation marquee rightward/reduced-motion-safe, skill icons contained at desktop/mobile, expanded project clear of sticky navbar, persisted theme and language, mobile menu focus, bilingual footer alignment and version, no browser errors.`
   );
 } finally {
   await browser.close();
