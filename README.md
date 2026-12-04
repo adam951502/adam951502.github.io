@@ -32,6 +32,16 @@ npm run validate
 
 GitHub Actions runs the same validation automatically for pull requests and pushes to `main`.
 
+## Website versions
+
+The portfolio footer shows the release version from `package.json` as plain text. Choose the bump that reflects the largest change in each portfolio release.
+
+- **Patch** for fixes, small layout or copy changes, and minor content corrections.
+- **Minor** for a new feature, major case study, or section. This resets the patch number to zero.
+- **Major** for a substantial redesign or a breaking change to navigation or URLs. This resets the minor and patch numbers to zero.
+
+Run `npm version patch --no-git-tag-version` (substitute `minor` or `major` as appropriate), then run `npm run build:content`. Commit the package files and regenerated homepage together. Validation checks that the published HTML matches the package version.
+
 ## License
 
 MIT

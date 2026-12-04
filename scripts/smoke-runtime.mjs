@@ -65,11 +65,6 @@ const browser = await chromium.launch({
 });
 
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-const deployedRevision = "abcdef0123456789abcdef0123456789abcdef01";
-await page.route("**/assets/data/site-version.txt", route => route.fulfill({
-  contentType: "text/plain",
-  body: deployedRevision
-}));
 const pageErrors = [];
 const consoleErrors = [];
 page.on("pageerror", (error) => pageErrors.push(error.message));
@@ -494,11 +489,12 @@ try {
 
   const version = page.locator(".footer-version");
   await version.waitFor({ state: "visible" });
-  if (await version.getAttribute("href") !== `https://github.com/adam951502/adam951502.github.io/commit/${deployedRevision}`) {
-    throw new Error("Footer version does not link to the deployed commit");
+  const release = JSON.parse(fs.readFileSync(path.join(repoRoot, "package.json"), "utf8")).version;
+  if (await version.locator("code").textContent() !== `v${release}`) {
+    throw new Error("Footer version does not match the portfolio release");
   }
-  if (await version.locator("code").textContent() !== deployedRevision.slice(0, 7)) {
-    throw new Error("Footer does not show the short deployed revision");
+  if (await version.evaluate(badge => badge.closest("a") !== null)) {
+    throw new Error("Footer version must be plain text");
   }
 
   for (const language of ["en", "zh"]) {

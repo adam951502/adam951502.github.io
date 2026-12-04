@@ -38,6 +38,11 @@ function parseTranslatedList(markup, label) {
   return matches.map((match) => match[1].replace(/<[^>]*>/g, "").trim());
 }
 
+const { version } = readJson(path.join(repoRoot, "package.json"));
+if (typeof version !== "string" || !/^(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}$/.test(version)) {
+  throw new Error("package.json must specify a MAJOR.MINOR.PATCH site version.");
+}
+
 const translations = readJson(path.join(repoRoot, "assets", "i18n", "en.json"));
 const translate = (key, fallback = "") => translations[key] || fallback;
 const experience = readJson(path.join(dataRoot, "experience.json"));
@@ -263,7 +268,11 @@ function buildIndex(currentHtml) {
     endMarker: PROJECTS_END,
     generated: sortProjects(projects).map(renderProject).join("\n")
   });
-  return html;
+  const versionBadge = /<code id="site-version">[^<]*<\/code>/g;
+  if (Array.from(html.matchAll(versionBadge)).length !== 1) {
+    throw new Error("Expected one site version in the footer.");
+  }
+  return html.replace(versionBadge, `<code id="site-version">v${version}</code>`);
 }
 
 function buildRuntime(currentRuntime) {
@@ -284,7 +293,7 @@ const currentBundle = fs.existsSync(bundlePath) ? fs.readFileSync(bundlePath, "u
 
 if (checkOnly) {
   const stale = [];
-  if (currentIndex !== expectedIndex) stale.push("index.html generated Experience/Projects fallback");
+  if (currentIndex !== expectedIndex) stale.push("index.html generated Experience, Projects, or footer version");
   if (currentRuntime !== expectedRuntime) stale.push("assets/js/script.js project bundle path");
   if (currentBundle !== expectedBundle) stale.push("assets/data/projects.bundle.json");
   if (stale.length) {
