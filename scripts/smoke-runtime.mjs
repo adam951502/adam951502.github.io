@@ -565,7 +565,7 @@ try {
     await sectionPage.waitForFunction(expected => {
       const role = document.querySelector("#experienceList .experience-step:first-child h3")?.textContent;
       return document.documentElement.lang === expected
-        && role?.includes(expected === "zh-Hant" ? "獨立 AI 與軟體工程師" : "Freelance AI");
+        && role?.includes(expected === "zh-Hant" ? "獨立 AI 與軟體工程師" : "Independent AI");
     }, language);
     await sectionPage.evaluate(() => new Promise(resolve => {
       requestAnimationFrame(() => requestAnimationFrame(resolve));
