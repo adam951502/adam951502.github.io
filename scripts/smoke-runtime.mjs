@@ -323,20 +323,51 @@ try {
   if (mobileExperienceSpan.display === "none") throw new Error("Experience career span is hidden on mobile");
   if (mobileExperienceSpan.right > mobileExperienceSpan.viewport + 1) throw new Error("Experience career span escapes the mobile viewport");
 
-  const mobileQuickLang = await page.evaluate(() => {
-    const pill = document.querySelector(".mobile-lang-pill");
-    const buttons = Array.from(document.querySelectorAll(".lang-quick-option"));
-    const rect = pill?.getBoundingClientRect();
-    return { display: pill ? getComputedStyle(pill).display : "none", count: buttons.length, right: rect?.right || 0, top: rect?.top || 0, viewport: window.innerWidth };
-  });
-  if (mobileQuickLang.display === "none" || mobileQuickLang.count !== 2) throw new Error("Fixed mobile language pill is missing");
-  if (mobileQuickLang.right > mobileQuickLang.viewport + 1 || mobileQuickLang.top < 0) throw new Error("Mobile language pill escapes viewport");
+  for (const viewport of [{ width: 320, height: 650 }, { width: 390, height: 844 }, { width: 667, height: 320 }]) {
+    await page.setViewportSize(viewport);
+    await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+    await page.waitForFunction(() => window.scrollY > 1000);
+
+    const controls = await page.evaluate(() => {
+      const header = document.querySelector(".site-header");
+      const language = header.querySelector(".mobile-lang-pill").getBoundingClientRect();
+      const menu = header.querySelector(".mobile-menu-toggle").getBoundingClientRect();
+      const brand = header.querySelector(".brand").getBoundingClientRect();
+      return {
+        contained: language.left >= brand.right && language.right <= menu.left && menu.right <= window.innerWidth,
+        pinned: menu.top >= 0 && menu.bottom <= 120 && language.top >= 0 && language.bottom <= 120,
+        count: header.querySelectorAll(".lang-quick-option").length
+      };
+    });
+    if (!controls.pinned || !controls.contained || controls.count !== 2) {
+      throw new Error(`Mobile language switch or Menu is obstructed after scrolling at ${viewport.width}px`);
+    }
+
+    await page.click(".mobile-menu-toggle");
+    const menuBottom = await page.locator(".site-header").evaluate(header => header.getBoundingClientRect().bottom);
+    if (menuBottom > viewport.height) throw new Error(`Open menu runs past the viewport at ${viewport.width}px`);
+    await page.keyboard.press("Escape");
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.click('.lang-quick-option[data-lang="zh"]');
   await page.waitForFunction(() => document.documentElement.lang === "zh-Hant");
   const quickZhJourney = await page.locator('.journey-heading [data-i18n="journey.eyebrow"]').textContent();
   if (quickZhJourney?.trim() !== "我的旅程") throw new Error(`Mobile quick language switch did not translate journey: ${quickZhJourney}`);
   await page.click('.lang-quick-option[data-lang="en"]');
   await page.waitForFunction(() => document.documentElement.lang === "en");
+  await page.click(".mobile-menu-toggle");
+  await page.click('.site-nav a[href="#projects"]');
+  await page.waitForURL(url => url.hash === "#projects", { timeout: 5000 });
+  await page.waitForFunction(() => {
+    const header = document.querySelector(".site-header");
+    const heading = document.querySelector("#projects h2").getBoundingClientRect();
+    return document.activeElement.id === "projects"
+      && header.querySelector(".mobile-menu-toggle").getAttribute("aria-expanded") === "false"
+      && header.querySelector('[aria-current="location"]')?.hash === "#projects"
+      && heading.top >= header.getBoundingClientRect().bottom
+      && heading.bottom < window.innerHeight;
+  });
   for (const step of mobileExperienceTimeline.steps) {
     if (Math.abs(step.dotCenter - mobileExperienceTimeline.axisX) > 1.5) {
       throw new Error(`Experience step ${step.index + 1} dot is not aligned to the mobile left axis`);
@@ -392,6 +423,9 @@ try {
     };
   });
 
+  if (await firstProject.getAttribute("data-project-id") !== "production-copilot") {
+    throw new Error("The Production Planning Copilot should lead the project grid");
+  }
   if (!expandedProject.valid) throw new Error("Project case-study or sticky header element is missing");
   if (!expandedProject.open) throw new Error("First project did not enter the open state");
   if (expandedProject.display === "none" || expandedProject.visibility === "hidden") {
@@ -413,6 +447,8 @@ try {
   await page.click('.lang-option[data-lang="zh"]');
   await page.waitForFunction(() => document.documentElement.lang === "zh-Hant");
   await page.waitForFunction(() => document.querySelectorAll("#projectGrid .reveal-target").length === 25);
+
+  await page.waitForFunction(() => document.querySelector('[data-project-id="production-copilot"]')?.open);
 
   const translatedTitle = await page.locator("#projectGrid [data-project-id] h3").first().textContent();
   if (!translatedTitle?.trim()) throw new Error("Translated project title is empty after switching to zh");

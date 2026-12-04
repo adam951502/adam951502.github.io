@@ -162,6 +162,7 @@ export function createI18nController({ onApply = async () => {}, i18nBasePath = 
       button.addEventListener("click", async () => {
         await applyTranslations(button.dataset.lang || fallbackLang);
         closeMenu();
+        languageToggle?.focus();
       });
     });
 

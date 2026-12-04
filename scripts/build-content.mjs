@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { sortProjects } from "../assets/js/data.js";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
@@ -42,18 +43,6 @@ const translate = (key, fallback = "") => translations[key] || fallback;
 const experience = readJson(path.join(dataRoot, "experience.json"));
 const manifest = readJson(path.join(dataRoot, "projects.json"));
 const projects = manifest.projectFiles.map((projectFile) => readJson(path.join(dataRoot, projectFile)));
-
-function sortProjects(items) {
-  return [...items].sort((left, right) => {
-    const endDateOrder = String(right.sortEnd || "").localeCompare(String(left.sortEnd || ""));
-    if (endDateOrder !== 0) return endDateOrder;
-    const updatedDateOrder = String(right.sortUpdated || right.sortStart || "").localeCompare(
-      String(left.sortUpdated || left.sortStart || "")
-    );
-    if (updatedDateOrder !== 0) return updatedDateOrder;
-    return String(right.sortStart || "").localeCompare(String(left.sortStart || ""));
-  });
-}
 
 function getTimelinePeriod(value = "") {
   return String(value).split("|")[0].trim();

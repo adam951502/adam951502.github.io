@@ -28,6 +28,7 @@ export function createProjectsController({ filterButtons, getCurrentLang, regist
     const container = document.getElementById("projectGrid");
     if (!container) return;
 
+    const openProjectIds = new Set(projectCards.filter((card) => card.open).map((card) => card.dataset.projectId));
     container.innerHTML = "";
     projectCards = [];
 
@@ -199,6 +200,7 @@ export function createProjectsController({ filterButtons, getCurrentLang, regist
 
       caseBody.append(meta, narrativeGrid, architectureSection, evidenceGrid);
       card.append(summary, caseBody);
+      card.open = openProjectIds.has(project.id);
       container.appendChild(card);
       projectCards.push(card);
     });
