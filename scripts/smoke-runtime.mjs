@@ -510,7 +510,8 @@ try {
     throw new Error("Portfolio theme did not persist after reload");
   }
 
-  await page.click('.desktop-language-switch .language-option[data-lang="en"]');
+  const englishButton = await page.locator('.desktop-language-switch .language-option[data-lang="en"]').boundingBox();
+  await page.mouse.click(englishButton.x + englishButton.width / 2, englishButton.y + englishButton.height / 2);
   await page.waitForFunction(() => document.documentElement.lang === "en");
   await waitForProjectsHeading();
   await page.click(".theme-toggle");
