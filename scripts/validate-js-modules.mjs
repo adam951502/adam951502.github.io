@@ -12,6 +12,7 @@ const expectedModules = [
   "navigation.js",
   "projects.js",
   "script.js",
+  "site-version.js",
   "shared.js",
   "theme.js"
 ];
