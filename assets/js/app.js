@@ -1,7 +1,7 @@
 import { createCarouselController } from "./carousel.js";
 import { createDataStore } from "./data.js";
 import { renderExperience } from "./experience.js";
-import { createI18nController } from "./i18n.js?v=1.0.7";
+import { createI18nController } from "./i18n.js?v=1.0.9";
 import { createNavigationController } from "./navigation.js?v=1.0.7";
 import { createProjectsController } from "./projects.js";
 import { createRevealController } from "./shared.js";

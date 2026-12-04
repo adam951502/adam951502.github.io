@@ -6,10 +6,11 @@ export function createI18nController({ onApply = async () => {}, beforeSwitch, i
   const langStorageKey = "site-lang";
   const translationsCache = {};
 
-  const languageOptions = document.querySelectorAll(".language-option");
+  const languageSwitches = document.querySelectorAll(".language-switch");
   let latestRequest = 0;
 
   let currentLang = detectLanguage();
+  let requestedLang = currentLang;
   let currentTranslate = (key) => key;
 
   function detectLanguage() {
@@ -34,6 +35,7 @@ export function createI18nController({ onApply = async () => {}, beforeSwitch, i
   async function applyTranslations(lang = currentLang, { interactive = false } = {}) {
     const request = ++latestRequest;
     const resolvedLang = availableLangs.includes(lang) ? lang : fallbackLang;
+    requestedLang = resolvedLang;
     const primary = (await loadTranslations(resolvedLang)) || {};
     const fallbackDict = resolvedLang === fallbackLang ? primary : (await loadTranslations(fallbackLang)) || {};
     if (request !== latestRequest) return false;
@@ -64,8 +66,8 @@ export function createI18nController({ onApply = async () => {}, beforeSwitch, i
       if (value) element.setAttribute("aria-label", value);
     });
 
-    languageOptions.forEach((option) => {
-      option.setAttribute("aria-pressed", String(option.dataset.lang === currentLang));
+    languageSwitches.forEach((button) => {
+      button.setAttribute("aria-checked", String(currentLang === "zh"));
     });
 
     await onApply({ lang: currentLang, translate: translateFn });
@@ -75,9 +77,9 @@ export function createI18nController({ onApply = async () => {}, beforeSwitch, i
   }
 
   function bind() {
-    languageOptions.forEach((button) => {
+    languageSwitches.forEach((button) => {
       button.addEventListener("click", () => {
-        void applyTranslations(button.dataset.lang, { interactive: true });
+        void applyTranslations(requestedLang === "en" ? "zh" : "en", { interactive: true });
       });
     });
   }
