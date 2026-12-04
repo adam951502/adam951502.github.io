@@ -443,17 +443,17 @@ try {
   await page.click(".theme-toggle");
   await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
 
-  const projectsNav = page.locator('.site-nav a[href="#projects"]');
   const waitForProjectsHeading = () => page.waitForFunction(() => {
     const header = document.querySelector(".site-header").getBoundingClientRect();
     const heading = document.querySelector("#projects h2").getBoundingClientRect();
     return heading.top >= header.bottom && heading.bottom < window.innerHeight;
   });
-  await projectsNav.click();
+  await page.evaluate(() => document.getElementById("projects").scrollIntoView({ behavior: "instant" }));
   await waitForProjectsHeading();
 
+  const headingBeforeSwitch = await page.locator("#projects h2").boundingBox();
   const chineseButton = page.locator('.desktop-language-switch .language-option[data-lang="zh"]');
-  await chineseButton.focus();
+  await chineseButton.evaluate(button => button.focus({ preventScroll: true }));
   await page.keyboard.press("Space");
   await page.waitForFunction(() => document.documentElement.lang === "zh-Hant");
   await page.waitForFunction(() => document.querySelectorAll("#projectGrid .reveal-target").length === 23);
@@ -461,6 +461,10 @@ try {
   await page.waitForFunction(() => document.querySelector('[data-project-id="production-copilot"]')?.open);
 
   await waitForProjectsHeading();
+  const headingAfterSwitch = await page.locator("#projects h2").boundingBox();
+  if (Math.abs(headingBeforeSwitch.y - headingAfterSwitch.y) > 64) {
+    throw new Error(`Desktop language switch moved the Projects heading from ${headingBeforeSwitch.y} to ${headingAfterSwitch.y}`);
+  }
   if (await chineseButton.getAttribute("aria-pressed") !== "true") {
     throw new Error("Desktop language switch does not indicate the selected language");
   }
