@@ -557,10 +557,19 @@ try {
   await sectionPage.addInitScript(() => {
     if (!localStorage.getItem("site-lang")) localStorage.setItem("site-lang", "zh");
   });
-  await sectionPage.goto(`http://127.0.0.1:${port}/#projects`, { waitUntil: "networkidle" });
+  const testOrigin = `http://127.0.0.1:${port}`;
+  await sectionPage.route(url => url.origin !== testOrigin, route => route.abort());
+  await sectionPage.goto(`${testOrigin}/#projects`, { waitUntil: "domcontentloaded" });
   await sectionPage.evaluate(() => document.fonts.ready.then(() => undefined));
   const readProjectsHeadingTop = async (language) => {
-    await sectionPage.waitForFunction(expected => document.documentElement.lang === expected, language);
+    await sectionPage.waitForFunction(expected => {
+      const role = document.querySelector("#experienceList .experience-step:first-child h3")?.textContent;
+      return document.documentElement.lang === expected
+        && role?.includes(expected === "zh-Hant" ? "獨立 AI 與軟體工程師" : "Freelance AI");
+    }, language);
+    await sectionPage.evaluate(() => new Promise(resolve => {
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    }));
     const position = await sectionPage.evaluate(() => {
       const heading = document.querySelector("#projects h2").getBoundingClientRect();
       const header = document.querySelector(".site-header").getBoundingClientRect();
@@ -576,7 +585,6 @@ try {
     const button = sectionPage.locator(`.desktop-language-switch .language-option[data-lang="${language}"]`);
     await button.evaluate(option => option.focus({ preventScroll: true }));
     await sectionPage.keyboard.press("Space");
-    await sectionPage.waitForLoadState("networkidle");
     const headingTop = await readProjectsHeadingTop(language === "zh" ? "zh-Hant" : "en");
     if (Math.abs(initialHeadingTop - headingTop) > 64) {
       throw new Error(`Desktop language switch moved the Projects heading from ${initialHeadingTop} to ${headingTop}`);
