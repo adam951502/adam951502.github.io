@@ -443,15 +443,6 @@ try {
   await page.click(".theme-toggle");
   await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
 
-  const waitForProjectsHeading = () => page.waitForFunction(() => {
-    const header = document.querySelector(".site-header").getBoundingClientRect();
-    const heading = document.querySelector("#projects h2").getBoundingClientRect();
-    return heading.top >= header.bottom && heading.bottom < window.innerHeight;
-  });
-  await page.evaluate(() => document.getElementById("projects").scrollIntoView({ behavior: "instant" }));
-  await waitForProjectsHeading();
-
-  const headingBeforeSwitch = await page.locator("#projects h2").boundingBox();
   const chineseButton = page.locator('.desktop-language-switch .language-option[data-lang="zh"]');
   await chineseButton.evaluate(button => button.focus({ preventScroll: true }));
   await page.keyboard.press("Space");
@@ -460,11 +451,6 @@ try {
 
   await page.waitForFunction(() => document.querySelector('[data-project-id="production-copilot"]')?.open);
 
-  await waitForProjectsHeading();
-  const headingAfterSwitch = await page.locator("#projects h2").boundingBox();
-  if (Math.abs(headingBeforeSwitch.y - headingAfterSwitch.y) > 64) {
-    throw new Error(`Desktop language switch moved the Projects heading from ${headingBeforeSwitch.y} to ${headingAfterSwitch.y}`);
-  }
   if (await chineseButton.getAttribute("aria-pressed") !== "true") {
     throw new Error("Desktop language switch does not indicate the selected language");
   }
@@ -505,7 +491,6 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.documentElement.lang === "zh-Hant");
-  await waitForProjectsHeading();
   if (await page.locator("html").getAttribute("data-theme") !== "dark") {
     throw new Error("Portfolio theme did not persist after reload");
   }
@@ -513,7 +498,6 @@ try {
   const englishButton = await page.locator('.desktop-language-switch .language-option[data-lang="en"]').boundingBox();
   await page.mouse.click(englishButton.x + englishButton.width / 2, englishButton.y + englishButton.height / 2);
   await page.waitForFunction(() => document.documentElement.lang === "en");
-  await waitForProjectsHeading();
   await page.click(".theme-toggle");
   await page.waitForFunction(() => document.documentElement.dataset.theme === "light");
 
@@ -565,6 +549,40 @@ try {
       }
     }
   }
+
+  const sectionPage = await browser.newPage({
+    viewport: { width: 1280, height: 800 },
+    reducedMotion: "reduce"
+  });
+  await sectionPage.addInitScript(() => {
+    if (!localStorage.getItem("site-lang")) localStorage.setItem("site-lang", "zh");
+  });
+  await sectionPage.goto(`http://127.0.0.1:${port}/#projects`, { waitUntil: "networkidle" });
+  await sectionPage.evaluate(() => document.fonts.ready.then(() => undefined));
+  const readProjectsHeadingTop = async (language) => {
+    await sectionPage.waitForFunction(expected => document.documentElement.lang === expected, language);
+    const position = await sectionPage.evaluate(() => {
+      const heading = document.querySelector("#projects h2").getBoundingClientRect();
+      const header = document.querySelector(".site-header").getBoundingClientRect();
+      return { headingTop: heading.top, headingBottom: heading.bottom, headerBottom: header.bottom, height: window.innerHeight };
+    });
+    if (position.headingTop < position.headerBottom || position.headingBottom >= position.height) {
+      throw new Error(`Projects heading is outside the visible area in ${language}: ${JSON.stringify(position)}`);
+    }
+    return position.headingTop;
+  };
+  const initialHeadingTop = await readProjectsHeadingTop("zh-Hant");
+  for (const language of ["en", "zh"]) {
+    const button = sectionPage.locator(`.desktop-language-switch .language-option[data-lang="${language}"]`);
+    await button.evaluate(option => option.focus({ preventScroll: true }));
+    await sectionPage.keyboard.press("Space");
+    await sectionPage.waitForLoadState("networkidle");
+    const headingTop = await readProjectsHeadingTop(language === "zh" ? "zh-Hant" : "en");
+    if (Math.abs(initialHeadingTop - headingTop) > 64) {
+      throw new Error(`Desktop language switch moved the Projects heading from ${initialHeadingTop} to ${headingTop}`);
+    }
+  }
+  await sectionPage.close();
 
   if (pageErrors.length) throw new Error(`Browser page errors:\n${pageErrors.join("\n")}`);
   if (consoleErrors.length) throw new Error(`Browser console errors:\n${consoleErrors.join("\n")}`);
