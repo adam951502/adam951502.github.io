@@ -6,7 +6,7 @@
   "sortEnd": "2025-10",
   "pillKey": "projects.pills.genai",
   "icon": "ri-robot-2-line",
-  "image": "assets/projects/project-chatbot-archi.png",
+  "image": "assets/images/project-automotive-rd-cover.webp",
   "imageFit": "cover",
   "chips": [
     "RAG",

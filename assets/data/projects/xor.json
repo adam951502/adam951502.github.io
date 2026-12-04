@@ -6,7 +6,7 @@
   "sortEnd": "2022-04",
   "pillKey": "projects.pills.data",
   "icon": "ri-database-2-line",
-  "image": "assets/images/project-nns.png",
+  "image": "assets/images/project-xor-neural-network-cover.webp",
   "imageFit": "cover",
   "chips": [
     "Python",

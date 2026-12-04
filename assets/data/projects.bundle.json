@@ -846,7 +846,7 @@
     "sortEnd": "2025-10",
     "pillKey": "projects.pills.genai",
     "icon": "ri-robot-2-line",
-    "image": "assets/projects/project-chatbot-archi.png",
+    "image": "assets/images/project-automotive-rd-cover.webp",
     "imageFit": "cover",
     "chips": [
       "RAG",
@@ -1272,7 +1272,7 @@
     "sortEnd": "2022-04",
     "pillKey": "projects.pills.data",
     "icon": "ri-database-2-line",
-    "image": "assets/images/project-nns.png",
+    "image": "assets/images/project-xor-neural-network-cover.webp",
     "imageFit": "cover",
     "chips": [
       "Python",
