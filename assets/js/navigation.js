@@ -20,17 +20,17 @@ export function createNavigationController({ prefersReducedMotion, closeLanguage
     .filter(Boolean);
 
   function highlightSection() {
-    const scrollPosition = window.scrollY + 180;
-    let activeLink = null;
+    let activeLink = navSections[0]?.link;
 
     navSections.forEach(({ link, target }) => {
-      const top = target.offsetTop;
-      const bottom = top + target.offsetHeight;
-      if (scrollPosition >= top && scrollPosition < bottom) activeLink = link;
+      if (target.getBoundingClientRect().top <= 180) activeLink = link;
     });
 
     navLinks.forEach((link) => {
-      link.classList.toggle("active", link === activeLink);
+      const isActive = link === activeLink;
+      link.classList.toggle("active", isActive);
+      if (isActive) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
   }
 

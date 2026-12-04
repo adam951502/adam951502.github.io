@@ -2286,7 +2286,11 @@ h3 {
     grid-column: 1 / -1;
     grid-template-columns: 1fr;
     gap: 12px;
-    padding-top: 12px;
+    max-height: calc(100vh - 108px);
+    max-height: calc(100dvh - 108px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 4px 4px;
     border-top: 1px solid var(--border);
   }
 
@@ -2321,10 +2325,11 @@ h3 {
     width: 100%;
   }
 
-  .lang-menu {
-    left: 0;
-    right: auto;
-    width: max(100%, 150px);
+  .header-panel .lang-menu {
+    position: static;
+    width: 100%;
+    margin: 4px 0 0;
+    padding: 4px;
   }
 
   .card-grid.four > *,
@@ -2575,25 +2580,12 @@ h3 {
     padding-inline: 9px;
   }
 
-  .header-panel {
-    max-height: calc(100vh - 108px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-
   .site-nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .header-actions {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .header-panel .lang-menu {
-    position: static;
-    width: 100%;
-    margin: 4px 0 0;
-    padding: 4px;
   }
 
   .header-actions .theme-toggle {
