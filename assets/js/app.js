@@ -1,8 +1,8 @@
 import { createCarouselController } from "./carousel.js";
 import { createDataStore } from "./data.js";
 import { renderExperience } from "./experience.js";
-import { createI18nController } from "./i18n.js";
-import { createNavigationController } from "./navigation.js";
+import { createI18nController } from "./i18n.js?v=1.0.6";
+import { createNavigationController } from "./navigation.js?v=1.0.6";
 import { createProjectsController } from "./projects.js";
 import { createRevealController } from "./shared.js";
 import { createThemeController } from "./theme.js";
@@ -60,12 +60,10 @@ const carouselController = createCarouselController({
   licenseDots
 });
 
-const navigationController = createNavigationController({
-  prefersReducedMotion,
-  closeLanguageMenu: () => i18nController?.closeMenu()
-});
+const navigationController = createNavigationController({ prefersReducedMotion });
 
 i18nController = createI18nController({
+  beforeSwitch: navigationController.preserveSectionPosition,
   onApply: async ({ translate }) => {
     await dataStore.ensureData();
     await Promise.all([
@@ -93,7 +91,11 @@ revealController.register();
 navigationController.handleScroll();
 window.addEventListener("resize", carouselController.handleResize);
 
-i18nController.applyTranslations(i18nController.getCurrentLang()).then(() => {
+const initialHash = window.location.hash;
+i18nController.applyTranslations().then((applied) => {
+  if (applied && initialHash && window.location.hash === initialHash) {
+    navigationController.restoreInitialSection(initialHash);
+  }
   revealController.register();
-  navigationController.highlightSection();
+  navigationController.handleScroll();
 });

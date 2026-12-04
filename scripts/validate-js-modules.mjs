@@ -32,7 +32,7 @@ const sources = Object.fromEntries(
 if ((sources["script.js"] || "").length > 1200) {
   errors.push("assets/js/script.js must remain a small compatibility/bootstrap entry (<= 1200 characters)");
 }
-if (!(sources["script.js"] || "").includes('import("./app.js")')) {
+if (!/import\("\.\/app\.js(?:\?[^"]+)?"\)/.test(sources["script.js"] || "")) {
   errors.push("assets/js/script.js must dynamically import ./app.js");
 }
 if ((sources["script.js"] || "").includes("(function ()")) {
@@ -61,7 +61,7 @@ if (!(sources["navigation.js"] || "").includes('./mobile-menu.js')) {
 
 const responsibilityChecks = {
   "data.js": ["createDataStore", "ensureData", "loadJson"],
-  "i18n.js": ["createI18nController", "applyTranslations", "languageToggle", "i18nBasePath", "pageTitleKey"],
+  "i18n.js": ["createI18nController", "applyTranslations", "languageOptions", "i18nBasePath", "pageTitleKey"],
   "projects.js": ["createProjectsController", "render", "setFilter"],
   "experience.js": ["renderExperience"],
   "carousel.js": ["createCarouselController", "licenseViewport", "setFilter"],
