@@ -1,9 +1,8 @@
 import { setSafeTranslatedMarkup } from "./shared.js";
 
-export function createI18nController({ onApply = async () => {}, beforeSwitch, i18nBasePath = "./assets/i18n", pageTitleKey = "page.title" } = {}) {
+export function createI18nController({ onApply = async () => {}, beforeSwitch, langStorageKey = "site-lang", i18nBasePath = "./assets/i18n", pageTitleKey = "page.title" } = {}) {
   const availableLangs = ["en", "zh"];
   const fallbackLang = "en";
-  const langStorageKey = "site-lang";
   const translationsCache = {};
 
   const languageSwitches = document.querySelectorAll(".language-switch");

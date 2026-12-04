@@ -1,5 +1,4 @@
-export function createThemeController({ root, themeToggle, themeToggleLabel, getCurrentLang }) {
-  const themeStorageKey = "theme";
+export function createThemeController({ root, themeStorageKey = "theme", themeToggle, themeToggleLabel, getCurrentLang }) {
   const savedTheme = localStorage.getItem(themeStorageKey);
   const initialTheme = savedTheme || "light";
   let currentTheme = initialTheme;

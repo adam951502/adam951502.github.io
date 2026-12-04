@@ -153,10 +153,10 @@ ${project.links.map((link) => `            <a class="project-link" href="${escap
         </section>`
     : "";
 
-  return `      <details class="project card-surface" data-category="${escapeHtml(project.category)}" data-project-id="${escapeHtml(project.id)}">
+  return `      <details class="project card-surface" id="case-${escapeHtml(project.id)}" data-category="${escapeHtml(project.category)}" data-project-id="${escapeHtml(project.id)}">
         <summary class="project-summary">
           <div class="project-media">
-            <img class="project-img${imageContain ? " is-contain" : ""}" src="${escapeHtml(project.image)}" alt="${escapeHtml(title)} — ${escapeHtml(translate("projects.imageAlt", "Representative project view"))}" loading="${index < 2 ? "eager" : "lazy"}" decoding="async"${imageContain ? ' style="object-fit: contain"' : ""}>
+            <img class="project-img${imageContain ? " is-contain" : ""}" src="${escapeHtml(project.image)}" alt="${escapeHtml(title)} — ${escapeHtml(translate("projects.imageAlt", "Representative project view"))}" loading="lazy" decoding="async"${imageContain ? ' style="object-fit: contain"' : ""}>
           </div>
           <div class="project-summary-body">
             <div class="project-kicker">

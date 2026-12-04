@@ -7,7 +7,7 @@
   "sortUpdated": "2025-12-29",
   "pillKey": "projects.pills.genai",
   "icon": "ri-robot-2-line",
-  "image": "assets/images/project-production-copilot-v2.png",
+  "image": "assets/images/project-production-copilot-v3.webp",
   "chips": [
     "FastAPI",
     "Agentic RAG",

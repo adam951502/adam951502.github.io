@@ -1,11 +1,14 @@
 import { createCarouselController } from "./carousel.js";
 import { createDataStore } from "./data.js";
-import { renderExperience } from "./experience.js";
-import { createI18nController } from "./i18n.js?v=1.0.9";
-import { createNavigationController } from "./navigation.js?v=1.0.7";
-import { createProjectsController } from "./projects.js";
+import { renderExperience } from "./experience.js?v=1.1.0";
+import { createI18nController } from "./i18n.js?v=1.1.0";
+import { createNavigationController } from "./navigation.js?v=1.1.0";
+import { createProjectsController } from "./projects.js?v=1.1.0";
 import { createRevealController } from "./shared.js";
-import { createThemeController } from "./theme.js";
+import { createThemeController } from "./theme.js?v=1.1.0";
+
+const preferenceScope = document.documentElement.dataset.preferenceScope;
+const preferenceKey = (key) => preferenceScope ? `${preferenceScope}:${key}` : key;
 
 const config = window.__PORTFOLIO_CONFIG__ || {};
 const dataPaths = config.dataPaths || {
@@ -34,6 +37,7 @@ let i18nController;
 
 const themeController = createThemeController({
   root: document.documentElement,
+  themeStorageKey: preferenceKey("theme"),
   themeToggle,
   themeToggleLabel,
   getCurrentLang: () => i18nController?.getCurrentLang() || "en"
@@ -63,6 +67,7 @@ const carouselController = createCarouselController({
 const navigationController = createNavigationController({ prefersReducedMotion });
 
 i18nController = createI18nController({
+  langStorageKey: preferenceKey("site-lang"),
   beforeSwitch: navigationController.preserveSectionPosition,
   onApply: async ({ translate }) => {
     await dataStore.ensureData();
@@ -94,7 +99,7 @@ window.addEventListener("resize", carouselController.handleResize);
 const initialHash = window.location.hash;
 i18nController.applyTranslations().then((applied) => {
   if (applied && initialHash && window.location.hash === initialHash) {
-    navigationController.restoreInitialSection(initialHash);
+    if (!projectsController.openLinkedProject()) navigationController.restoreInitialSection(initialHash);
   }
   revealController.register();
   navigationController.handleScroll();

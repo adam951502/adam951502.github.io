@@ -56,15 +56,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
-  <link rel="stylesheet" href="./assets/css/style.css?v=1.0.9">
+  <link rel="stylesheet" href="./assets/css/style.css?v=1.1.0">
   <!-- No-JS visibility fallback -->
-  <noscript><style>.reveal,.reveal-target{opacity:1!important;transform:none!important}</style></noscript>
+  <noscript><style>
+    .language-switch, .theme-toggle, .mobile-menu-toggle { display: none !important; }
+    @media (max-width: 1180px) {
+      .site-header { position: static; grid-template-columns: 1fr; }
+      .header-panel { display: grid; max-height: none; }
+      .header-actions { grid-template-columns: 1fr; }
+    }
+  </style></noscript>
 </head>
 <body>
   <div class="page-orb orb-a" aria-hidden="true"></div>
   <div class="page-orb orb-b" aria-hidden="true"></div>
   <div class="page-grain" aria-hidden="true"></div>
 
+  <a class="skip-link" href="#main-content" data-i18n="skip.main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="#hero" aria-label="Adam Tang — back to introduction">
       <div class="brand-mark">AT</div>
@@ -112,87 +120,67 @@
     </div>
   </header>
 
-  <main class="page">
-    <section id="hero" tabindex="-1" class="section hero reveal">
+  <main id="main-content" class="page" tabindex="-1">
+    <section id="hero" tabindex="-1" class="section hero">
       <div class="hero-shell">
         <div class="hero-copy">
           <p class="eyebrow" data-i18n="hero.tagline">Applied AI Systems Engineer</p>
           <h1 data-i18n="hero.title">Adam Tang</h1>
-          <p class="lede" data-i18n="hero.lede">I build AI copilots, retrieval systems, and Python backends for manufacturing and engineering teams.</p>
-
-          <div class="proof-strip" aria-label="Selected strengths">
-            <span class="proof-chip" data-i18n="hero.proof.one">RAG &amp; AI agents</span>
-            <span class="proof-chip" data-i18n="hero.proof.two">Knowledge graphs</span>
-            <span class="proof-chip" data-i18n="hero.proof.three">Python &amp; FastAPI</span>
-          </div>
-
+          <p class="lede" data-i18n="hero.lede">I build AI copilots and Python services that help manufacturing and R&amp;D teams work with production data and engineering knowledge.</p>
+          <p class="hero-location">
+            <i class="ri-map-pin-2-line" aria-hidden="true"></i>
+            <span data-i18n="hero.workLocation">Taipei · Open to full-time or consulting, in Taiwan or remote from Taiwan</span>
+          </p>
           <div class="hero-actions">
-            <a class="btn primary" href="#projects" data-i18n="hero.projects">View AI case studies</a>
+            <a class="btn primary" href="#selected-work" data-i18n="hero.projects">See featured work</a>
             <a class="btn ghost" href="assets/resume/CV_Adam_US_20260730.pdf" target="_blank" rel="noopener" download data-i18n="hero.download">Download résumé</a>
-            <a class="btn ghost" href="assets/resume/CV_Adam_EU_20260730.pdf" target="_blank" rel="noopener" download data-i18n="hero.downloadEu">EU CV</a>
-          </div>
-
-          <div class="meta-bar">
-            <div class="meta-item">
-              <span class="label label-with-icon"><i class="ri-map-pin-2-line" aria-hidden="true"></i><span data-i18n="hero.location.label">Location</span></span>
-              <span data-i18n="hero.location.value">Taipei, Taiwan</span>
-            </div>
-            <div class="meta-item">
-              <span class="label label-with-icon"><i class="ri-focus-3-line" aria-hidden="true"></i><span data-i18n="hero.focus.label">Focus</span></span>
-              <span data-i18n="hero.focus.value">Applied AI, backend systems, and data engineering</span>
-            </div>
-            <div class="meta-item">
-              <span class="label label-with-icon"><i class="ri-mail-line" aria-hidden="true"></i><span data-i18n="hero.contact.label">Contact</span></span>
-              <span><a href="mailto:yushengtang1993@gmail.com" data-i18n="hero.contact.value">yushengtang1993@gmail.com</a></span>
-            </div>
-            <div class="meta-item">
-              <span class="label label-with-icon"><i class="ri-phone-line" aria-hidden="true"></i><span data-i18n="hero.phone.label">Phone</span></span>
-              <span><a href="tel:+886927878287" data-i18n="hero.phone.value">+886927878287</a></span>
-            </div>
+            <a class="btn ghost" href="#contact" data-i18n="hero.contactCta">Get in touch</a>
           </div>
         </div>
-
-        <aside class="hero-panel">
-          <div class="hero-portrait card-surface">
-            <div class="portrait-frame">
-              <img src="assets/images/adam-avatar.png" alt="Portrait of Adam Tang" loading="lazy">
-            </div>
-            <p class="portrait-caption" data-i18n="hero.portrait.caption">Independent engineer in Taipei, previously at Fraunhofer EMI.</p>
+        <aside class="hero-profile card-surface" aria-labelledby="hero-role-title">
+          <div class="hero-profile-bio">
+            <img src="assets/images/adam-avatar.png" alt="" width="104" height="104" decoding="async">
+            <p data-i18n="hero.portrait.caption">Independent engineer in Taipei · Previously at Fraunhofer EMI</p>
           </div>
-
-          <div class="signal-stack">
-            <article class="signal-card card-surface">
-              <p class="label" data-i18n="hero.availability.label">Availability</p>
-              <p class="signal-value" data-i18n="hero.availability.value">Full-time and consulting in Taiwan or remotely from Taiwan</p>
-            </article>
-            <article class="signal-card card-surface">
-              <p class="label" data-i18n="hero.clients.label">Best fit</p>
-              <p class="signal-value" data-i18n="hero.clients.value">Applied AI, AI solutions, and smart manufacturing</p>
-            </article>
-            <article class="signal-card card-surface">
-              <p class="label" data-i18n="hero.languages.label">Working style</p>
-              <p class="signal-value" data-i18n="hero.languages.value">Hands-on, multilingual, and outcome-oriented</p>
-            </article>
-          </div>
+          <h2 id="hero-role-title" class="hero-role-title" data-i18n="hero.roles.title">Where I can help</h2>
+          <ul class="hero-role-list">
+            <li data-i18n="hero.roles.applied">Applied AI and RAG engineering</li>
+            <li data-i18n="hero.roles.knowledge">Search and knowledge systems</li>
+            <li data-i18n="hero.roles.platform">Python backends and private LLM deployment</li>
+          </ul>
         </aside>
       </div>
+    </section>
 
-      <div class="hero-metrics">
-        <article class="metric-card card-surface">
-          <p class="metric-value" data-i18n="hero.stats.years.value">8+ yrs</p>
-          <p class="metric-label" data-i18n="hero.stats.years.label">building software, data, and algorithmic systems across research and industry</p>
+    <section id="selected-work" tabindex="-1" class="section selected-work" aria-labelledby="selected-work-title">
+      <div class="featured-heading">
+        <h2 id="selected-work-title" data-i18n="featured.title">Three examples of my work</h2>
+        <a class="section-link" href="#projects"><span data-i18n="featured.all">Browse all projects</span><i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+      </div>
+      <div class="featured-grid">
+        <article class="featured-case card-surface">
+          <img class="featured-case-image" src="assets/images/project-production-copilot-v3.webp" alt="" loading="lazy" decoding="async">
+          <div class="featured-case-body">
+            <p class="featured-case-label" data-i18n="featured.planning.label">Manufacturing AI</p>
+            <h3><a href="#case-production-copilot" data-featured-case><span data-i18n="featured.planning.title">Production Planning Copilot</span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></h3>
+            <p class="featured-case-description" data-i18n="featured.planning.body">Built a prototype that routes planning questions to production databases and documents, with fallback responses when a model is unavailable.</p>
+          </div>
         </article>
-        <article class="metric-card card-surface">
-          <p class="metric-value" data-i18n="hero.stats.genai.value">GenAI</p>
-          <p class="metric-label" data-i18n="hero.stats.genai.label">LLMs, RAG, Agents, LangChain, LangGraph</p>
+        <article class="featured-case card-surface">
+          <img class="featured-case-image" src="assets/images/project-automotive-rd-cover.webp" alt="" loading="lazy" decoding="async">
+          <div class="featured-case-body">
+            <p class="featured-case-label" data-i18n="featured.automotive.label">R&amp;D knowledge retrieval</p>
+            <h3><a href="#case-chatbot" data-featured-case><span data-i18n="featured.automotive.title">Automotive R&amp;D Assistant</span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></h3>
+            <p class="featured-case-description" data-i18n="featured.automotive.body">Built a private R&amp;D assistant that retrieves evidence from engineering documents and a knowledge graph.</p>
+          </div>
         </article>
-        <article class="metric-card card-surface">
-          <p class="metric-value" data-i18n="hero.stats.engineering.value">Engineering</p>
-          <p class="metric-label" data-i18n="hero.stats.engineering.label">Python, FastAPI, Flask, Docker, CI/CD</p>
-        </article>
-        <article class="metric-card card-surface">
-          <p class="metric-value" data-i18n="hero.stats.leadership.value">Leadership</p>
-          <p class="metric-label" data-i18n="hero.stats.leadership.label">Product ownership, agile delivery, mentoring</p>
+        <article class="featured-case card-surface">
+          <img class="featured-case-image" src="assets/images/project-ollama-docker-v2.webp" alt="" loading="lazy" decoding="async">
+          <div class="featured-case-body">
+            <p class="featured-case-label" data-i18n="featured.hosting.label">Private AI infrastructure</p>
+            <h3><a href="#case-ollama-docker" data-featured-case><span data-i18n="featured.hosting.title">On-Premises LLM Hosting</span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></h3>
+            <p class="featured-case-description" data-i18n="featured.hosting.body">Containerized local LLM inference on two NVIDIA A40 GPUs for R&amp;D workflows involving sensitive data.</p>
+          </div>
         </article>
       </div>
     </section>
@@ -986,27 +974,41 @@
         <div class="section-title-block">
           <span class="section-icon" aria-hidden="true"><i class="ri-layout-grid-line"></i></span>
           <div>
-            <p class="eyebrow" data-i18n="projects.eyebrow">Selected projects</p>
-            <h2 data-i18n="projects.title">Shipping AI, data &amp; engineering products</h2>
+            <p class="eyebrow" data-i18n="projects.eyebrow">Project catalog</p>
+            <h2 data-i18n="projects.title">Explore all projects</h2>
           </div>
         </div>
-        <p class="muted section-note" data-i18n="projects.lede">Start with industrial copilots and AI integrations, then explore the rest of my work. Open any project for my role, architecture, and outcomes.</p>
+        <p class="muted section-note" data-i18n="projects.lede">Search by project, topic, or technology. Open a case to see my role, the design, and what the work demonstrated.</p>
       </div>
 
-      <div class="filters" role="group" aria-label="Project category filters" data-i18n-aria-label="projects.filtersLabel">
-        <button class="filter active" data-filter="all" data-i18n="projects.filter.all">All</button>
-        <button class="filter" data-filter="genai" data-i18n="projects.filter.genai">GenAI</button>
-        <button class="filter" data-filter="data" data-i18n="projects.filter.data">Data</button>
-        <button class="filter" data-filter="web" data-i18n="projects.filter.web">Website</button>
-        <button class="filter" data-filter="mechanics" data-i18n="projects.filter.mechanics">Mechanics</button>
+      <div class="project-tools" hidden>
+        <div class="project-search">
+          <label for="projectSearch" data-i18n="projects.search.label">Search projects</label>
+          <div class="project-search-input">
+            <i class="ri-search-line" aria-hidden="true"></i>
+            <input id="projectSearch" type="search" autocomplete="off" aria-controls="projectGrid">
+          </div>
+        </div>
+        <div class="filters" role="group" aria-label="Project category filters" data-i18n-aria-label="projects.filtersLabel">
+          <button class="filter active" data-filter="all" data-i18n="projects.filter.all">All</button>
+          <button class="filter" data-filter="genai" data-i18n="projects.filter.genai">GenAI</button>
+          <button class="filter" data-filter="data" data-i18n="projects.filter.data">Data</button>
+          <button class="filter" data-filter="web" data-i18n="projects.filter.web">Website</button>
+          <button class="filter" data-filter="mechanics" data-i18n="projects.filter.mechanics">Mechanics</button>
+        </div>
+        <div class="project-results">
+          <p id="projectResultCount" role="status"></p>
+          <button id="projectReset" class="btn ghost" type="button" hidden data-i18n="projects.search.clear">Clear filters</button>
+        </div>
       </div>
+      <p id="projectEmpty" class="project-empty" hidden data-i18n="projects.search.empty">No projects match. Try another keyword or reset the filters.</p>
 
       <div class="project-grid" id="projectGrid">
       <!-- GENERATED PROJECTS START -->
-      <details class="project card-surface" data-category="genai" data-project-id="production-copilot">
+      <details class="project card-surface" id="case-production-copilot" data-category="genai" data-project-id="production-copilot">
         <summary class="project-summary">
           <div class="project-media">
-            <img class="project-img" src="assets/images/project-production-copilot-v2.png" alt="Production Planning Copilot — Representative project view" loading="eager" decoding="async">
+            <img class="project-img" src="assets/images/project-production-copilot-v3.webp" alt="Production Planning Copilot — Representative project view" loading="lazy" decoding="async">
           </div>
           <div class="project-summary-body">
             <div class="project-kicker">
@@ -1093,10 +1095,10 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="genai" data-project-id="chatbot">
+      <details class="project card-surface" id="case-chatbot" data-category="genai" data-project-id="chatbot">
         <summary class="project-summary">
           <div class="project-media">
-            <img class="project-img" src="assets/images/project-automotive-rd-cover.webp" alt="Automotive R&amp;D Assistant Chatbot — Representative project view" loading="eager" decoding="async">
+            <img class="project-img" src="assets/images/project-automotive-rd-cover.webp" alt="Automotive R&amp;D Assistant Chatbot — Representative project view" loading="lazy" decoding="async">
           </div>
           <div class="project-summary-body">
             <div class="project-kicker">
@@ -1183,7 +1185,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="data" data-project-id="snkr-psa-automation">
+      <details class="project card-surface" id="case-snkr-psa-automation" data-category="data" data-project-id="snkr-psa-automation">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-snkr-psa.svg" alt="PSA / SNKRDUNK Card Price Automation — Representative project view" loading="lazy" decoding="async">
@@ -1273,7 +1275,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="data" data-project-id="stock-toolkit">
+      <details class="project card-surface" id="case-stock-toolkit" data-category="data" data-project-id="stock-toolkit">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-stock-toolkit.png" alt="T93.Lab Portfolio Analytics Workspace — Representative project view" loading="lazy" decoding="async">
@@ -1363,7 +1365,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="web" data-project-id="t93-lab">
+      <details class="project card-surface" id="case-t93-lab" data-category="web" data-project-id="t93-lab">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-t93-lab.png" alt="T93.Lab Collection &amp; Market Platform — Representative project view" loading="lazy" decoding="async">
@@ -1458,7 +1460,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="web" data-project-id="shipping-assistant">
+      <details class="project card-surface" id="case-shipping-assistant" data-category="web" data-project-id="shipping-assistant">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-shipping-assistant.png" alt="UDI Shipping Assistance System — Representative project view" loading="lazy" decoding="async">
@@ -1548,7 +1550,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="data" data-project-id="udi-decoder">
+      <details class="project card-surface" id="case-udi-decoder" data-category="data" data-project-id="udi-decoder">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-udi-decoder.webp" alt="Multi-box UDI Data Matrix Decoder — Representative project view" loading="lazy" decoding="async">
@@ -1638,7 +1640,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="web" data-project-id="market-888">
+      <details class="project card-surface" id="case-market-888" data-category="web" data-project-id="market-888">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-888-market.png" alt="888 Card Market Platform — Representative project view" loading="lazy" decoding="async">
@@ -1728,7 +1730,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="data" data-project-id="heraklion">
+      <details class="project card-surface" id="case-heraklion" data-category="data" data-project-id="heraklion">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-heraklion-4-3.jpg" alt="HERAKLION — Representative project view" loading="lazy" decoding="async">
@@ -1824,7 +1826,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="genai" data-project-id="ollama-docker">
+      <details class="project card-surface" id="case-ollama-docker" data-category="genai" data-project-id="ollama-docker">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-ollama-docker-v2.webp" alt="On-Premises LLM Hosting with Ollama — Representative project view" loading="lazy" decoding="async">
@@ -1919,7 +1921,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="web" data-project-id="ecommerce">
+      <details class="project card-surface" id="case-ecommerce" data-category="web" data-project-id="ecommerce">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-aurore-website.webp" alt="E-commerce Platform — Representative project view" loading="lazy" decoding="async">
@@ -2009,7 +2011,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="web" data-project-id="union">
+      <details class="project card-surface" id="case-union" data-category="web" data-project-id="union">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-union-website.png" alt="ZHFLU-Union Website — Representative project view" loading="lazy" decoding="async">
@@ -2107,7 +2109,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="data" data-project-id="xor">
+      <details class="project card-surface" id="case-xor" data-category="data" data-project-id="xor">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-xor-neural-network-cover.webp" alt="NNs for XOR-Logic Prediction — Representative project view" loading="lazy" decoding="async">
@@ -2202,7 +2204,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="data" data-project-id="sustrace">
+      <details class="project card-surface" id="case-sustrace" data-category="data" data-project-id="sustrace">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-sustrace.png" alt="ADAM-SusTrace — Representative project view" loading="lazy" decoding="async">
@@ -2292,7 +2294,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="mechanics" data-project-id="impact">
+      <details class="project card-surface" id="case-impact" data-category="mechanics" data-project-id="impact">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-impact.webp" alt="Composite Impact Modeling — Representative project view" loading="lazy" decoding="async">
@@ -2382,7 +2384,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="mechanics" data-project-id="hybrid-joint">
+      <details class="project card-surface" id="case-hybrid-joint" data-category="mechanics" data-project-id="hybrid-joint">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-master-thesis.png" alt="Hybrid Joint Modeling — Representative project view" loading="lazy" decoding="async">
@@ -2472,7 +2474,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="data" data-project-id="sustainability">
+      <details class="project card-surface" id="case-sustainability" data-category="data" data-project-id="sustainability">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-AHP-Tree.jpg" alt="Sustainability Assessment — Representative project view" loading="lazy" decoding="async">
@@ -2567,7 +2569,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="mechanics" data-project-id="cyclic">
+      <details class="project card-surface" id="case-cyclic" data-category="mechanics" data-project-id="cyclic">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-master-project.webp" alt="Cyclic Stress Loading Test — Representative project view" loading="lazy" decoding="async">
@@ -2657,7 +2659,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="data" data-project-id="energy">
+      <details class="project card-surface" id="case-energy" data-category="data" data-project-id="energy">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-energy.png" alt="Energy Market Analysis — Representative project view" loading="lazy" decoding="async">
@@ -2752,7 +2754,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="data" data-project-id="solar">
+      <details class="project card-surface" id="case-solar" data-category="data" data-project-id="solar">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-pv.png" alt="Solar Cells Comparison — Representative project view" loading="lazy" decoding="async">
@@ -2842,7 +2844,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="data" data-project-id="spectro">
+      <details class="project card-surface" id="case-spectro" data-category="data" data-project-id="spectro">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-ntust.jpg" alt="Spectroscopic Data Processing — Representative project view" loading="lazy" decoding="async">
@@ -2932,7 +2934,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="mechanics" data-project-id="injection">
+      <details class="project card-surface" id="case-injection" data-category="mechanics" data-project-id="injection">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-injection.png" alt="Injection Molding Manufacturing — Representative project view" loading="lazy" decoding="async">
@@ -3022,7 +3024,7 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="mechanics" data-project-id="flight">
+      <details class="project card-surface" id="case-flight" data-category="mechanics" data-project-id="flight">
         <summary class="project-summary">
           <div class="project-media">
             <img class="project-img" src="assets/images/project-quadcopter.jpg" alt="Automatic Flight Control — Representative project view" loading="lazy" decoding="async">
@@ -3326,7 +3328,7 @@
                 <h2 data-i18n="contact.title">Let’s talk about applied AI</h2>
               </div>
             </div>
-            <p class="muted section-note" data-i18n="contact.lede">I’m open to full-time and consulting work in Taiwan and with teams hiring remotely from Taiwan.</p>
+            <p class="muted section-note" data-i18n="contact.lede">I’m available for applied AI, retrieval, and backend work in Taiwan or with teams hiring remotely from Taiwan. For project inquiries, tell me what your team is trying to build.</p>
           </div>
         </div>
 
@@ -3336,6 +3338,10 @@
             <a class="btn ghost" href="tel:+886927878287" data-i18n="contact.phone">Call Adam</a>
             <a class="btn ghost" href="https://www.linkedin.com/in/yu-sheng-tang/" target="_blank" rel="noopener" data-i18n="contact.linkedin">Connect on LinkedIn</a>
           </div>
+          <nav class="contact-resumes" aria-label="Résumé downloads" data-i18n-aria-label="contact.resume">
+            <a href="assets/resume/CV_Adam_US_20260730.pdf" target="_blank" rel="noopener" download data-i18n="hero.download">Download résumé</a>
+            <a href="assets/resume/CV_Adam_EU_20260730.pdf" target="_blank" rel="noopener" download data-i18n="hero.downloadEu">EU CV</a>
+          </nav>
           <div class="contact-meta">
             <span class="chip" data-i18n="contact.location">Taipei, Taiwan</span>
             <span class="chip" data-i18n="contact.remote">Remote from Taiwan</span>
@@ -3381,11 +3387,11 @@
       </div>
       <div class="footer-meta">
         <p class="footer-copyright"><span data-i18n="footer.copyright">© 2026 Adam Tang.</span> <span data-i18n="footer.rights">All rights reserved.</span></p>
-        <span class="footer-version"><span data-i18n="footer.version">Version</span> <code id="site-version">v1.0.10</code></span>
+        <span class="footer-version"><span data-i18n="footer.version">Version</span> <code id="site-version">v1.1.0</code></span>
       </div>
     </div>
   </footer>
 
-  <script src="./assets/js/script.js?v=1.0.9"></script>
+  <script src="./assets/js/script.js?v=1.1.0"></script>
 </body>
 </html>

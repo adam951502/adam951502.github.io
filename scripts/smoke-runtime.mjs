@@ -595,6 +595,39 @@ try {
       throw new Error(`Desktop language switch moved the Projects heading from ${initialHeadingTop} to ${headingTop}`);
     }
   }
+  const search = sectionPage.getByRole("searchbox", { name: "搜尋專案" });
+  const resultCount = sectionPage.locator("#projectResultCount");
+  const visibleProjects = sectionPage.locator("#projectGrid > details:not([hidden])");
+  await search.fill("XOR");
+  if (await visibleProjects.count() !== 1 || await visibleProjects.first().getAttribute("data-project-id") !== "xor") {
+    throw new Error("Project search did not find the English acronym on the Chinese catalog");
+  }
+  if ((await resultCount.textContent()).trim() !== "顯示 1／23 個專案") {
+    throw new Error("Project search count is not localized");
+  }
+  await sectionPage.locator('[data-filter="web"]').click();
+  if (await visibleProjects.count() !== 0 || !await sectionPage.locator("#projectEmpty").isVisible()) {
+    throw new Error("An incompatible category and query did not show an empty state");
+  }
+  await sectionPage.getByRole("button", { name: "清除搜尋與篩選" }).click();
+  if (await visibleProjects.count() !== 23 || await search.inputValue() !== "") {
+    throw new Error("Clearing the project search and category did not restore the full catalog");
+  }
+  await search.fill("no-matching-project");
+  await sectionPage.locator('[data-featured-case][href="#case-chatbot"]').click();
+  await sectionPage.waitForFunction(() => {
+    const card = document.getElementById("case-chatbot");
+    return card?.open && !card.hidden && document.activeElement === card.querySelector("summary");
+  });
+  if (new URL(sectionPage.url()).hash !== "#case-chatbot") {
+    throw new Error("The featured case did not set a shareable hash");
+  }
+  await sectionPage.reload({ waitUntil: "domcontentloaded" });
+  await sectionPage.waitForFunction(() => {
+    const card = document.getElementById("case-chatbot");
+    const header = document.querySelector(".site-header");
+    return card?.open && card.getBoundingClientRect().top > header.getBoundingClientRect().bottom;
+  });
   await sectionPage.close();
 
   if (pageErrors.length) throw new Error(`Browser page errors:\n${pageErrors.join("\n")}`);

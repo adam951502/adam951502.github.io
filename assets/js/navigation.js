@@ -62,8 +62,10 @@ export function createNavigationController({ prefersReducedMotion }) {
   }
 
   function restoreInitialSection(hash) {
-    const section = navSections.find(({ link }) => link.hash === hash);
-    section?.target.scrollIntoView({ block: "start", behavior: "instant" });
+    const section = document.getElementById(hash.slice(1));
+    if (section?.matches("main > .section")) {
+      section.scrollIntoView({ block: "start", behavior: "instant" });
+    }
   }
 
   function bind() {

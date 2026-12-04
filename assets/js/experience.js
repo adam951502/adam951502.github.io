@@ -39,7 +39,7 @@ function renderExperienceSpan({ experienceData, translateFn }) {
 
 export function renderExperience({ experienceData, translateFn, registerReveal }) {
   const container = document.getElementById("experienceList");
-  if (!container) return;
+  if (!container || !experienceData.length) return;
 
   renderExperienceSpan({ experienceData, translateFn });
   container.innerHTML = "";

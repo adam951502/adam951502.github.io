@@ -1,6 +1,12 @@
 import { createElement, formatIndex } from "./shared.js";
 
 export function createProjectsController({ filterButtons, getCurrentLang, registerReveal }) {
+  const searchInput = document.getElementById("projectSearch");
+  const results = document.getElementById("projectResultCount");
+  const resetButton = document.getElementById("projectReset");
+  const emptyState = document.getElementById("projectEmpty");
+  const tools = searchInput?.closest(".project-tools");
+  let translate = () => "";
   let currentProjectFilter = "all";
   let projectCards = [];
 
@@ -18,17 +24,60 @@ export function createProjectsController({ filterButtons, getCurrentLang, regist
       button.classList.toggle("active", isActive);
       button.setAttribute("aria-pressed", String(isActive));
     });
-    projectCards.forEach((card) => {
-      const match = category === "all" || card.dataset.category === category;
-      card.hidden = !match;
-    });
+    applyFilters();
+  }
+
+  function normalizeSearch(text) {
+    return text.normalize("NFKC").toLowerCase();
+  }
+
+  function applyFilters() {
+    const query = normalizeSearch(searchInput?.value || "").trim();
+    const terms = query ? query.split(/\s+/) : [];
+    let count = 0;
+
+    for (const { card, searchText } of projectCards) {
+      const categoryMatches = currentProjectFilter === "all" || card.dataset.category === currentProjectFilter;
+      const matched = categoryMatches && terms.every(term => searchText.includes(term));
+      card.hidden = !matched;
+      if (matched) count += 1;
+    }
+
+    if (results) {
+      const template = translate("projects.search.results") || "Showing {count} of {total} projects";
+      const text = template.replace("{count}", count).replace("{total}", projectCards.length);
+      if (results.textContent !== text) results.textContent = text;
+    }
+    if (resetButton) resetButton.hidden = !query && currentProjectFilter === "all";
+    if (emptyState) emptyState.hidden = count > 0;
+  }
+
+  function resetFilters() {
+    if (searchInput) searchInput.value = "";
+    setFilter("all");
+  }
+
+  function openLinkedProject({ focus = false } = {}) {
+    const id = window.location.hash.slice(1);
+    if (!id.startsWith("case-")) return false;
+    const card = document.getElementById(id);
+    if (!card?.matches("#projectGrid > details[data-project-id]")) return false;
+
+    if (card.hidden) resetFilters();
+    card.open = true;
+    card.scrollIntoView({ block: "start", behavior: "instant" });
+    if (focus) card.querySelector("summary")?.focus({ preventScroll: true });
+    return true;
   }
 
   function render(projectsData, translateFn) {
     const container = document.getElementById("projectGrid");
-    if (!container) return;
+    if (!container || !projectsData.length) return;
 
-    const openProjectIds = new Set(projectCards.filter((card) => card.open).map((card) => card.dataset.projectId));
+    translate = translateFn;
+    const openProjectIds = new Set(
+      [...container.querySelectorAll("details[open][data-project-id]")].map(card => card.dataset.projectId)
+    );
     container.innerHTML = "";
     projectCards = [];
 
@@ -36,6 +85,7 @@ export function createProjectsController({ filterButtons, getCurrentLang, regist
       const content = getProjectContent(project);
       const titleText = content.title || project.id;
       const card = createElement("details", "project card-surface reveal-target");
+      card.id = `case-${project.id}`;
       card.dataset.category = project.category;
       card.dataset.projectId = project.id;
 
@@ -49,7 +99,7 @@ export function createProjectsController({ filterButtons, getCurrentLang, regist
         image.classList.add("is-contain");
         image.style.objectFit = "contain";
       }
-      image.loading = index < 2 ? "eager" : "lazy";
+      image.loading = "lazy";
       image.decoding = "async";
       media.appendChild(image);
 
@@ -202,10 +252,16 @@ export function createProjectsController({ filterButtons, getCurrentLang, regist
       card.append(summary, caseBody);
       card.open = openProjectIds.has(project.id);
       container.appendChild(card);
-      projectCards.push(card);
+      const searchableCopy = Object.values(project.content || {})
+        .flatMap(locale => [locale.title, locale.summary, locale.role]);
+      const searchText = normalizeSearch([
+        project.id, project.category, translateFn(project.pillKey), ...chips, ...searchableCopy
+      ].join(" "));
+      projectCards.push({ card, searchText });
     });
 
     setFilter(currentProjectFilter);
+    if (tools) tools.hidden = false;
     registerReveal(container.querySelectorAll(".reveal-target"));
   }
 
@@ -213,7 +269,18 @@ export function createProjectsController({ filterButtons, getCurrentLang, regist
     filterButtons.forEach((button) => {
       button.addEventListener("click", () => setFilter(button.dataset.filter || "all"));
     });
+    searchInput?.addEventListener("input", applyFilters);
+    resetButton?.addEventListener("click", () => {
+      resetFilters();
+      searchInput?.focus({ preventScroll: true });
+    });
+    window.addEventListener("hashchange", () => openLinkedProject({ focus: true }));
+    document.querySelectorAll("[data-featured-case]").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (window.location.hash === link.hash) openLinkedProject({ focus: true });
+      });
+    });
   }
 
-  return { bind, render, setFilter };
+  return { bind, render, openLinkedProject };
 }
