@@ -127,7 +127,7 @@ async function assertSkillIconsContained(label) {
 
 try {
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => document.querySelectorAll("#projectGrid .reveal-target").length === 25);
+  await page.waitForFunction(() => document.querySelectorAll("#projectGrid .reveal-target").length === 23);
   await page.waitForFunction(() => document.querySelectorAll("#experienceList .reveal-target").length === 11);
 
   const initial = await page.evaluate(() => ({
@@ -136,7 +136,10 @@ try {
     lang: document.documentElement.lang,
     theme: document.documentElement.dataset.theme
   }));
-  if (initial.projects !== 25) throw new Error(`Expected 25 projects, got ${initial.projects}`);
+  if (initial.projects !== 23) throw new Error(`Expected 23 projects, got ${initial.projects}`);
+  if (await page.locator('#projectGrid :is([data-project-id="mcp-graphdb"], [data-project-id="quan"])').count()) {
+    throw new Error("A removed project is still showing in the portfolio");
+  }
   if (initial.experiences !== 11) throw new Error(`Expected 11 experience entries, got ${initial.experiences}`);
 
   const experienceSpan = await page.evaluate(() => ({
@@ -443,7 +446,7 @@ try {
   await page.click(".lang-toggle");
   await page.click('.lang-option[data-lang="zh"]');
   await page.waitForFunction(() => document.documentElement.lang === "zh-Hant");
-  await page.waitForFunction(() => document.querySelectorAll("#projectGrid .reveal-target").length === 25);
+  await page.waitForFunction(() => document.querySelectorAll("#projectGrid .reveal-target").length === 23);
 
   await page.waitForFunction(() => document.querySelector('[data-project-id="production-copilot"]')?.open);
 
