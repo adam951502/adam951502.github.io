@@ -30,7 +30,7 @@
   "content": {
     "en": {
       "title": "HERAKLION",
-      "summary": "Material lifecycle knowledge graph with SPARQL analytics powering sustainability reporting.",
+      "summary": "A resilience data space for municipal crisis preparedness and response, integrating heterogeneous data and a knowledge graph.",
       "dates": "Mar 2022 - Oct 2025",
       "status": "Research data space",
       "role": "Backend, data & knowledge engineer",
@@ -71,7 +71,7 @@
     },
     "zh": {
       "title": "HERAKLION",
-      "summary": "以 SPARQL 分析支持永續報告的材料生命週期知識圖譜。",
+      "summary": "用於地方政府危機整備與應變的韌性資料空間，整合不同來源的資料與知識圖譜。",
       "dates": "2022 年 3 月 - 2025 年 10 月",
       "status": "研究資料空間",
       "role": "後端、資料與知識工程師",
