@@ -4,7 +4,6 @@ import path from "node:path";
 const jsRoot = path.join("assets", "js");
 const expectedModules = [
   "app.js",
-  "blog.js",
   "carousel.js",
   "data.js",
   "experience.js",
@@ -56,12 +55,6 @@ for (const modulePath of requiredAppImports) {
   }
 }
 
-const requiredBlogImports = ["./i18n.js", "./mobile-menu.js", "./theme.js"];
-for (const modulePath of requiredBlogImports) {
-  if (!(sources["blog.js"] || "").includes(modulePath)) {
-    errors.push(`assets/js/blog.js must explicitly import ${modulePath}`);
-  }
-}
 if (!(sources["navigation.js"] || "").includes('./mobile-menu.js')) {
   errors.push("assets/js/navigation.js must reuse ./mobile-menu.js");
 }
@@ -74,7 +67,6 @@ const responsibilityChecks = {
   "carousel.js": ["createCarouselController", "licenseViewport", "setFilter"],
   "navigation.js": ["createNavigationController", "highlightSection", "closeMobileMenu"],
   "mobile-menu.js": ["createMobileMenuController", "restoreFocus", "event.key === \"Escape\""],
-  "blog.js": ["createI18nController", "createMobileMenuController", "createThemeController", "../assets/i18n"],
   "theme.js": ["createThemeController", "themeStorageKey", "aria-label"],
   "shared.js": ["setSafeTranslatedMarkup", "createRevealController", "createElement"]
 };
@@ -98,4 +90,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Runtime module validation passed: ${files.length} focused JS files with explicit portfolio/Blog imports and a small bootstrap entry.`);
+console.log(`Runtime module validation passed: ${files.length} focused JS files with explicit portfolio imports and a small bootstrap entry.`);
