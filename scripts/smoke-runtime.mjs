@@ -336,10 +336,10 @@ try {
       return {
         contained: language.left >= brand.right && language.right <= menu.left && menu.right <= window.innerWidth,
         pinned: menu.top >= 0 && menu.bottom <= 120 && language.top >= 0 && language.bottom <= 120,
-        count: header.querySelectorAll(".mobile-lang-pill .language-option").length
+        count: [...header.querySelectorAll('[role="switch"]')].filter(button => button.getClientRects().length).length
       };
     });
-    if (!controls.pinned || !controls.contained || controls.count !== 2) {
+    if (!controls.pinned || !controls.contained || controls.count !== 1) {
       throw new Error(`Mobile language switch or Menu is obstructed after scrolling at ${viewport.width}px`);
     }
 
@@ -350,11 +350,11 @@ try {
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.click('.mobile-lang-pill .language-option[data-lang="zh"]');
+  await page.click(".mobile-lang-pill");
   await page.waitForFunction(() => document.documentElement.lang === "zh-Hant");
   const quickZhJourney = await page.locator('.journey-heading [data-i18n="journey.eyebrow"]').textContent();
   if (quickZhJourney?.trim() !== "我的旅程") throw new Error(`Mobile quick language switch did not translate journey: ${quickZhJourney}`);
-  await page.click('.mobile-lang-pill .language-option[data-lang="en"]');
+  await page.click(".mobile-lang-pill");
   await page.waitForFunction(() => document.documentElement.lang === "en");
   await page.click(".mobile-menu-toggle");
   await page.click('.site-nav a[href="#projects"]');
@@ -443,15 +443,15 @@ try {
   await page.click(".theme-toggle");
   await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
 
-  const chineseButton = page.locator('.desktop-language-switch .language-option[data-lang="zh"]');
-  await chineseButton.evaluate(button => button.focus({ preventScroll: true }));
+  const desktopLanguageSwitch = page.locator(".desktop-language-switch");
+  await desktopLanguageSwitch.evaluate(button => button.focus({ preventScroll: true }));
   await page.keyboard.press("Space");
   await page.waitForFunction(() => document.documentElement.lang === "zh-Hant");
   await page.waitForFunction(() => document.querySelectorAll("#projectGrid .reveal-target").length === 23);
 
   await page.waitForFunction(() => document.querySelector('[data-project-id="production-copilot"]')?.open);
 
-  if (await chineseButton.getAttribute("aria-pressed") !== "true") {
+  if (await desktopLanguageSwitch.getAttribute("aria-checked") !== "true") {
     throw new Error("Desktop language switch does not indicate the selected language");
   }
 
@@ -461,12 +461,14 @@ try {
       const rect = (selector) => document.querySelector(selector).getBoundingClientRect();
       const nav = [...document.querySelectorAll(".site-nav a")].map(link => link.getBoundingClientRect());
       return rect(".brand").right <= nav[0].left
-        && nav.at(-1).right <= rect(".desktop-language-switch").left
+        && nav.at(-1).right <= rect(".header-actions a").left
+        && rect(".header-actions a").right <= rect(".desktop-language-switch").left
+        && rect(".desktop-language-switch").right <= rect(".theme-toggle").left
         && rect(".desktop-language-switch").width > 0
         && rect(".mobile-lang-pill").width === 0
         && rect(".theme-toggle").right <= window.innerWidth;
     });
-    if (!controlsFit) throw new Error(`Desktop header controls overlap at ${width}px`);
+    if (!controlsFit) throw new Error(`Desktop header controls overlap or appear out of order at ${width}px`);
   }
 
   const translatedTitle = await page.locator("#projectGrid [data-project-id] h3").first().textContent();
@@ -495,8 +497,8 @@ try {
     throw new Error("Portfolio theme did not persist after reload");
   }
 
-  const englishButton = await page.locator('.desktop-language-switch .language-option[data-lang="en"]').boundingBox();
-  await page.mouse.click(englishButton.x + englishButton.width / 2, englishButton.y + englishButton.height / 2);
+  const desktopSwitchPosition = await page.locator(".desktop-language-switch").boundingBox();
+  await page.mouse.click(desktopSwitchPosition.x + desktopSwitchPosition.width / 2, desktopSwitchPosition.y + desktopSwitchPosition.height / 2);
   await page.waitForFunction(() => document.documentElement.lang === "en");
   await page.click(".theme-toggle");
   await page.waitForFunction(() => document.documentElement.dataset.theme === "light");
@@ -521,7 +523,10 @@ try {
 
   for (const language of ["en", "zh"]) {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.click(`.mobile-lang-pill .language-option[data-lang="${language}"]`);
+    const languageSwitch = page.locator(".mobile-lang-pill");
+    if (await languageSwitch.getAttribute("aria-checked") !== String(language === "zh")) {
+      await languageSwitch.click();
+    }
     const label = language === "en" ? "Version" : "版本";
     await page.waitForFunction(expected => document.querySelector('[data-i18n="footer.version"]').textContent === expected, label);
 
@@ -582,7 +587,7 @@ try {
   };
   const initialHeadingTop = await readProjectsHeadingTop("zh-Hant");
   for (const language of ["en", "zh"]) {
-    const button = sectionPage.locator(`.desktop-language-switch .language-option[data-lang="${language}"]`);
+    const button = sectionPage.locator(".desktop-language-switch");
     await button.evaluate(option => option.focus({ preventScroll: true }));
     await sectionPage.keyboard.press("Space");
     const headingTop = await readProjectsHeadingTop(language === "zh" ? "zh-Hant" : "en");

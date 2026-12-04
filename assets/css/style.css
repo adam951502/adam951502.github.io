@@ -410,36 +410,53 @@ h3 {
 
 .language-switch {
   display: inline-flex;
-  padding: 1px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 0 10px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--panel-strong);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.81rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
-.language-option {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text);
-  font-size: 0.875rem;
-  font-weight: 700;
+.language-switch:hover {
+  border-color: var(--border-strong);
 }
 
-.language-option[aria-pressed="false"]:hover {
+.language-track {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  flex: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
   background: var(--accent-soft);
 }
 
-.language-option[aria-pressed="true"] {
+.language-track::before {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
   background: var(--text);
-  color: var(--bg);
+  content: "";
+  transition: transform 0.2s ease;
 }
 
-.language-option:focus-visible {
-  outline-offset: -3px;
+.language-switch[aria-checked="true"] .language-track::before {
+  transform: translateX(14px);
+}
+
+.language-switch[aria-checked="false"] .language-label-en,
+.language-switch[aria-checked="true"] .language-label-zh {
+  color: var(--text);
 }
 
 .mobile-lang-pill {
@@ -2229,10 +2246,9 @@ h3 {
 
   .mobile-lang-pill {
     display: inline-flex;
-  }
-
-  .mobile-lang-pill .language-option {
-    padding-inline: 4px;
+    gap: 4px;
+    min-height: 44px;
+    padding-inline: 6px;
   }
 
   .desktop-language-switch {

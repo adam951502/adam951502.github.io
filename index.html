@@ -56,7 +56,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
-  <link rel="stylesheet" href="./assets/css/style.css?v=1.0.7">
+  <link rel="stylesheet" href="./assets/css/style.css?v=1.0.9">
   <!-- No-JS visibility fallback -->
   <noscript><style>.reveal,.reveal-target{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -74,10 +74,11 @@
       </div>
     </a>
 
-    <div class="language-switch mobile-lang-pill" role="group" aria-label="Language / 語言">
-      <button class="language-option" type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
-      <button class="language-option" type="button" lang="zh-Hant" data-lang="zh" aria-label="繁體中文" aria-pressed="false">繁中</button>
-    </div>
+    <button class="language-switch mobile-lang-pill" type="button" role="switch" aria-label="繁體中文 / Traditional Chinese" aria-checked="false">
+      <span class="language-label-en" lang="en" aria-hidden="true">EN</span>
+      <span class="language-track" aria-hidden="true"></span>
+      <span class="language-label-zh" lang="zh-Hant" aria-hidden="true">繁中</span>
+    </button>
 
     <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="headerPanel">
       <span data-i18n="nav.menu">Menu</span>
@@ -97,11 +98,12 @@
       </nav>
 
       <div class="header-actions">
-        <div class="language-switch desktop-language-switch" role="group" aria-label="Language / 語言">
-          <button class="language-option" type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="true">English</button>
-          <button class="language-option" type="button" lang="zh-Hant" data-lang="zh" aria-label="繁體中文" aria-pressed="false">繁中</button>
-        </div>
         <a class="btn ghost" href="assets/resume/CV_Adam_US_20260730.pdf" target="_blank" rel="noopener" download data-i18n="actions.resume">Resume</a>
+        <button class="language-switch desktop-language-switch" type="button" role="switch" aria-label="繁體中文 / Traditional Chinese" aria-checked="false">
+          <span class="language-label-en" lang="en" aria-hidden="true">English</span>
+          <span class="language-track" aria-hidden="true"></span>
+          <span class="language-label-zh" lang="zh-Hant" aria-hidden="true">繁中</span>
+        </button>
         <button class="btn ghost theme-toggle" type="button" aria-label="Toggle theme">
           <i class="ri-sun-line" aria-hidden="true"></i>
           <span class="theme-toggle-label" data-i18n="theme.light">Light</span>
@@ -3379,11 +3381,11 @@
       </div>
       <div class="footer-meta">
         <p class="footer-copyright"><span data-i18n="footer.copyright">© 2026 Adam Tang.</span> <span data-i18n="footer.rights">All rights reserved.</span></p>
-        <span class="footer-version"><span data-i18n="footer.version">Version</span> <code id="site-version">v1.0.8</code></span>
+        <span class="footer-version"><span data-i18n="footer.version">Version</span> <code id="site-version">v1.0.9</code></span>
       </div>
     </div>
   </footer>
 
-  <script src="./assets/js/script.js?v=1.0.7"></script>
+  <script src="./assets/js/script.js?v=1.0.9"></script>
 </body>
 </html>

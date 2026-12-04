@@ -61,7 +61,7 @@ if (!(sources["navigation.js"] || "").includes('./mobile-menu.js')) {
 
 const responsibilityChecks = {
   "data.js": ["createDataStore", "ensureData", "loadJson"],
-  "i18n.js": ["createI18nController", "applyTranslations", "languageOptions", "i18nBasePath", "pageTitleKey"],
+  "i18n.js": ["createI18nController", "applyTranslations", "languageSwitches", "i18nBasePath", "pageTitleKey"],
   "projects.js": ["createProjectsController", "render", "setFilter"],
   "experience.js": ["renderExperience"],
   "carousel.js": ["createCarouselController", "licenseViewport", "setFilter"],
