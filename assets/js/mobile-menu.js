@@ -1,4 +1,4 @@
-export function createMobileMenuController({ closeLanguageMenu = () => {} } = {}) {
+export function createMobileMenuController() {
   const mobileMenuToggle = document.querySelector(".mobile-menu-toggle");
   const siteHeader = document.querySelector(".site-header");
   const mobileMenuQuery = window.matchMedia("(max-width: 1180px)");
@@ -14,7 +14,6 @@ export function createMobileMenuController({ closeLanguageMenu = () => {} } = {}
 
   function openMobileMenu() {
     if (!mobileMenuToggle || !siteHeader) return;
-    closeLanguageMenu();
     siteHeader.classList.add("menu-open");
     mobileMenuToggle.setAttribute("aria-expanded", "true");
     const icon = mobileMenuToggle.querySelector("i");

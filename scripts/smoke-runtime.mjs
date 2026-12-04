@@ -336,7 +336,7 @@ try {
       return {
         contained: language.left >= brand.right && language.right <= menu.left && menu.right <= window.innerWidth,
         pinned: menu.top >= 0 && menu.bottom <= 120 && language.top >= 0 && language.bottom <= 120,
-        count: header.querySelectorAll(".lang-quick-option").length
+        count: header.querySelectorAll(".mobile-lang-pill .language-option").length
       };
     });
     if (!controls.pinned || !controls.contained || controls.count !== 2) {
@@ -350,11 +350,11 @@ try {
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.click('.lang-quick-option[data-lang="zh"]');
+  await page.click('.mobile-lang-pill .language-option[data-lang="zh"]');
   await page.waitForFunction(() => document.documentElement.lang === "zh-Hant");
   const quickZhJourney = await page.locator('.journey-heading [data-i18n="journey.eyebrow"]').textContent();
   if (quickZhJourney?.trim() !== "我的旅程") throw new Error(`Mobile quick language switch did not translate journey: ${quickZhJourney}`);
-  await page.click('.lang-quick-option[data-lang="en"]');
+  await page.click('.mobile-lang-pill .language-option[data-lang="en"]');
   await page.waitForFunction(() => document.documentElement.lang === "en");
   await page.click(".mobile-menu-toggle");
   await page.click('.site-nav a[href="#projects"]');
@@ -443,12 +443,41 @@ try {
   await page.click(".theme-toggle");
   await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
 
-  await page.click(".lang-toggle");
-  await page.click('.lang-option[data-lang="zh"]');
+  const projectsNav = page.locator('.site-nav a[href="#projects"]');
+  const waitForProjectsHeading = () => page.waitForFunction(() => {
+    const header = document.querySelector(".site-header").getBoundingClientRect();
+    const heading = document.querySelector("#projects h2").getBoundingClientRect();
+    return heading.top >= header.bottom && heading.bottom < window.innerHeight;
+  });
+  await projectsNav.click();
+  await waitForProjectsHeading();
+
+  const chineseButton = page.locator('.desktop-language-switch .language-option[data-lang="zh"]');
+  await chineseButton.focus();
+  await page.keyboard.press("Space");
   await page.waitForFunction(() => document.documentElement.lang === "zh-Hant");
   await page.waitForFunction(() => document.querySelectorAll("#projectGrid .reveal-target").length === 23);
 
   await page.waitForFunction(() => document.querySelector('[data-project-id="production-copilot"]')?.open);
+
+  await waitForProjectsHeading();
+  if (await chineseButton.getAttribute("aria-pressed") !== "true") {
+    throw new Error("Desktop language switch does not indicate the selected language");
+  }
+
+  for (const width of [1181, 1240, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    const controlsFit = await page.evaluate(() => {
+      const rect = (selector) => document.querySelector(selector).getBoundingClientRect();
+      const nav = [...document.querySelectorAll(".site-nav a")].map(link => link.getBoundingClientRect());
+      return rect(".brand").right <= nav[0].left
+        && nav.at(-1).right <= rect(".desktop-language-switch").left
+        && rect(".desktop-language-switch").width > 0
+        && rect(".mobile-lang-pill").width === 0
+        && rect(".theme-toggle").right <= window.innerWidth;
+    });
+    if (!controlsFit) throw new Error(`Desktop header controls overlap at ${width}px`);
+  }
 
   const translatedTitle = await page.locator("#projectGrid [data-project-id] h3").first().textContent();
   if (!translatedTitle?.trim()) throw new Error("Translated project title is empty after switching to zh");
@@ -472,13 +501,14 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.documentElement.lang === "zh-Hant");
+  await waitForProjectsHeading();
   if (await page.locator("html").getAttribute("data-theme") !== "dark") {
     throw new Error("Portfolio theme did not persist after reload");
   }
 
-  await page.click(".lang-toggle");
-  await page.click('.lang-option[data-lang="en"]');
+  await page.click('.desktop-language-switch .language-option[data-lang="en"]');
   await page.waitForFunction(() => document.documentElement.lang === "en");
+  await waitForProjectsHeading();
   await page.click(".theme-toggle");
   await page.waitForFunction(() => document.documentElement.dataset.theme === "light");
 
@@ -502,7 +532,7 @@ try {
 
   for (const language of ["en", "zh"]) {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.click(`.lang-quick-option[data-lang="${language}"]`);
+    await page.click(`.mobile-lang-pill .language-option[data-lang="${language}"]`);
     const label = language === "en" ? "Version" : "版本";
     await page.waitForFunction(expected => document.querySelector('[data-i18n="footer.version"]').textContent === expected, label);
 

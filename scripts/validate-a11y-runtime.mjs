@@ -17,9 +17,8 @@ const requiredRuntimeFragments = [
   "setSafeTranslatedMarkup(element, value)",
   '"Switch to " + targetLabel.toLowerCase() + " theme"',
   '"切換至" + targetLabel + "模式"',
-  'languageToggle?.addEventListener("keydown"',
-  'languageMenu?.addEventListener("keydown"',
-  '["ArrowDown", "ArrowUp", "Home", "End"]',
+  'document.querySelectorAll(".language-option")',
+  'option.setAttribute("aria-pressed", String(option.dataset.lang === currentLang))',
   'event.key === "Escape"',
   "createMobileMenuController",
   "closeMobileMenu({ restoreFocus: true })"
