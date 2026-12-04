@@ -1,6 +1,7 @@
-import { createMobileMenuController } from "./mobile-menu.js?v=1.0.6";
+import { createMobileMenuController } from "./mobile-menu.js?v=1.0.7";
 
 export function createNavigationController({ prefersReducedMotion }) {
+  const sectionActivationLine = 180;
   const navLinks = Array.from(document.querySelectorAll(".site-nav a"));
   const brandLink = document.querySelector(".brand");
   const backToTop = document.getElementById("backToTop");
@@ -23,7 +24,7 @@ export function createNavigationController({ prefersReducedMotion }) {
     let activeLink = navSections[0]?.link;
 
     navSections.forEach(({ link, target }) => {
-      if (target.getBoundingClientRect().top <= 180) activeLink = link;
+      if (target.getBoundingClientRect().top <= sectionActivationLine) activeLink = link;
     });
 
     navLinks.forEach((link) => {
@@ -44,11 +45,10 @@ export function createNavigationController({ prefersReducedMotion }) {
   }
 
   function preserveSectionPosition() {
-    const referenceLine = (siteHeader?.getBoundingClientRect().bottom ?? 0) + 40;
     const sections = document.querySelectorAll("main > .section");
     let anchor = sections[0];
     for (const section of sections) {
-      if (section.getBoundingClientRect().top > referenceLine) break;
+      if (section.getBoundingClientRect().top > sectionActivationLine) break;
       anchor = section;
     }
     if (!anchor || window.scrollY === 0) return;

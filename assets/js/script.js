@@ -5,6 +5,6 @@ window.__PORTFOLIO_CONFIG__ = {
   }
 };
 
-import("./app.js?v=1.0.6").catch((error) => {
+import("./app.js?v=1.0.7").catch((error) => {
   console.error("portfolio: unable to start runtime", error);
 });
