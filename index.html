@@ -1749,7 +1749,7 @@
             </div>
             <p class="label project-dates"><i class="ri-calendar-line" aria-hidden="true"></i><span>Mar 2022 - Oct 2025</span></p>
             <h3>HERAKLION</h3>
-            <p class="project-desc">Material lifecycle knowledge graph with SPARQL analytics powering sustainability reporting.</p>
+            <p class="project-desc">A resilience data space for municipal crisis preparedness and response, integrating heterogeneous data and a knowledge graph.</p>
             <div class="chips project-chips"><span class="chip">Python</span><span class="chip">Knowledge Graph</span><span class="chip project-chip-extra">SPARQL</span><span class="chip project-chip-extra">ETL</span><span class="chip project-chip-extra">CI/CD</span><span class="chip project-chip-count">+3</span></div>
             <span class="project-summary-action"><span class="project-summary-action-text">Open case study</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></span>
           </div>
@@ -1834,19 +1834,19 @@
       <details class="project card-surface" data-category="genai" data-project-id="ollama-docker">
         <summary class="project-summary">
           <div class="project-media">
-            <img class="project-img" src="assets/images/project-ollama-docker-v2.webp" alt="Ollama Docker Deployment — Representative project view" loading="lazy" decoding="async">
+            <img class="project-img" src="assets/images/project-ollama-docker-v2.webp" alt="On-Premises LLM Hosting with Ollama — Representative project view" loading="lazy" decoding="async">
           </div>
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-server-line" aria-hidden="true"></i></span>
               <span class="project-index">10</span>
               <span class="pill">GenAI</span>
-              <span class="project-status">Open-source deployment</span>
+              <span class="project-status">Internal inference deployment</span>
             </div>
             <p class="label project-dates"><i class="ri-calendar-line" aria-hidden="true"></i><span>Apr 2024 - Mar 2025</span></p>
-            <h3>Ollama Docker Deployment</h3>
-            <p class="project-desc">Reproducible container setup for local LLM serving, persistence, service integration, and hosted demonstrations.</p>
-            <div class="chips project-chips"><span class="chip">Ollama</span><span class="chip">Docker Compose</span><span class="chip project-chip-extra">Python</span><span class="chip project-chip-extra">Azure</span><span class="chip project-chip-extra">REST</span><span class="chip project-chip-count">+3</span></div>
+            <h3>On-Premises LLM Hosting with Ollama</h3>
+            <p class="project-desc">Internal LLM hosting for sensitive R&amp;D data with Ollama, Docker Compose, and two NVIDIA A40 GPUs.</p>
+            <div class="chips project-chips"><span class="chip">Ollama</span><span class="chip">2 × NVIDIA A40</span><span class="chip project-chip-extra">Docker Compose</span><span class="chip project-chip-extra">Python</span><span class="chip project-chip-extra">REST API</span><span class="chip project-chip-count">+3</span></div>
             <span class="project-summary-action"><span class="project-summary-action-text">Open case study</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></span>
           </div>
         </summary>
@@ -1858,28 +1858,28 @@
             </div>
             <div class="project-meta-block">
               <p class="project-detail-label"><i class="ri-checkbox-circle-line" aria-hidden="true"></i><span>Status</span></p>
-              <p class="project-meta-value">Open-source deployment</p>
+              <p class="project-meta-value">Internal inference deployment</p>
             </div>
           </div>
           <div class="project-narrative-grid">
             <section class="project-detail-card">
               <h4 class="project-detail-title"><i class="ri-question-line" aria-hidden="true"></i><span>Problem to solve</span></h4>
-              <p>Local LLM experimentation becomes difficult to reproduce when model serving, dependencies, persistence, and network settings are installed manually on each machine.</p>
+              <p>Defence R&amp;D, civil security research (including HERAKLION’s municipal resilience and crisis management work), and automotive R&amp;D needed a way to use local models with sensitive documents and engineering data. The hosting setup kept inference and model storage within the organisation’s infrastructure.</p>
             </section>
             <section class="project-detail-card">
               <h4 class="project-detail-title"><i class="ri-hammer-line" aria-hidden="true"></i><span>What I built</span></h4>
               <ul class="project-detail-list">
-              <li>Packaged Ollama and its supporting service configuration into a repeatable Docker Compose workflow.</li>
-              <li>Documented model startup, persistence, environment settings, and deployment paths.</li>
-              <li>Published a public repository and hosted demonstration endpoint for easier evaluation.</li>
+              <li>Adapted an open-source Docker Compose setup for internal Ollama model serving.</li>
+              <li>Configured the GPU-backed runtime for an on-premises server with two NVIDIA A40 cards.</li>
+              <li>Documented model startup, persistent storage, and the internal API path so teams could reproduce and reuse the setup.</li>
             </ul>
             </section>
             <section class="project-detail-card">
               <h4 class="project-detail-title"><i class="ri-code-box-line" aria-hidden="true"></i><span>Technical implementation</span></h4>
               <ul class="project-detail-list">
-              <li>Docker Compose defines the model runtime, service networking, volumes, and application dependencies.</li>
-              <li>Python service code exposes health and model-facing integration points for local or hosted use.</li>
-              <li>Environment-based configuration keeps development and cloud deployment paths aligned.</li>
+              <li>Two NVIDIA A40 GPUs provide 48 GB of VRAM each, for 96 GB of total nominal GPU memory.</li>
+              <li>Docker Compose defines the runtime, service network, and persistent volumes. Python applications access models through the Ollama API.</li>
+              <li>In a published NetLLMBench test using Ollama and 2 × A40, Llama 3 70B (8-bit) generated about 7.5 tokens/s and Llama 3 8B (FP16) about 33 tokens/s. These figures refer to the external test setup.</li>
             </ul>
             </section>
           </div>
@@ -1888,23 +1888,23 @@
           <ol class="architecture-flow">
           <li class="architecture-step">
             <span class="architecture-step-index">01</span>
-            <strong>Client</strong>
-            <p>Local applications or API users send prompts or health requests.</p>
+            <strong>Internal applications</strong>
+            <p>Engineering tools send prompts to the hosted model endpoint from within the organisation’s environment.</p>
           </li>
           <li class="architecture-step">
             <span class="architecture-step-index">02</span>
-            <strong>Application service</strong>
-            <p>Python integration layer validates and forwards model operations.</p>
+            <strong>Application integration</strong>
+            <p>Python clients call the Ollama API to request model inference and receive responses.</p>
           </li>
           <li class="architecture-step">
             <span class="architecture-step-index">03</span>
-            <strong>Model runtime</strong>
-            <p>Ollama serves configured models inside an isolated container with persistent storage.</p>
+            <strong>GPU model runtime</strong>
+            <p>Containerised Ollama runs on a server equipped with two NVIDIA A40 GPUs.</p>
           </li>
           <li class="architecture-step">
             <span class="architecture-step-index">04</span>
-            <strong>Delivery</strong>
-            <p>Docker Compose runs locally; the same configuration can be adapted for hosted demonstrations.</p>
+            <strong>Persistent model storage</strong>
+            <p>Docker volumes keep model files on the server across container restarts.</p>
           </li>
           </ol>
           </section>
@@ -1912,16 +1912,15 @@
             <section class="project-detail-card">
               <h4 class="project-detail-title"><i class="ri-line-chart-line" aria-hidden="true"></i><span>Outcome &amp; evidence</span></h4>
               <ul class="project-outcome-list">
-              <li>Makes a multi-service local LLM environment reproducible with one documented startup path.</li>
-              <li>Provides a reusable base for later RAG, chatbot, and copilot prototypes.</li>
-              <li>Demonstrates container, API, and model-runtime integration beyond notebook experimentation.</li>
+              <li>Enabled teams working with sensitive R&amp;D data to run LLM inference on premises.</li>
+              <li>Provided documented model hosting for internal applications and local RAG prototypes.</li>
             </ul>
             </section>
         <section class="project-detail-card">
           <h4 class="project-detail-title"><i class="ri-links-line" aria-hidden="true"></i><span>Project links</span></h4>
           <div class="project-links">
-            <a class="project-link" href="https://github.com/adam951502/ollama-docker" target="_blank" rel="noopener"><i class="ri-github-line" aria-hidden="true"></i><span>GitHub</span></a>
-            <a class="project-link" href="https://ollama-docker.azurewebsites.net/" target="_blank" rel="noopener"><i class="ri-external-link-line" aria-hidden="true"></i><span>Demo</span></a>
+            <a class="project-link" href="https://github.com/adam951502/ollama-docker" target="_blank" rel="noopener"><i class="ri-github-line" aria-hidden="true"></i><span>Docker Compose reference (fork)</span></a>
+            <a class="project-link" href="https://mediatum.ub.tum.de/doc/1759791/kcf28g7qtggkzwspep8jmpn6z.netllmbench.pdf#page=4" target="_blank" rel="noopener"><i class="ri-file-chart-line" aria-hidden="true"></i><span>NetLLMBench · dual-A40 measurements</span></a>
           </div>
         </section>
           </div>
@@ -3389,7 +3388,7 @@
       </div>
       <div class="footer-meta">
         <p class="footer-copyright"><span data-i18n="footer.copyright">© 2026 Adam Tang.</span> <span data-i18n="footer.rights">All rights reserved.</span></p>
-        <span class="footer-version"><span data-i18n="footer.version">Version</span> <code id="site-version">v1.0.4</code></span>
+        <span class="footer-version"><span data-i18n="footer.version">Version</span> <code id="site-version">v1.0.5</code></span>
       </div>
     </div>
   </footer>
