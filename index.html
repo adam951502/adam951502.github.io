@@ -654,12 +654,12 @@
             </div>
           </summary>
           <div class="disclosure-body">
-            <p class="muted">Taiwan-based freelance and independent engineering practice delivering client-requested AI/software systems while building products and R&amp;D tools across GenAI, computer vision, full-stack platforms, quantitative research, and data automation.</p>
+            <p class="muted">Taiwan-based freelance and independent engineering practice delivering client-requested AI/software systems while building products and R&amp;D tools across GenAI, computer vision, full-stack platforms, and data automation.</p>
             <details class="inline-details">
               <summary>Key work</summary>
               <ul class="mini-list">
                 <li>Client-requested systems: Production Planning Copilot; 888 Card Market Platform; Multi-box UDI Data Matrix Decoder; UDI Shipping Assistance System; and the ongoing T93.Lab Collection &amp; Market Platform.</li>
-                <li>Independent products &amp; R&amp;D: T93.Lab Portfolio Analytics Workspace, quan — Taiwan Quant Research Toolkit, and PSA / SNKRDUNK card-price automation with Telegram workflows.</li>
+                <li>Independent products &amp; R&amp;D: T93.Lab Portfolio Analytics Workspace and PSA / SNKRDUNK card-price automation with Telegram workflows.</li>
                 <li>Owned solution architecture through delivery across agentic RAG, Python/FastAPI services, Vue/Node full-stack apps, OpenCV/GS1 workflows, Supabase/Postgres, Cloudflare/Docker, market-data APIs, and automated testing.</li>
                 <li>Turned ambiguous operational needs into testable workflows with authentication, auditability, fallbacks, caching, and CI/CD rather than one-off prototypes.</li>
               </ul>
@@ -1190,101 +1190,6 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="genai" data-project-id="mcp-graphdb">
-        <summary class="project-summary">
-          <div class="project-media">
-            <img class="project-img" src="assets/images/project-mcp-graphdb-v2.webp" alt="GraphDB MCP Server — Representative project view" loading="lazy" decoding="async">
-          </div>
-          <div class="project-summary-body">
-            <div class="project-kicker">
-              <span class="project-card-icon"><i class="ri-node-tree" aria-hidden="true"></i></span>
-              <span class="project-index">03</span>
-              <span class="pill">GenAI</span>
-              <span class="project-status">Open-source connector</span>
-            </div>
-            <p class="label project-dates"><i class="ri-calendar-line" aria-hidden="true"></i><span>May 2025 - Jun 2025</span></p>
-            <h3>GraphDB MCP Server</h3>
-            <p class="project-desc">Open-source Model Context Protocol connector that gives LLM clients controlled, read-only access to GraphDB repositories and SPARQL.</p>
-            <div class="chips project-chips"><span class="chip">MCP</span><span class="chip">GraphDB</span><span class="chip project-chip-extra">SPARQL</span><span class="chip project-chip-extra">JavaScript</span><span class="chip project-chip-extra">LLM tools</span><span class="chip project-chip-count">+3</span></div>
-            <span class="project-summary-action"><span class="project-summary-action-text">Open case study</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></span>
-          </div>
-        </summary>
-        <div class="project-case-body">
-          <div class="project-case-meta">
-            <div class="project-meta-block">
-              <p class="project-detail-label"><i class="ri-user-star-line" aria-hidden="true"></i><span>Role &amp; ownership</span></p>
-              <p class="project-meta-value">Protocol &amp; knowledge-graph engineer</p>
-            </div>
-            <div class="project-meta-block">
-              <p class="project-detail-label"><i class="ri-checkbox-circle-line" aria-hidden="true"></i><span>Status</span></p>
-              <p class="project-meta-value">Open-source connector</p>
-            </div>
-          </div>
-          <div class="project-narrative-grid">
-            <section class="project-detail-card">
-              <h4 class="project-detail-title"><i class="ri-question-line" aria-hidden="true"></i><span>Problem to solve</span></h4>
-              <p>LLM clients needed a narrow, read-only way to inspect approved knowledge graphs and execute SPARQL without receiving broad database credentials or write access.</p>
-            </section>
-            <section class="project-detail-card">
-              <h4 class="project-detail-title"><i class="ri-hammer-line" aria-hidden="true"></i><span>What I built</span></h4>
-              <ul class="project-detail-list">
-              <li>Implemented an MCP server that exposes GraphDB repository discovery and read-only SPARQL operations as model tools.</li>
-              <li>Defined the protocol boundary between conversational clients and the semantic database.</li>
-              <li>Published the connector and its usage documentation as an open-source repository.</li>
-            </ul>
-            </section>
-            <section class="project-detail-card">
-              <h4 class="project-detail-title"><i class="ri-code-box-line" aria-hidden="true"></i><span>Technical implementation</span></h4>
-              <ul class="project-detail-list">
-              <li>JavaScript MCP server accepts structured tool requests from compatible LLM clients.</li>
-              <li>GraphDB HTTP endpoints execute repository discovery and read-only SPARQL queries.</li>
-              <li>Responses are normalized for conversational use while the server preserves a constrained access surface.</li>
-            </ul>
-            </section>
-          </div>
-          <section class="project-architecture-section">
-            <h4 class="project-detail-title"><i class="ri-node-tree" aria-hidden="true"></i><span>Architecture path</span></h4>
-          <ol class="architecture-flow">
-          <li class="architecture-step">
-            <span class="architecture-step-index">01</span>
-            <strong>LLM client</strong>
-            <p>An MCP-compatible assistant requests graph discovery or a bounded query.</p>
-          </li>
-          <li class="architecture-step">
-            <span class="architecture-step-index">02</span>
-            <strong>MCP server</strong>
-            <p>Tool schemas validate requests and enforce the read-only connector boundary.</p>
-          </li>
-          <li class="architecture-step">
-            <span class="architecture-step-index">03</span>
-            <strong>GraphDB</strong>
-            <p>Repository APIs and SPARQL endpoints evaluate approved semantic queries.</p>
-          </li>
-          <li class="architecture-step">
-            <span class="architecture-step-index">04</span>
-            <strong>Grounded result</strong>
-            <p>Normalized graph results return to the model for explanation or downstream reasoning.</p>
-          </li>
-          </ol>
-          </section>
-          <div class="project-evidence-grid">
-            <section class="project-detail-card">
-              <h4 class="project-detail-title"><i class="ri-line-chart-line" aria-hidden="true"></i><span>Outcome &amp; evidence</span></h4>
-              <ul class="project-outcome-list">
-              <li>Shows practical integration of the Model Context Protocol with enterprise semantic infrastructure.</li>
-              <li>Reduces the privilege surface by focusing the public connector on read-only graph access.</li>
-              <li>Reuses knowledge-graph experience from sustainability and R&amp;D systems in a portable developer tool.</li>
-            </ul>
-            </section>
-        <section class="project-detail-card">
-          <h4 class="project-detail-title"><i class="ri-links-line" aria-hidden="true"></i><span>Project links</span></h4>
-          <div class="project-links">
-            <a class="project-link" href="https://github.com/adam951502/mcp-graphdb" target="_blank" rel="noopener"><i class="ri-github-line" aria-hidden="true"></i><span>GitHub</span></a>
-          </div>
-        </section>
-          </div>
-        </div>
-      </details>
       <details class="project card-surface" data-category="data" data-project-id="snkr-psa-automation">
         <summary class="project-summary">
           <div class="project-media">
@@ -1293,7 +1198,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-price-tag-3-line" aria-hidden="true"></i></span>
-              <span class="project-index">04</span>
+              <span class="project-index">03</span>
               <span class="pill">Data</span>
               <span class="project-status">Active automation</span>
             </div>
@@ -1383,7 +1288,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-line-chart-line" aria-hidden="true"></i></span>
-              <span class="project-index">05</span>
+              <span class="project-index">04</span>
               <span class="pill">Data</span>
               <span class="project-status">Active build</span>
             </div>
@@ -1473,7 +1378,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-stack-line" aria-hidden="true"></i></span>
-              <span class="project-index">06</span>
+              <span class="project-index">05</span>
               <span class="pill">Web</span>
               <span class="project-status">Ongoing client product</span>
             </div>
@@ -1560,96 +1465,6 @@
           </div>
         </div>
       </details>
-      <details class="project card-surface" data-category="data" data-project-id="quan">
-        <summary class="project-summary">
-          <div class="project-media">
-            <img class="project-img" src="assets/images/project-quan.svg" alt="quan — Taiwan Quant Research Toolkit — Representative project view" loading="lazy" decoding="async">
-          </div>
-          <div class="project-summary-body">
-            <div class="project-kicker">
-              <span class="project-card-icon"><i class="ri-line-chart-line" aria-hidden="true"></i></span>
-              <span class="project-index">07</span>
-              <span class="pill">Data</span>
-              <span class="project-status">Research framework</span>
-            </div>
-            <p class="label project-dates"><i class="ri-calendar-line" aria-hidden="true"></i><span>Jul 2026 - Present</span></p>
-            <h3>quan — Taiwan Quant Research Toolkit</h3>
-            <p class="project-desc">Python research-to-paper-trading framework with Taiwan market data, cost-aware backtests, walk-forward validation, and Shioaji adapters.</p>
-            <div class="chips project-chips"><span class="chip">Python</span><span class="chip">Backtrader</span><span class="chip project-chip-extra">Shioaji</span><span class="chip project-chip-extra">Pandas</span><span class="chip project-chip-extra">Pytest</span><span class="chip project-chip-count">+3</span></div>
-            <span class="project-summary-action"><span class="project-summary-action-text">Open case study</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></span>
-          </div>
-        </summary>
-        <div class="project-case-body">
-          <div class="project-case-meta">
-            <div class="project-meta-block">
-              <p class="project-detail-label"><i class="ri-user-star-line" aria-hidden="true"></i><span>Role &amp; ownership</span></p>
-              <p class="project-meta-value">Quant research &amp; platform engineer</p>
-            </div>
-            <div class="project-meta-block">
-              <p class="project-detail-label"><i class="ri-checkbox-circle-line" aria-hidden="true"></i><span>Status</span></p>
-              <p class="project-meta-value">Research framework</p>
-            </div>
-          </div>
-          <div class="project-narrative-grid">
-            <section class="project-detail-card">
-              <h4 class="project-detail-title"><i class="ri-question-line" aria-hidden="true"></i><span>Problem to solve</span></h4>
-              <p>Taiwan-market research needs consistent data, realistic costs, repeatable backtests, strong validation, and a safe path from strategy output to paper execution before any live deployment.</p>
-            </section>
-            <section class="project-detail-card">
-              <h4 class="project-detail-title"><i class="ri-hammer-line" aria-hidden="true"></i><span>What I built</span></h4>
-              <ul class="project-detail-list">
-              <li>Designed a layered Python package and CLI for data preparation, strategy research, reporting, and broker-neutral execution.</li>
-              <li>Implemented Taiwan futures cost models, continuous-contract helpers, strategy comparison, parameter sweeps, and walk-forward validation.</li>
-              <li>Integrated paper execution and Shioaji adapters with market-hours, expiry, order-size, kill-switch, rate-limit, and reconciliation guards.</li>
-            </ul>
-            </section>
-            <section class="project-detail-card">
-              <h4 class="project-detail-title"><i class="ri-code-box-line" aria-hidden="true"></i><span>Technical implementation</span></h4>
-              <ul class="project-detail-list">
-              <li>Canonical OHLCV pipeline with Yahoo Finance, FinMind, TAIFEX, local CSV, and Shioaji real-time adapters.</li>
-              <li>Backtrader event-driven research with eleven strategy templates, external strategy loading, metrics, CSV/JSON reports, and SVG charts.</li>
-              <li>Target-position runtime separates strategy decisions from broker orders so the same logic can move from dry-run to simulation safely.</li>
-            </ul>
-            </section>
-          </div>
-          <section class="project-architecture-section">
-            <h4 class="project-detail-title"><i class="ri-node-tree" aria-hidden="true"></i><span>Architecture path</span></h4>
-          <ol class="architecture-flow">
-          <li class="architecture-step">
-            <span class="architecture-step-index">01</span>
-            <strong>Market data</strong>
-            <p>Downloaders and adapters normalize OHLCV, futures contracts, calendars, and live ticks.</p>
-          </li>
-          <li class="architecture-step">
-            <span class="architecture-step-index">02</span>
-            <strong>Research</strong>
-            <p>Strategies run through Backtrader with Taiwan-market costs, benchmarks, optimization, and walk-forward validation.</p>
-          </li>
-          <li class="architecture-step">
-            <span class="architecture-step-index">03</span>
-            <strong>Decision</strong>
-            <p>Validated strategy output is converted into target positions rather than direct orders.</p>
-          </li>
-          <li class="architecture-step">
-            <span class="architecture-step-index">04</span>
-            <strong>Execution</strong>
-            <p>Runtime guards, paper/Shioaji adapters, callbacks, reconciliation, and reports control downstream execution.</p>
-          </li>
-          </ol>
-          </section>
-          <div class="project-evidence-grid">
-            <section class="project-detail-card">
-              <h4 class="project-detail-title"><i class="ri-line-chart-line" aria-hidden="true"></i><span>Outcome &amp; evidence</span></h4>
-              <ul class="project-outcome-list">
-              <li>Delivered a repeatable research-to-paper-trading foundation with automated tests and explicit safety boundaries.</li>
-              <li>Made strategies extensible without modifying the core package through scaffolding, config files, and external loading.</li>
-              <li>Documents limitations clearly: the framework is research infrastructure, not a claim of profitable or unattended live trading.</li>
-            </ul>
-            </section>
-
-          </div>
-        </div>
-      </details>
       <details class="project card-surface" data-category="web" data-project-id="shipping-assistant">
         <summary class="project-summary">
           <div class="project-media">
@@ -1658,7 +1473,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-qr-scan-2-line" aria-hidden="true"></i></span>
-              <span class="project-index">08</span>
+              <span class="project-index">06</span>
               <span class="pill">Web</span>
               <span class="project-status">Client operational system</span>
             </div>
@@ -1748,7 +1563,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-qr-scan-2-line" aria-hidden="true"></i></span>
-              <span class="project-index">09</span>
+              <span class="project-index">07</span>
               <span class="pill">Data</span>
               <span class="project-status">Client computer-vision POC</span>
             </div>
@@ -1838,7 +1653,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-store-2-line" aria-hidden="true"></i></span>
-              <span class="project-index">10</span>
+              <span class="project-index">08</span>
               <span class="pill">Web</span>
               <span class="project-status">Client full-stack system</span>
             </div>
@@ -1928,7 +1743,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-database-2-line" aria-hidden="true"></i></span>
-              <span class="project-index">11</span>
+              <span class="project-index">09</span>
               <span class="pill">Data</span>
               <span class="project-status">Research data space</span>
             </div>
@@ -2024,7 +1839,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-server-line" aria-hidden="true"></i></span>
-              <span class="project-index">12</span>
+              <span class="project-index">10</span>
               <span class="pill">GenAI</span>
               <span class="project-status">Open-source deployment</span>
             </div>
@@ -2120,7 +1935,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-global-line" aria-hidden="true"></i></span>
-              <span class="project-index">13</span>
+              <span class="project-index">11</span>
               <span class="pill">Web</span>
               <span class="project-status">Founder-led product</span>
             </div>
@@ -2210,7 +2025,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-global-line" aria-hidden="true"></i></span>
-              <span class="project-index">14</span>
+              <span class="project-index">12</span>
               <span class="pill">Web</span>
               <span class="project-status">Public information site</span>
             </div>
@@ -2308,7 +2123,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-database-2-line" aria-hidden="true"></i></span>
-              <span class="project-index">15</span>
+              <span class="project-index">13</span>
               <span class="pill">Data</span>
               <span class="project-status">Learning demonstrator</span>
             </div>
@@ -2403,7 +2218,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-database-2-line" aria-hidden="true"></i></span>
-              <span class="project-index">16</span>
+              <span class="project-index">14</span>
               <span class="pill">Data</span>
               <span class="project-status">Sustainability data prototype</span>
             </div>
@@ -2493,7 +2308,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-tools-line" aria-hidden="true"></i></span>
-              <span class="project-index">17</span>
+              <span class="project-index">15</span>
               <span class="pill">Mechanics</span>
               <span class="project-status">Research simulation</span>
             </div>
@@ -2583,7 +2398,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-tools-line" aria-hidden="true"></i></span>
-              <span class="project-index">18</span>
+              <span class="project-index">16</span>
               <span class="pill">Mechanics</span>
               <span class="project-status">Master&#39;s thesis</span>
             </div>
@@ -2673,7 +2488,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-database-2-line" aria-hidden="true"></i></span>
-              <span class="project-index">19</span>
+              <span class="project-index">17</span>
               <span class="pill">Data</span>
               <span class="project-status">Decision-analysis project</span>
             </div>
@@ -2768,7 +2583,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-tools-line" aria-hidden="true"></i></span>
-              <span class="project-index">20</span>
+              <span class="project-index">18</span>
               <span class="pill">Mechanics</span>
               <span class="project-status">Experimental engineering</span>
             </div>
@@ -2858,7 +2673,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-database-2-line" aria-hidden="true"></i></span>
-              <span class="project-index">21</span>
+              <span class="project-index">19</span>
               <span class="pill">Data</span>
               <span class="project-status">Energy analytics</span>
             </div>
@@ -2953,7 +2768,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-database-2-line" aria-hidden="true"></i></span>
-              <span class="project-index">22</span>
+              <span class="project-index">20</span>
               <span class="pill">Data</span>
               <span class="project-status">Laboratory analysis</span>
             </div>
@@ -3043,7 +2858,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-database-2-line" aria-hidden="true"></i></span>
-              <span class="project-index">23</span>
+              <span class="project-index">21</span>
               <span class="pill">Data</span>
               <span class="project-status">Biomedical signal research</span>
             </div>
@@ -3133,7 +2948,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-tools-line" aria-hidden="true"></i></span>
-              <span class="project-index">24</span>
+              <span class="project-index">22</span>
               <span class="pill">Mechanics</span>
               <span class="project-status">Manufacturing project</span>
             </div>
@@ -3223,7 +3038,7 @@
           <div class="project-summary-body">
             <div class="project-kicker">
               <span class="project-card-icon"><i class="ri-tools-line" aria-hidden="true"></i></span>
-              <span class="project-index">25</span>
+              <span class="project-index">23</span>
               <span class="pill">Mechanics</span>
               <span class="project-status">Embedded control project</span>
             </div>
@@ -3574,7 +3389,7 @@
       </div>
       <div class="footer-meta">
         <p class="footer-copyright"><span data-i18n="footer.copyright">© 2026 Adam Tang.</span> <span data-i18n="footer.rights">All rights reserved.</span></p>
-        <span class="footer-version"><span data-i18n="footer.version">Version</span> <code id="site-version">v1.0.3</code></span>
+        <span class="footer-version"><span data-i18n="footer.version">Version</span> <code id="site-version">v1.0.4</code></span>
       </div>
     </div>
   </footer>

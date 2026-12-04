@@ -1,4 +1,4 @@
-const featuredProjects = ["production-copilot", "chatbot", "mcp-graphdb"];
+const featuredProjects = ["production-copilot", "chatbot"];
 
 export function sortProjects(items) {
   return [...items].sort((left, right) => {
