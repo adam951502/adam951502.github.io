@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5efe8" id="meta-theme-color">
+  <meta name="description" content="Adam Tang is a Taipei-based applied AI systems engineer building industrial copilots, retrieval systems, and Python backends.">
+  <link rel="canonical" href="https://adam951502.github.io/portfolio-v1.2.0/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Adam Tang | Applied AI Systems Engineer">
+  <meta property="og:description" content="Industrial copilots, retrieval systems, and Python backends by Adam Tang.">
+  <meta property="og:url" content="https://adam951502.github.io/portfolio-v1.2.0/">
+  <meta property="og:image" content="https://adam951502.github.io/assets/images/adam-avatar.png">
+  <meta property="og:image:alt" content="Portrait of Adam Tang">
+  <meta property="og:site_name" content="Adam Tang">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Adam Tang | Applied AI Systems Engineer">
+  <meta name="twitter:description" content="Industrial copilots, retrieval systems, and Python backends by Adam Tang.">
+  <meta name="twitter:image" content="https://adam951502.github.io/assets/images/adam-avatar.png">
+  <meta name="twitter:image:alt" content="Portrait of Adam Tang">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "Adam Tang | Applied AI Systems Engineer",
+    "url": "https://adam951502.github.io/portfolio-v1.2.0/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Adam Tang",
+      "url": "https://adam951502.github.io/",
+      "image": "https://adam951502.github.io/assets/images/adam-avatar.png",
+      "jobTitle": "Applied AI Systems Engineer",
+      "sameAs": [
+        "https://github.com/adam951502"
+      ],
+      "knowsLanguage": ["en", "zh-Hant", "de"]
+    }
+  }
+  </script>
+  <title>Adam Tang | Applied AI Systems Engineer (portfolio-v1.2.0)</title>
+  <link rel="shortcut icon" href="../assets/images/web-icon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Ambient decorative background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Top Sticky Header (Desktop Full Nav + Mobile Compact Quick Controls) -->
+  <header class="top-header" id="top-header">
+    <div class="container header-inner">
+      <a href="#intro" class="brand-link" aria-label="Adam Tang Home">
+        <span class="brand-monogram">AT</span>
+        <span class="brand-text">
+          <strong data-i18n="brand.name">Adam Tang</strong>
+          <small data-i18n="brand.role">Applied AI Systems Engineer</small>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#intro" class="nav-link active" data-nav="intro" aria-current="location" data-i18n="nav.intro">Intro</a>
+        <a href="#projects" class="nav-link" data-nav="projects" data-i18n="nav.projects">Projects</a>
+        <a href="#experience" class="nav-link" data-nav="experience" data-i18n="nav.experience">Experience</a>
+        <a href="#skills" class="nav-link" data-nav="skills" data-i18n="nav.skills">Skills</a>
+        <a href="#education" class="nav-link" data-nav="education" data-i18n="nav.education">Education</a>
+        <a href="#contact" class="nav-link" data-nav="contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <!-- Utility Controls (Always accessible on Mobile & Desktop) -->
+      <div class="header-actions">
+        <button type="button" class="pill-btn lang-btn language-switch" id="lang-toggle" role="switch" aria-label="繁體中文 / Traditional Chinese" aria-checked="false">
+          <i class="ri-translate-2" aria-hidden="true"></i>
+          <span id="lang-label">繁中</span>
+        </button>
+
+        <button type="button" class="icon-btn theme-btn" id="theme-toggle" aria-label="Toggle Color Theme">
+          <i class="ri-moon-line" id="theme-icon" aria-hidden="true"></i>
+        </button>
+
+        <div class="resume-dropdown" id="header-resume-dropdown">
+          <button type="button" class="primary-btn compact-btn" id="header-resume-btn" aria-expanded="false" aria-controls="resume-links">
+            <i class="ri-file-download-line" aria-hidden="true"></i>
+            <span data-i18n="actions.resume">Resume</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="dropdown-menu" id="resume-links">
+            <a href="../assets/resume/CV_Adam_US_20260730.pdf" target="_blank" rel="noopener" class="dropdown-item">
+              <i class="ri-file-pdf-2-line"></i>
+              <div>
+                <strong data-i18n="hero.download">Download US Resume</strong>
+                <small>PDF · 1-Page US Format</small>
+              </div>
+            </a>
+            <a href="../assets/resume/CV_Adam_EU_20260730.pdf" target="_blank" rel="noopener" class="dropdown-item">
+              <i class="ri-file-pdf-2-line"></i>
+              <div>
+                <strong data-i18n="hero.downloadEu">Download EU Resume</strong>
+                <small>PDF · European CV Format</small>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <noscript><p class="container">Enable JavaScript to view the project catalog and experience timeline.</p></noscript>
+    <!-- SECTION 1: BENTO HERO -->
+    <section id="intro" class="section hero-section">
+      <div class="container">
+        <div class="bento-hero">
+          <!-- Main Pitch Card -->
+          <div class="bento-card hero-main-card">
+            <div class="hero-badges">
+              <span class="status-pill">
+                <span class="pulse-dot"></span>
+                <span data-i18n="hero.location.value">Taipei, Taiwan</span>
+              </span>
+              <span class="version-tag mono">portfolio-v1.2.0</span>
+            </div>
+
+            <p class="eyebrow" data-i18n="hero.tagline">Applied AI Systems Engineer</p>
+            <h1 class="hero-title" data-i18n="hero.title">Adam Tang</h1>
+            <p class="hero-lede" data-i18n="hero.lede">
+              I build AI copilots, retrieval systems, and Python backends for manufacturing and engineering teams.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#projects" class="primary-btn">
+                <i class="ri-stack-line" aria-hidden="true"></i>
+                <span data-i18n="hero.projects">Explore Projects</span>
+              </a>
+              <a href="../assets/resume/CV_Adam_US_20260730.pdf" target="_blank" rel="noopener" class="secondary-btn">
+                <i class="ri-download-2-line" aria-hidden="true"></i>
+                <span data-i18n="hero.download">US Resume</span>
+              </a>
+              <a href="../assets/resume/CV_Adam_EU_20260730.pdf" target="_blank" rel="noopener" class="secondary-btn">
+                <i class="ri-download-2-line" aria-hidden="true"></i>
+                <span data-i18n="hero.downloadEu">EU Resume</span>
+              </a>
+            </div>
+
+            <div class="hero-availability">
+              <i class="ri-briefcase-4-line" aria-hidden="true"></i>
+              <span data-i18n="hero.availability.value">Full-time and consulting in Taiwan or remotely from Taiwan</span>
+            </div>
+          </div>
+
+          <!-- Portrait & Social Card -->
+          <div class="bento-card hero-profile-card">
+            <div class="portrait-wrap">
+              <img src="../assets/images/adam-avatar.png" alt="Portrait of Adam Tang" class="portrait-img" id="hero-portrait">
+              <div class="portrait-fallback" id="portrait-fallback" hidden>
+                <span>AT</span>
+              </div>
+            </div>
+            <div class="profile-meta">
+              <p class="profile-caption" data-i18n="hero.portrait.caption">Taipei · Freiburg · Bilingual EN/ZH</p>
+              <div class="social-row">
+                <a href="https://github.com/adam951502" target="_blank" rel="noopener" class="social-chip" aria-label="GitHub">
+                  <i class="ri-github-fill"></i>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/yu-sheng-tang/" target="_blank" rel="noopener" class="social-chip" aria-label="LinkedIn">
+                  <i class="ri-linkedin-box-fill"></i>
+                  <span>LinkedIn</span>
+                </a>
+                <a href="mailto:yushengtang1993@gmail.com" class="social-chip" aria-label="Email">
+                  <i class="ri-mail-send-line"></i>
+                  <span>Email</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Metric Bento Tiles -->
+          <div class="bento-card stat-card">
+            <span class="stat-value" data-i18n="hero.stats.years.value">8+ yrs</span>
+            <p class="stat-label" data-i18n="hero.stats.years.label">building software, data, and algorithmic systems across research and industry</p>
+          </div>
+
+          <div class="bento-card stat-card">
+            <span class="stat-value" data-i18n="hero.stats.genai.value">GenAI</span>
+            <p class="stat-label" data-i18n="hero.stats.genai.label">LLMs, RAG, Agents, LangChain, LangGraph</p>
+          </div>
+
+          <div class="bento-card stat-card">
+            <span class="stat-value" data-i18n="hero.stats.engineering.value">Engineering</span>
+            <p class="stat-label" data-i18n="hero.stats.engineering.label">Python, FastAPI, Flask, Docker, CI/CD</p>
+          </div>
+
+          <div class="bento-card stat-card">
+            <span class="stat-value" data-i18n="hero.stats.leadership.value">Leadership</span>
+            <p class="stat-label" data-i18n="hero.stats.leadership.label">Product ownership, agile delivery, mentoring</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container affiliations" aria-labelledby="affiliations-title">
+      <h2 class="eyebrow" id="affiliations-title" data-i18n="hero.aside.title">Experience across research &amp; industry</h2>
+      <div class="affiliation-list" role="list">
+        <div class="affiliation-item" role="listitem" title="Fraunhofer Institute for High-Speed Dynamics, Ernst-Mach-Institut">
+          <img src="../assets/images/logo-emi.png" alt="Fraunhofer EMI" loading="lazy" decoding="async">
+        </div>
+        <div class="affiliation-item affiliation-item--relationship" role="listitem" title="cytena Bioprocess Solutions, now Leadgene Biosolutions">
+          <img src="../assets/images/cropped-Logotype_RGB_Cytena_Color.webp" alt="cytena Bioprocess Solutions" loading="lazy" decoding="async">
+          <span class="affiliation-note">now Leadgene Biosolutions</span>
+        </div>
+        <div class="affiliation-item" role="listitem" title="National Taiwan University of Science and Technology (Taiwan Tech)">
+          <img src="../assets/images/NTUST_logo.png" alt="Taiwan Tech" loading="lazy" decoding="async">
+        </div>
+        <div class="affiliation-item" role="listitem" title="Institute for Sustainable Systems Engineering (INATECH)">
+          <img src="../assets/images/inatech_long.png" alt="INATECH" loading="lazy" decoding="async">
+        </div>
+        <div class="affiliation-item" role="listitem" title="HERAKLION research project">
+          <img src="../assets/images/logo-heraklion.gif" alt="HERAKLION" loading="lazy" decoding="async">
+        </div>
+        <div class="affiliation-item" role="listitem" title="Aurore Collection">
+          <img src="../assets/images/aurore_co.png" alt="Aurore Collection" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PROJECTS (FEATURED + FILTERABLE ARCHIVE) -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-i18n="projects.eyebrow">Projects</p>
+            <h2 class="section-title" data-i18n="projects.title">Selected &amp; Complete Work</h2>
+          </div>
+          <p class="section-lede" data-i18n="projects.lede">
+            Explore industrial AI copilots, data platforms, full-stack web apps, and engineering research. Tap any card for architecture &amp; outcomes.
+          </p>
+        </div>
+
+        <!-- Featured Spotlight (Top 3 Flagship Builds) -->
+        <div class="featured-block">
+          <div class="sub-header">
+            <span class="mono-badge"><i class="ri-sparkling-2-line" aria-hidden="true"></i><span id="featured-label">Featured projects</span></span>
+          </div>
+          <div class="featured-grid" id="featured-projects-grid"></div>
+        </div>
+
+        <!-- Filter & Search Controls (Sticky-friendly on Mobile) -->
+        <div class="filter-toolbar" role="region" aria-label="Project filters">
+          <div class="filter-pills" id="project-filters" role="group" aria-label="Project category filters" data-i18n-aria-label="projects.filtersLabel">
+            <button type="button" class="filter-pill active" data-filter="all" aria-controls="projects-grid" aria-pressed="true">
+              <span data-i18n="projects.filter.all">All</span>
+              <span class="count-pill" id="count-all">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="genai" aria-controls="projects-grid" aria-pressed="false">
+              <i class="ri-brain-line"></i>
+              <span data-i18n="projects.filter.genai">GenAI</span>
+              <span class="count-pill" id="count-genai">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="data" aria-controls="projects-grid" aria-pressed="false">
+              <i class="ri-bar-chart-grouped-line"></i>
+              <span data-i18n="projects.filter.data">Data</span>
+              <span class="count-pill" id="count-data">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="web" aria-controls="projects-grid" aria-pressed="false">
+              <i class="ri-window-line"></i>
+              <span data-i18n="projects.filter.web">Web</span>
+              <span class="count-pill" id="count-web">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="mechanics" aria-controls="projects-grid" aria-pressed="false">
+              <i class="ri-settings-4-line"></i>
+              <span data-i18n="projects.filter.mechanics">Mechanics</span>
+              <span class="count-pill" id="count-mechanics">0</span>
+            </button>
+          </div>
+
+          <div class="search-box">
+            <i class="ri-search-line" aria-hidden="true"></i>
+            <input type="search" id="project-search" placeholder="Search Python, RAG, Docker, FastAPI..." aria-label="Search projects">
+            <button type="button" id="clear-search" class="clear-search-btn" hidden aria-label="Clear search">
+              <i class="ri-close-line"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Complete Project Grid -->
+        <p id="projects-status" role="status">Loading projects…</p>
+        <div class="projects-grid" id="projects-grid"></div>
+        <div class="empty-state" id="projects-empty" hidden>
+          <i class="ri-folder-unknow-line"></i>
+          <p id="empty-state-text">No matching projects found. Try clearing your filter or search keyword.</p>
+          <button type="button" class="secondary-btn" id="reset-filters-btn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EXPERIENCE TIMELINE -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-header row-between">
+          <div>
+            <p class="eyebrow" data-i18n="experience.eyebrow">Experience</p>
+            <h2 class="section-title" data-i18n="experience.title">Career &amp; Research Track</h2>
+            <p class="section-lede" data-i18n="experience.lede">
+              Industry AI engineering, Fraunhofer research, and product leadership across Taiwan and Germany.
+            </p>
+          </div>
+          <button type="button" class="secondary-btn compact-btn" id="toggle-all-exp" aria-controls="experience-list" aria-expanded="false">
+            <i class="ri-expand-up-down-line"></i>
+            <span id="toggle-all-exp-label">Expand All</span>
+          </button>
+        </div>
+
+        <div class="timeline-list" id="experience-list"></div>
+        <p id="experience-status" role="status" hidden></p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SKILLS & DELIVERY WORKFLOW -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-i18n="skills.eyebrow">Skills</p>
+            <h2 class="section-title" data-i18n="skills.title">Skills at a glance</h2>
+          </div>
+          <p class="section-lede" data-i18n="skills.lede">
+            Four capability areas, from AI systems to product delivery and engineering foundations.
+          </p>
+        </div>
+
+        <!-- 4-Step Delivery Pipeline -->
+        <div class="workflow-strip">
+          <div class="workflow-step">
+            <span class="step-num mono">01</span>
+            <strong data-i18n="skills.path.frame.title">Frame</strong>
+            <small data-i18n="skills.path.frame.note">Requirements &amp; evidence</small>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num mono">02</span>
+            <strong data-i18n="skills.path.architect.title">Architect</strong>
+            <small data-i18n="skills.path.architect.note">Data, models &amp; interfaces</small>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num mono">03</span>
+            <strong data-i18n="skills.path.build.title">Build</strong>
+            <small data-i18n="skills.path.build.note">Services &amp; experiences</small>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num mono">04</span>
+            <strong data-i18n="skills.path.ship.title">Ship</strong>
+            <small data-i18n="skills.path.ship.note">Tests, CI/CD &amp; operations</small>
+          </div>
+        </div>
+
+        <!-- 5 Capability Cards -->
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EDUCATION -->
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-i18n="education.eyebrow">Education</p>
+            <h2 class="section-title" data-i18n="education.title">Academic foundation</h2>
+          </div>
+          <p class="section-lede" data-i18n="education.lede">
+            A chronological path from mechanical engineering to sustainable systems and automation.
+          </p>
+        </div>
+
+        <div class="edu-grid" id="education-grid"></div>
+        <details class="exp-item credentials" id="licenses">
+          <summary class="exp-summary"><strong data-i18n="licenses.title">Licenses &amp; Certifications</strong><i class="ri-arrow-down-s-line exp-chevron" aria-hidden="true"></i></summary>
+          <ul class="credentials-list">
+            <li><a href="https://www.udemy.com/certificate/UC-ea6c953c-1ded-43bb-b9cb-9dbc727b59ae/" target="_blank" rel="noopener">RAG Strategy &amp; Execution</a></li>
+            <li><a href="../assets/doc/certificate_of_participation_PM_best_practices_Yu-Sheng_Tang.pdf" target="_blank" rel="noopener">Project Management Best Practices</a></li>
+            <li><a href="https://verify.mygreatlearning.com/verify/SJLHRNBU" target="_blank" rel="noopener">Jira Project Management</a></li>
+            <li><a href="https://www.credly.com/badges/a294304e-2d97-4ba7-ae44-11ae2f7e8250" target="_blank" rel="noopener">Data Science Foundations</a></li>
+            <li><a href="https://www.credly.com/badges/0ce0a915-7889-40c9-9957-3c15c8e05106" target="_blank" rel="noopener">Databases and SQL for Data Science</a></li>
+            <li><a href="https://www.credly.com/badges/ce2d7ab5-1f6f-42ee-ba76-8cb464d8431c" target="_blank" rel="noopener">Python Project for Data Science</a></li>
+            <li><a href="https://www.credly.com/badges/a5bf8a71-76ba-401a-9b05-7238d5c6c094" target="_blank" rel="noopener">Python for Data Science and AI</a></li>
+            <li><a href="https://www.credly.com/badges/c8d82676-f37e-46d9-9451-a2031a8536b1/public_url" target="_blank" rel="noopener">Data Science Methodology</a></li>
+            <li><a href="https://www.credly.com/badges/dc2f125f-f1b3-4235-97de-22421d1cc5c6" target="_blank" rel="noopener">Tools for Data Science</a></li>
+            <li><a href="https://www.credly.com/badges/3d00e84f-6869-44d2-a947-eb7eeab8f6b9" target="_blank" rel="noopener">Data Science Orientation</a></li>
+            <li><a href="https://www.linkedin.com/learning/certificates/0b952ad6a4dfc36df9b4c1ac29c9d7fa871000c37d44249fe4255ce3d42665e9" target="_blank" rel="noopener">Learning Data Analytics</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT & QUICK RESUME HUB -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="bento-card contact-banner">
+          <div class="contact-copy">
+            <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+            <h2 class="section-title" data-i18n="contact.title">Let's build reliable AI &amp; data systems</h2>
+            <p class="section-lede" data-i18n="contact.lede">
+              Available for full-time roles and technical consulting in Taipei or remotely worldwide.
+            </p>
+            <div class="contact-meta-tags">
+              <span><i class="ri-map-pin-line"></i> <span data-i18n="hero.location.value">Taipei, Taiwan</span></span>
+              <span><i class="ri-global-line"></i> English / 繁體中文 / Deutsch</span>
+            </div>
+          </div>
+
+          <div class="contact-actions-grid">
+            <a href="mailto:yushengtang1993@gmail.com" class="contact-tile">
+              <i class="ri-mail-line"></i>
+              <div>
+                <strong data-i18n="contact.email">Email Adam</strong>
+                <small>yushengtang1993@gmail.com</small>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/yu-sheng-tang/" target="_blank" rel="noopener" class="contact-tile">
+              <i class="ri-linkedin-box-line"></i>
+              <div>
+                <strong data-i18n="contact.linkedin">Connect on LinkedIn</strong>
+                <small>linkedin.com/in/yu-sheng-tang</small>
+              </div>
+            </a>
+
+            <a href="https://github.com/adam951502" target="_blank" rel="noopener" class="contact-tile">
+              <i class="ri-github-line"></i>
+              <div>
+                <strong>GitHub</strong>
+                <small>github.com/adam951502</small>
+              </div>
+            </a>
+
+            <a href="tel:+886927878287" class="contact-tile">
+              <i class="ri-phone-line"></i>
+              <div>
+                <strong data-i18n="contact.phone">Call Adam</strong>
+                <small>+886 927 878 287</small>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Adam Tang</strong>
+        <p data-i18n="footer.tagline">Applied AI Systems Engineer · Taipei, Taiwan</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Main portfolio</a>
+        <a href="../travel/index.html">Travel</a>
+        <a href="../bike/index.html">Bike</a>
+        <a href="../server/index.html">Server</a>
+      </div>
+      <span class="mono footer-ver">portfolio-v1.2.0</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Floating Navigation Dock -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Quick Navigation">
+    <a href="#intro" class="bottom-nav-item active" data-nav="intro" aria-current="location">
+      <i class="ri-user-3-line"></i>
+      <span data-i18n="nav.intro">Intro</span>
+    </a>
+    <a href="#projects" class="bottom-nav-item" data-nav="projects">
+      <i class="ri-stack-line"></i>
+      <span data-i18n="nav.projects">Projects</span>
+    </a>
+    <a href="#experience" class="bottom-nav-item" data-nav="experience">
+      <i class="ri-briefcase-line"></i>
+      <span data-i18n="nav.experience">Work</span>
+    </a>
+    <a href="#skills" class="bottom-nav-item" data-nav="skills">
+      <i class="ri-cpu-line"></i>
+      <span data-i18n="nav.skills">Skills</span>
+    </a>
+    <a href="#contact" class="bottom-nav-item" data-nav="contact">
+      <i class="ri-chat-3-line"></i>
+      <span data-i18n="nav.contact">Contact</span>
+    </a>
+  </nav>
+
+  <!-- Project Detail Drawer (Mobile Bottom Sheet / Desktop Centered Modal) -->
+  <dialog class="drawer-backdrop" id="project-drawer-backdrop" aria-labelledby="drawer-title">
+    <div class="project-drawer" id="project-drawer">
+      <div class="drawer-handle-bar" aria-hidden="true">
+        <span class="drawer-handle"></span>
+      </div>
+      <div class="drawer-top-bar">
+        <span class="category-badge" id="drawer-category">GenAI</span>
+        <div class="drawer-nav-controls">
+          <button type="button" class="icon-btn" id="drawer-prev" aria-label="Previous project">
+            <i class="ri-arrow-left-s-line"></i>
+          </button>
+          <button type="button" class="icon-btn" id="drawer-next" aria-label="Next project">
+            <i class="ri-arrow-right-s-line"></i>
+          </button>
+          <button type="button" class="icon-btn" id="drawer-close" autofocus aria-label="Close project details">
+            <i class="ri-close-line"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-scroll-body" id="drawer-body">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
