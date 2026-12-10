@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f5efe8" id="meta-theme-color">
+  <meta name="theme-color" content="#f5f4ee" id="meta-theme-color">
   <meta name="description" content="Adam Tang is a Taipei-based applied AI systems engineer building industrial copilots, retrieval systems, and Python backends.">
   <link rel="canonical" href="https://adam951502.github.io/portfolio-v1.2.0/">
 
@@ -45,28 +45,18 @@
   <link rel="shortcut icon" href="../assets/images/web-icon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;650;700;800&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <!-- Ambient decorative background -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-  </div>
-
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Top Sticky Header (Desktop Full Nav + Mobile Compact Quick Controls) -->
   <header class="top-header" id="top-header">
     <div class="container header-inner">
       <a href="#intro" class="brand-link" aria-label="Adam Tang Home">
-        <span class="brand-monogram">AT</span>
-        <span class="brand-text">
-          <strong data-i18n="brand.name">Adam Tang</strong>
-          <small data-i18n="brand.role">Applied AI Systems Engineer</small>
-        </span>
+        <strong data-i18n="brand.name">Adam Tang</strong>
       </a>
 
       <!-- Desktop Navigation -->
@@ -119,145 +109,37 @@
 
   <main id="main-content" tabindex="-1">
     <noscript><p class="container">Enable JavaScript to view the project catalog and experience timeline.</p></noscript>
-    <!-- SECTION 1: BENTO HERO -->
     <section id="intro" class="section hero-section">
       <div class="container">
-        <div class="bento-hero">
-          <!-- Main Pitch Card -->
-          <div class="bento-card hero-main-card">
-            <div class="hero-badges">
-              <span class="status-pill">
-                <span class="pulse-dot"></span>
-                <span data-i18n="hero.location.value">Taipei, Taiwan</span>
-              </span>
-              <span class="version-tag mono">portfolio-v1.2.0</span>
-            </div>
-
-            <p class="eyebrow" data-i18n="hero.tagline">Applied AI Systems Engineer</p>
-            <h1 class="hero-title" data-i18n="hero.title">Adam Tang</h1>
-            <p class="hero-lede" data-i18n="hero.lede">
-              I build AI copilots, retrieval systems, and Python backends for manufacturing and engineering teams.
-            </p>
-
-            <div class="hero-cta-group">
-              <a href="#projects" class="primary-btn">
-                <i class="ri-stack-line" aria-hidden="true"></i>
-                <span data-i18n="hero.projects">Explore Projects</span>
-              </a>
-              <a href="../assets/resume/CV_Adam_US_20260730.pdf" target="_blank" rel="noopener" class="secondary-btn">
-                <i class="ri-download-2-line" aria-hidden="true"></i>
-                <span data-i18n="hero.download">US Resume</span>
-              </a>
-              <a href="../assets/resume/CV_Adam_EU_20260730.pdf" target="_blank" rel="noopener" class="secondary-btn">
-                <i class="ri-download-2-line" aria-hidden="true"></i>
-                <span data-i18n="hero.downloadEu">EU Resume</span>
-              </a>
-            </div>
-
-            <div class="hero-availability">
-              <i class="ri-briefcase-4-line" aria-hidden="true"></i>
-              <span data-i18n="hero.availability.value">Full-time and consulting in Taiwan or remotely from Taiwan</span>
-            </div>
-          </div>
-
-          <!-- Portrait & Social Card -->
-          <div class="bento-card hero-profile-card">
-            <div class="portrait-wrap">
-              <img src="../assets/images/adam-avatar.png" alt="Portrait of Adam Tang" class="portrait-img" id="hero-portrait">
-              <div class="portrait-fallback" id="portrait-fallback" hidden>
-                <span>AT</span>
-              </div>
-            </div>
-            <div class="profile-meta">
-              <p class="profile-caption" data-i18n="hero.portrait.caption">Taipei · Freiburg · Bilingual EN/ZH</p>
-              <div class="social-row">
-                <a href="https://github.com/adam951502" target="_blank" rel="noopener" class="social-chip" aria-label="GitHub">
-                  <i class="ri-github-fill"></i>
-                  <span>GitHub</span>
-                </a>
-                <a href="https://www.linkedin.com/in/yu-sheng-tang/" target="_blank" rel="noopener" class="social-chip" aria-label="LinkedIn">
-                  <i class="ri-linkedin-box-fill"></i>
-                  <span>LinkedIn</span>
-                </a>
-                <a href="mailto:yushengtang1993@gmail.com" class="social-chip" aria-label="Email">
-                  <i class="ri-mail-send-line"></i>
-                  <span>Email</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4 Metric Bento Tiles -->
-          <div class="bento-card stat-card">
-            <span class="stat-value" data-i18n="hero.stats.years.value">8+ yrs</span>
-            <p class="stat-label" data-i18n="hero.stats.years.label">building software, data, and algorithmic systems across research and industry</p>
-          </div>
-
-          <div class="bento-card stat-card">
-            <span class="stat-value" data-i18n="hero.stats.genai.value">GenAI</span>
-            <p class="stat-label" data-i18n="hero.stats.genai.label">LLMs, RAG, Agents, LangChain, LangGraph</p>
-          </div>
-
-          <div class="bento-card stat-card">
-            <span class="stat-value" data-i18n="hero.stats.engineering.value">Engineering</span>
-            <p class="stat-label" data-i18n="hero.stats.engineering.label">Python, FastAPI, Flask, Docker, CI/CD</p>
-          </div>
-
-          <div class="bento-card stat-card">
-            <span class="stat-value" data-i18n="hero.stats.leadership.value">Leadership</span>
-            <p class="stat-label" data-i18n="hero.stats.leadership.label">Product ownership, agile delivery, mentoring</p>
+        <div class="hero-kicker">
+          <span data-i18n="hero.location.value">Taipei, Taiwan</span>
+          <span data-i18n="hero.tagline">Applied AI Systems Engineer</span>
+        </div>
+        <h1 class="hero-title" data-i18n="hero.title">Adam Tang</h1>
+        <div class="hero-intro">
+          <p class="hero-lede" id="intro-copy">I build software for people who work with complex data, from production planners to engineering researchers.</p>
+          <div class="hero-links">
+            <a href="#projects" class="hero-work-link"><span id="work-link-label">Selected work</span><i class="ri-arrow-down-right-line" aria-hidden="true"></i></a>
+            <a href="mailto:yushengtang1993@gmail.com" id="email-link">Email me</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="container affiliations" aria-labelledby="affiliations-title">
-      <h2 class="eyebrow" id="affiliations-title" data-i18n="hero.aside.title">Experience across research &amp; industry</h2>
-      <div class="affiliation-list" role="list">
-        <div class="affiliation-item" role="listitem" title="Fraunhofer Institute for High-Speed Dynamics, Ernst-Mach-Institut">
-          <img src="../assets/images/logo-emi.png" alt="Fraunhofer EMI" loading="lazy" decoding="async">
-        </div>
-        <div class="affiliation-item affiliation-item--relationship" role="listitem" title="cytena Bioprocess Solutions, now Leadgene Biosolutions">
-          <img src="../assets/images/cropped-Logotype_RGB_Cytena_Color.webp" alt="cytena Bioprocess Solutions" loading="lazy" decoding="async">
-          <span class="affiliation-note">now Leadgene Biosolutions</span>
-        </div>
-        <div class="affiliation-item" role="listitem" title="National Taiwan University of Science and Technology (Taiwan Tech)">
-          <img src="../assets/images/NTUST_logo.png" alt="Taiwan Tech" loading="lazy" decoding="async">
-        </div>
-        <div class="affiliation-item" role="listitem" title="Institute for Sustainable Systems Engineering (INATECH)">
-          <img src="../assets/images/inatech_long.png" alt="INATECH" loading="lazy" decoding="async">
-        </div>
-        <div class="affiliation-item" role="listitem" title="HERAKLION research project">
-          <img src="../assets/images/logo-heraklion.gif" alt="HERAKLION" loading="lazy" decoding="async">
-        </div>
-        <div class="affiliation-item" role="listitem" title="Aurore Collection">
-          <img src="../assets/images/aurore_co.png" alt="Aurore Collection" loading="lazy" decoding="async">
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: PROJECTS (FEATURED + FILTERABLE ARCHIVE) -->
     <section id="projects" class="section">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow" data-i18n="projects.eyebrow">Projects</p>
-            <h2 class="section-title" data-i18n="projects.title">Selected &amp; Complete Work</h2>
-          </div>
-          <p class="section-lede" data-i18n="projects.lede">
-            Explore industrial AI copilots, data platforms, full-stack web apps, and engineering research. Tap any card for architecture &amp; outcomes.
-          </p>
+        <div class="section-header work-heading">
+          <h2 class="section-title" id="featured-label">Selected work</h2>
+          <a class="archive-link" href="#project-index"><span id="archive-link-label">Project index</span> <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
         </div>
 
-        <!-- Featured Spotlight (Top 3 Flagship Builds) -->
         <div class="featured-block">
-          <div class="sub-header">
-            <span class="mono-badge"><i class="ri-sparkling-2-line" aria-hidden="true"></i><span id="featured-label">Featured projects</span></span>
-          </div>
           <div class="featured-grid" id="featured-projects-grid"></div>
         </div>
 
-        <!-- Filter & Search Controls (Sticky-friendly on Mobile) -->
+        <div class="archive-heading" id="project-index">
+          <h3 id="archive-title">Project index</h3>
+        </div>
         <div class="filter-toolbar" role="region" aria-label="Project filters">
           <div class="filter-pills" id="project-filters" role="group" aria-label="Project category filters" data-i18n-aria-label="projects.filtersLabel">
             <button type="button" class="filter-pill active" data-filter="all" aria-controls="projects-grid" aria-pressed="true">
@@ -265,22 +147,18 @@
               <span class="count-pill" id="count-all">0</span>
             </button>
             <button type="button" class="filter-pill" data-filter="genai" aria-controls="projects-grid" aria-pressed="false">
-              <i class="ri-brain-line"></i>
               <span data-i18n="projects.filter.genai">GenAI</span>
               <span class="count-pill" id="count-genai">0</span>
             </button>
             <button type="button" class="filter-pill" data-filter="data" aria-controls="projects-grid" aria-pressed="false">
-              <i class="ri-bar-chart-grouped-line"></i>
               <span data-i18n="projects.filter.data">Data</span>
               <span class="count-pill" id="count-data">0</span>
             </button>
             <button type="button" class="filter-pill" data-filter="web" aria-controls="projects-grid" aria-pressed="false">
-              <i class="ri-window-line"></i>
               <span data-i18n="projects.filter.web">Web</span>
               <span class="count-pill" id="count-web">0</span>
             </button>
             <button type="button" class="filter-pill" data-filter="mechanics" aria-controls="projects-grid" aria-pressed="false">
-              <i class="ri-settings-4-line"></i>
               <span data-i18n="projects.filter.mechanics">Mechanics</span>
               <span class="count-pill" id="count-mechanics">0</span>
             </button>
@@ -306,12 +184,10 @@
       </div>
     </section>
 
-    <!-- SECTION 3: EXPERIENCE TIMELINE -->
     <section id="experience" class="section section-alt">
       <div class="container">
         <div class="section-header row-between">
           <div>
-            <p class="eyebrow" data-i18n="experience.eyebrow">Experience</p>
             <h2 class="section-title" data-i18n="experience.title">Career &amp; Research Track</h2>
             <p class="section-lede" data-i18n="experience.lede">
               Industry AI engineering, Fraunhofer research, and product leadership across Taiwan and Germany.
@@ -325,15 +201,37 @@
 
         <div class="timeline-list" id="experience-list"></div>
         <p id="experience-status" role="status" hidden></p>
+        <section class="affiliations" aria-labelledby="affiliations-title">
+          <h2 class="eyebrow" id="affiliations-title" data-i18n="hero.aside.title">Experience across research &amp; industry</h2>
+          <div class="affiliation-list" role="list">
+            <div class="affiliation-item" role="listitem" title="Fraunhofer Institute for High-Speed Dynamics, Ernst-Mach-Institut">
+              <img src="../assets/images/logo-emi.png" alt="Fraunhofer EMI" loading="lazy" decoding="async">
+            </div>
+            <div class="affiliation-item affiliation-item--relationship" role="listitem" title="cytena Bioprocess Solutions, now Leadgene Biosolutions">
+              <img src="../assets/images/cropped-Logotype_RGB_Cytena_Color.webp" alt="cytena Bioprocess Solutions" loading="lazy" decoding="async">
+              <span class="affiliation-note">now Leadgene Biosolutions</span>
+            </div>
+            <div class="affiliation-item" role="listitem" title="National Taiwan University of Science and Technology (Taiwan Tech)">
+              <img src="../assets/images/NTUST_logo.png" alt="Taiwan Tech" loading="lazy" decoding="async">
+            </div>
+            <div class="affiliation-item" role="listitem" title="Institute for Sustainable Systems Engineering (INATECH)">
+              <img src="../assets/images/inatech_long.png" alt="INATECH" loading="lazy" decoding="async">
+            </div>
+            <div class="affiliation-item" role="listitem" title="HERAKLION research project">
+              <img src="../assets/images/logo-heraklion.gif" alt="HERAKLION" loading="lazy" decoding="async">
+            </div>
+            <div class="affiliation-item" role="listitem" title="Aurore Collection">
+              <img src="../assets/images/aurore_co.png" alt="Aurore Collection" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
-    <!-- SECTION 4: SKILLS & DELIVERY WORKFLOW -->
     <section id="skills" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="eyebrow" data-i18n="skills.eyebrow">Skills</p>
             <h2 class="section-title" data-i18n="skills.title">Skills at a glance</h2>
           </div>
           <p class="section-lede" data-i18n="skills.lede">
@@ -344,22 +242,18 @@
         <!-- 4-Step Delivery Pipeline -->
         <div class="workflow-strip">
           <div class="workflow-step">
-            <span class="step-num mono">01</span>
             <strong data-i18n="skills.path.frame.title">Frame</strong>
             <small data-i18n="skills.path.frame.note">Requirements &amp; evidence</small>
           </div>
           <div class="workflow-step">
-            <span class="step-num mono">02</span>
             <strong data-i18n="skills.path.architect.title">Architect</strong>
             <small data-i18n="skills.path.architect.note">Data, models &amp; interfaces</small>
           </div>
           <div class="workflow-step">
-            <span class="step-num mono">03</span>
             <strong data-i18n="skills.path.build.title">Build</strong>
             <small data-i18n="skills.path.build.note">Services &amp; experiences</small>
           </div>
           <div class="workflow-step">
-            <span class="step-num mono">04</span>
             <strong data-i18n="skills.path.ship.title">Ship</strong>
             <small data-i18n="skills.path.ship.note">Tests, CI/CD &amp; operations</small>
           </div>
@@ -370,12 +264,10 @@
       </div>
     </section>
 
-    <!-- SECTION 5: EDUCATION -->
     <section id="education" class="section section-alt">
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="eyebrow" data-i18n="education.eyebrow">Education</p>
             <h2 class="section-title" data-i18n="education.title">Academic foundation</h2>
           </div>
           <p class="section-lede" data-i18n="education.lede">
@@ -403,56 +295,19 @@
       </div>
     </section>
 
-    <!-- SECTION 6: CONTACT & QUICK RESUME HUB -->
     <section id="contact" class="section">
-      <div class="container">
-        <div class="bento-card contact-banner">
-          <div class="contact-copy">
-            <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
-            <h2 class="section-title" data-i18n="contact.title">Let's build reliable AI &amp; data systems</h2>
-            <p class="section-lede" data-i18n="contact.lede">
-              Available for full-time roles and technical consulting in Taipei or remotely worldwide.
-            </p>
-            <div class="contact-meta-tags">
-              <span><i class="ri-map-pin-line"></i> <span data-i18n="hero.location.value">Taipei, Taiwan</span></span>
-              <span><i class="ri-global-line"></i> English / 繁體中文 / Deutsch</span>
-            </div>
-          </div>
-
-          <div class="contact-actions-grid">
-            <a href="mailto:yushengtang1993@gmail.com" class="contact-tile">
-              <i class="ri-mail-line"></i>
-              <div>
-                <strong data-i18n="contact.email">Email Adam</strong>
-                <small>yushengtang1993@gmail.com</small>
-              </div>
-            </a>
-
-            <a href="https://www.linkedin.com/in/yu-sheng-tang/" target="_blank" rel="noopener" class="contact-tile">
-              <i class="ri-linkedin-box-line"></i>
-              <div>
-                <strong data-i18n="contact.linkedin">Connect on LinkedIn</strong>
-                <small>linkedin.com/in/yu-sheng-tang</small>
-              </div>
-            </a>
-
-            <a href="https://github.com/adam951502" target="_blank" rel="noopener" class="contact-tile">
-              <i class="ri-github-line"></i>
-              <div>
-                <strong>GitHub</strong>
-                <small>github.com/adam951502</small>
-              </div>
-            </a>
-
-            <a href="tel:+886927878287" class="contact-tile">
-              <i class="ri-phone-line"></i>
-              <div>
-                <strong data-i18n="contact.phone">Call Adam</strong>
-                <small>+886 927 878 287</small>
-              </div>
-            </a>
-          </div>
+      <div class="container contact-layout">
+        <div>
+          <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+          <h2 class="section-title" id="contact-heading">Get in touch.</h2>
+          <p class="section-lede" data-i18n="hero.availability.value">Full-time and consulting in Taiwan or remotely from Taiwan</p>
         </div>
+        <ul class="contact-links">
+          <li><a href="mailto:yushengtang1993@gmail.com"><span>yushengtang1993@gmail.com</span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/yu-sheng-tang/" target="_blank" rel="noopener"><span>LinkedIn</span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/adam951502" target="_blank" rel="noopener"><span>GitHub</span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+          <li><a href="tel:+886927878287"><span>+886 927 878 287</span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+        </ul>
       </div>
     </section>
   </main>
@@ -486,7 +341,7 @@
     </a>
     <a href="#experience" class="bottom-nav-item" data-nav="experience">
       <i class="ri-briefcase-line"></i>
-      <span data-i18n="nav.experience">Work</span>
+      <span data-i18n="nav.experience">Experience</span>
     </a>
     <a href="#skills" class="bottom-nav-item" data-nav="skills">
       <i class="ri-cpu-line"></i>

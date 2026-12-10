@@ -7,7 +7,7 @@ const data = createDataStore({
   projects: '../assets/data/projects.bundle.json',
   experience: '../assets/data/experience.json'
 });
-const featuredIds = ['production-copilot', 'chatbot', 'stock-toolkit'];
+const featuredIds = ['production-copilot', 'stock-toolkit', 'heraklion'];
 const skills = [
   ['ai', 'ri-brain-line'],
   ['data', 'ri-database-2-line'],
@@ -17,14 +17,18 @@ const skills = [
 ];
 const labels = {
   en: {
-    featured: 'Featured projects', search: 'Search projects', clear: 'Clear search',
+    featured: 'Selected work', archive: 'Project index', email: 'Email me', contact: 'Get in touch.',
+    intro: 'I build software for people who work with complex data, from production planners to engineering researchers.',
+    search: 'Search projects', clear: 'Clear search',
     empty: 'No matching projects found.', reset: 'Reset filters', skip: 'Skip to content',
     previous: 'Previous project', next: 'Next project', close: 'Close project details',
     expand: 'Expand all', collapse: 'Collapse all', unavailable: 'Projects could not be loaded.',
     noExperience: 'Experience could not be loaded.', light: 'Switch to light theme', dark: 'Switch to dark theme'
   },
   zh: {
-    featured: '精選專案', search: '搜尋專案', clear: '清除搜尋',
+    featured: '精選作品', archive: '專案總覽', email: '寄信給我', contact: '聯絡我',
+    intro: '我為需要處理複雜資料的人開發軟體，從生產規劃人員到工程研究者。',
+    search: '搜尋專案', clear: '清除搜尋',
     empty: '找不到符合條件的專案。', reset: '重設篩選', skip: '跳至主要內容',
     previous: '上一個專案', next: '下一個專案', close: '關閉專案詳情',
     expand: '全部展開', collapse: '全部收合', unavailable: '無法載入專案。',
@@ -38,6 +42,25 @@ const search = byId('project-search');
 const filters = [...document.querySelectorAll('.filter-pill')];
 const drawer = byId('project-drawer-backdrop');
 const drawerBody = byId('drawer-body');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let animate;
+
+function playEntrance(target, offset, duration) {
+  if (reducedMotion.matches || !animate) return;
+  animate(target, { opacity: [0.8, 1], transform: ['translateY(' + offset + 'px)', 'translateY(0)'] }, {
+    duration, ease: [0.22, 1, 0.36, 1]
+  });
+}
+
+if (!reducedMotion.matches) {
+  // Keep the content and controls independent from the optional animation library.
+  import('https://cdn.jsdelivr.net/npm/motion@15.0.2/mini/+esm')
+    .then(motion => {
+      animate = motion.animate;
+      if (window.scrollY === 0) playEntrance(document.querySelector('.hero-title'), 8, 0.32);
+    })
+    .catch(() => {});
+}
 const experienceList = byId('experience-list');
 const expandExperience = byId('toggle-all-exp');
 const themeToggle = byId('theme-toggle');
@@ -73,21 +96,24 @@ function createProjectCard(project, collection, featured = false) {
   const content = project.content[language] || project.content.en;
   const categoryName = translate(project.pillKey);
   const card = element('article', 'project-card');
-  const thumb = element('div', 'project-thumb');
-  const fallback = element('div', 'thumb-fallback', categoryName);
-  fallback.hidden = true;
-  const thumbnail = image(project.image, '');
-  thumbnail.addEventListener('error', () => {
-    thumbnail.hidden = true;
-    fallback.hidden = false;
-  }, { once: true });
-  const tag = element('span', 'project-cat-tag');
-  tag.append(icon(project.icon), categoryName);
-  thumb.append(thumbnail, fallback, tag);
+  if (featured) {
+    const thumb = element('div', 'project-thumb');
+    const fallback = element('span', 'thumb-fallback', content.title);
+    fallback.hidden = true;
+    const thumbnail = image(project.image, '');
+    thumbnail.addEventListener('error', () => {
+      thumbnail.hidden = true;
+      fallback.hidden = false;
+    }, { once: true });
+    thumb.append(thumbnail, fallback);
+    card.append(thumb);
+  }
 
   const body = element('div', 'project-body');
+  const meta = element('div', 'project-meta');
+  meta.append(element('span', 'project-cat-tag', categoryName), element('span', 'project-dates', content.dates));
   const title = element('h3', 'project-title', content.title);
-  const open = element('button', 'card-footer-cta', translate('projects.toggle.open'));
+  const open = element('button', 'card-footer-cta');
   open.type = 'button';
   open.setAttribute('aria-label', translate('projects.toggle.open') + ' · ' + content.title);
   open.setAttribute('aria-haspopup', 'dialog');
@@ -97,13 +123,11 @@ function createProjectCard(project, collection, featured = false) {
     drawerIndex = collection.indexOf(project);
     renderDrawer();
     drawer.showModal();
+    playEntrance(byId('project-drawer'), 12, 0.22);
   });
-  body.append(
-    element('span', 'project-dates', content.dates), title,
-    element('p', 'project-summary', content.summary),
-    chips(project.chips.slice(0, featured ? 5 : 4)), open
-  );
-  card.append(thumb, body);
+  body.append(meta, title, open);
+  if (featured) body.append(element('p', 'project-summary', content.summary));
+  card.append(body);
   return card;
 }
 
@@ -239,7 +263,7 @@ function renderExperience() {
 
 function applyTheme() {
   document.documentElement.dataset.theme = theme;
-  byId('meta-theme-color').content = theme === 'dark' ? '#14100e' : '#f5efe8';
+  byId('meta-theme-color').content = theme === 'dark' ? '#161813' : '#f5f4ee';
   byId('theme-icon').className = theme === 'dark' ? 'ri-sun-line' : 'ri-moon-line';
   themeToggle.setAttribute('aria-label', labels[language][theme === 'dark' ? 'light' : 'dark']);
 }
@@ -248,6 +272,12 @@ function renderPage() {
   const copy = labels[language];
   byId('lang-label').textContent = language === 'zh' ? 'EN' : '繁';
   byId('featured-label').textContent = copy.featured;
+  byId('work-link-label').textContent = copy.featured;
+  byId('archive-link-label').textContent = copy.archive;
+  byId('archive-title').textContent = copy.archive;
+  byId('intro-copy').textContent = copy.intro;
+  byId('email-link').textContent = copy.email;
+  byId('contact-heading').textContent = copy.contact;
   byId('empty-state-text').textContent = copy.empty;
   byId('reset-filters-btn').textContent = copy.reset;
   document.querySelector('.skip-link').textContent = copy.skip;
