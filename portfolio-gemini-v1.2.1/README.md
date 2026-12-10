@@ -9,3 +9,7 @@ Interactive Graphic Interface, Scroll-Drawn Node Roadmaps & Mobile-First UI/UX u
   - **Experience Center-Spine Roadmap**: Alternating left/right cards on desktop with a scroll-drawn vertical spine, horizontal connector arms, non-wrapping compact date pills, track filters (`All` / `Industry & Founder` / `Research & Academic`), and clean left-rail layout on mobile.
   - **Education Horizontal 3-Node Roadmap**: Interactive 3-milestone horizontal track with school logo badges (`CGU`, `NTUST`, `Freiburg`), hover-reactive progress beam, and smooth `+` to `×` animated expansion.
 - **Graphic Interface & Motion**: Interactive SVG System Topology Console in Hero, cursor spotlight & subtle 3D tilt, affiliation marquee, 5-stage career journey map, click-to-filter skill matrix, and slide-up/modal project drawer.
+
+## Update the page
+
+Edit `style.css` or `app.js`, then run `npm run build:gemini` from the repository root. Commit the regenerated `index.html` with the source edits. The published HTML includes its first-render styles and runtime so the browser can start with one request. Fonts and icons load independently.

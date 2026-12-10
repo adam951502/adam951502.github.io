@@ -922,7 +922,13 @@
 
   /* Scroll Reveal & Animated Counters */
   function setupRevealAndCounters() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const revealEls = document.querySelectorAll('.reveal-up');
+    const viewportHeight = window.innerHeight;
+    const offscreen = [...revealEls].filter(element => element.getBoundingClientRect().top >= viewportHeight);
+    offscreen.forEach(element => { element.dataset.revealPending = ''; });
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -943,7 +949,7 @@
         observer.unobserve(entry.target);
       });
     }, { threshold: 0.08 });
-    revealEls.forEach(el => observer.observe(el));
+    offscreen.forEach(element => observer.observe(element));
   }
 
   function renderAll() {

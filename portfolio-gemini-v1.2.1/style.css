@@ -489,7 +489,7 @@ img {
 .spotlight-card:hover::before { opacity: 1; }
 .spotlight-card > * { position: relative; z-index: 1; }
 
-.reveal-up {
+.reveal-up[data-reveal-pending] {
   opacity: 0;
   transform: translateY(22px);
   transition:
@@ -497,7 +497,8 @@ img {
     transform 0.65s var(--ease-spring) var(--delay, 0ms);
 }
 
-.reveal-up.is-visible {
+.reveal-up[data-reveal-pending].is-visible,
+.reveal-up[data-reveal-pending]:focus-within {
   opacity: 1;
   transform: translateY(0);
 }
@@ -2259,5 +2260,5 @@ img {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal-up { opacity: 1; transform: none; }
+  .reveal-up[data-reveal-pending] { opacity: 1; transform: none; }
 }
