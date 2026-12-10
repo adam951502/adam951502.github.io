@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5efe8" id="meta-theme-color">
+  <meta name="description" content="Adam Tang — Applied AI Systems Engineer building industrial copilots, retrieval systems, and Python backends.">
+  <title>Adam Tang | Applied AI Systems Engineer (portfolio-gemini-v1.2.1)</title>
+  <link rel="shortcut icon" href="../assets/images/web-icon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Scroll Telemetry Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Graphic Blueprint Grid, Film Grain & Ambient Orbs (Exact portfolio-v1.1.0 Palette) -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="blueprint-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <!-- Top Sticky Glass Header -->
+  <header class="top-header" id="top-header">
+    <div class="container header-inner">
+      <a href="#intro" class="brand-link" aria-label="Adam Tang Home">
+        <span class="brand-monogram">
+          <span>AT</span>
+        </span>
+        <span class="brand-text">
+          <strong data-i18n="brand.name">Adam Tang</strong>
+          <small data-i18n="brand.role">Applied AI Systems Engineer</small>
+        </span>
+      </a>
+
+      <!-- Desktop Floating Pill Navigation with Sliding Indicator -->
+      <nav class="desktop-nav" id="desktop-nav" aria-label="Primary Navigation">
+        <span class="nav-indicator" id="desktop-nav-indicator" aria-hidden="true"></span>
+        <a href="#intro" class="nav-link active" data-nav="intro" data-i18n="nav.intro">Intro</a>
+        <a href="#journey" class="nav-link" data-nav="journey">Journey</a>
+        <a href="#projects" class="nav-link" data-nav="projects" data-i18n="nav.projects">Projects</a>
+        <a href="#experience" class="nav-link" data-nav="experience" data-i18n="nav.experience">Experience</a>
+        <a href="#education" class="nav-link" data-nav="education" data-i18n="nav.education">Education</a>
+        <a href="#skills" class="nav-link" data-nav="skills" data-i18n="nav.skills">Skills</a>
+        <a href="#contact" class="nav-link" data-nav="contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <!-- Utility Controls -->
+      <div class="header-actions">
+        <button type="button" class="pill-btn lang-btn" id="lang-toggle" aria-label="Switch Language">
+          <i class="ri-translate-2" aria-hidden="true"></i>
+          <span id="lang-label">繁中</span>
+        </button>
+
+        <button type="button" class="icon-btn theme-btn" id="theme-toggle" aria-label="Toggle Color Theme">
+          <i class="ri-moon-line" id="theme-icon" aria-hidden="true"></i>
+        </button>
+
+        <div class="resume-dropdown" id="header-resume-dropdown">
+          <button type="button" class="primary-btn compact-btn" id="header-resume-btn" aria-expanded="false" aria-haspopup="true">
+            <i class="ri-file-download-line" aria-hidden="true"></i>
+            <span data-i18n="actions.resume">Resume</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a href="../assets/resume/CV_Adam_US_20260730.pdf" target="_blank" rel="noopener" role="menuitem" class="dropdown-item">
+              <i class="ri-file-pdf-2-line"></i>
+              <div>
+                <strong data-i18n="hero.download">Download US Resume</strong>
+                <small>PDF · 1-Page US Format</small>
+              </div>
+            </a>
+            <a href="../assets/resume/CV_Adam_EU_20260730.pdf" target="_blank" rel="noopener" role="menuitem" class="dropdown-item">
+              <i class="ri-file-pdf-2-line"></i>
+              <div>
+                <strong data-i18n="hero.downloadEu">Download EU Resume</strong>
+                <small>PDF · European CV Format</small>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: INTERACTIVE GRAPHIC HERO & SYSTEM TOPOLOGY CONSOLE -->
+    <section id="intro" class="section hero-section">
+      <div class="container">
+        <div class="hero-stage">
+          <!-- Left Main Pitch Card -->
+          <div class="graphic-card hero-main-card spotlight-card reveal-up">
+            <div class="hero-top-meta">
+              <span class="status-pill">
+                <span class="pulse-dot"></span>
+                <span data-i18n="hero.location.value">Taipei, Taiwan</span>
+              </span>
+              <span class="version-tag mono">portfolio-gemini-v1.2.1</span>
+            </div>
+
+            <div class="hero-headline-block">
+              <p class="eyebrow" data-i18n="hero.tagline">Applied AI Systems Engineer</p>
+              <h1 class="hero-title" data-i18n="hero.title">Adam Tang</h1>
+              <p class="hero-lede" data-i18n="hero.lede">
+                I build AI copilots, retrieval systems, and Python backends for manufacturing and engineering teams.
+              </p>
+            </div>
+
+            <!-- Interactive Proof Chips -->
+            <div class="hero-proof-pills">
+              <button type="button" class="proof-chip" data-jump-filter="genai" data-jump-search="RAG">
+                <i class="ri-node-tree"></i>
+                <span data-i18n="hero.proof.one">RAG &amp; AI agents</span>
+              </button>
+              <button type="button" class="proof-chip" data-jump-filter="data" data-jump-search="Graph">
+                <i class="ri-share-box-line"></i>
+                <span data-i18n="hero.proof.two">Knowledge graphs</span>
+              </button>
+              <button type="button" class="proof-chip" data-jump-filter="all" data-jump-search="FastAPI">
+                <i class="ri-terminal-box-line"></i>
+                <span data-i18n="hero.proof.three">Python &amp; FastAPI</span>
+              </button>
+            </div>
+
+            <div class="hero-cta-group">
+              <a href="#projects" class="primary-btn">
+                <i class="ri-stack-line" aria-hidden="true"></i>
+                <span data-i18n="hero.projects">View AI case studies</span>
+              </a>
+              <a href="../assets/resume/CV_Adam_US_20260730.pdf" target="_blank" rel="noopener" class="secondary-btn">
+                <i class="ri-download-2-line" aria-hidden="true"></i>
+                <span data-i18n="hero.download">Download résumé</span>
+              </a>
+              <a href="../assets/resume/CV_Adam_EU_20260730.pdf" target="_blank" rel="noopener" class="secondary-btn">
+                <i class="ri-file-user-line" aria-hidden="true"></i>
+                <span data-i18n="hero.downloadEu">EU CV</span>
+              </a>
+            </div>
+
+            <div class="hero-availability">
+              <i class="ri-sparkling-line" aria-hidden="true"></i>
+              <span data-i18n="hero.availability.value">Full-time and consulting in Taiwan or remotely from Taiwan</span>
+            </div>
+          </div>
+
+          <!-- Right Interactive Graphic Architecture Console + Portrait -->
+          <aside class="graphic-card hero-console-card spotlight-card tilt-card reveal-up" style="--delay: 80ms">
+            <div class="console-header">
+              <div class="console-identity">
+                <div class="portrait-frame">
+                  <img src="../assets/images/adam-avatar.png" alt="Portrait of Adam Tang" class="portrait-img" id="hero-portrait">
+                  <div class="portrait-fallback" id="portrait-fallback" hidden>AT</div>
+                </div>
+                <div>
+                  <span class="console-kicker mono">SYSTEMS_ARCHITECT</span>
+                  <p class="console-caption" data-i18n="hero.portrait.caption">Independent engineer in Taipei, previously at Fraunhofer EMI.</p>
+                </div>
+              </div>
+              <div class="console-socials">
+                <a href="https://github.com/adam951502" target="_blank" rel="noopener" class="icon-btn sm-icon" aria-label="GitHub" title="GitHub">
+                  <i class="ri-github-fill"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/yu-sheng-tang/" target="_blank" rel="noopener" class="icon-btn sm-icon" aria-label="LinkedIn" title="LinkedIn">
+                  <i class="ri-linkedin-box-fill"></i>
+                </a>
+                <a href="mailto:yushengtang1993@gmail.com" class="icon-btn sm-icon" aria-label="Email" title="Email">
+                  <i class="ri-mail-send-line"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Architecture Mode Switcher -->
+            <div class="topology-console" role="region" aria-label="Interactive System Architecture Preview">
+              <div class="topology-tabs" role="tablist">
+                <button type="button" class="topo-tab active" data-topo="rag" role="tab" aria-selected="true">01 · Agentic RAG</button>
+                <button type="button" class="topo-tab" data-topo="cv" role="tab" aria-selected="false">02 · Vision / GS1</button>
+                <button type="button" class="topo-tab" data-topo="cloud" role="tab" aria-selected="false">03 · Edge &amp; Data</button>
+              </div>
+
+              <!-- Animated SVG Node Graph -->
+              <div class="topology-diagram" id="topology-diagram">
+                <svg viewBox="0 0 360 132" class="topo-svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="var(--accent)" />
+                      <stop offset="100%" stop-color="var(--accent-2)" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M 66 66 L 146 34" class="pipe-bg" />
+                  <path d="M 66 66 L 146 98" class="pipe-bg" />
+                  <path d="M 214 34 L 294 66" class="pipe-bg" />
+                  <path d="M 214 98 L 294 66" class="pipe-bg" />
+
+                  <path d="M 66 66 L 146 34" class="pipe-flow" />
+                  <path d="M 66 66 L 146 98" class="pipe-flow delay-1" />
+                  <path d="M 214 34 L 294 66" class="pipe-flow delay-2" />
+                  <path d="M 214 98 L 294 66" class="pipe-flow delay-3" />
+
+                  <g class="topo-node" transform="translate(14, 44)">
+                    <rect width="58" height="44" rx="10" />
+                    <text x="29" y="20" text-anchor="middle" class="node-title" id="svg-n1">Query</text>
+                    <text x="29" y="33" text-anchor="middle" class="node-sub" id="svg-s1">Intent</text>
+                  </g>
+                  <g class="topo-node accent-node" transform="translate(142, 12)">
+                    <rect width="76" height="44" rx="10" />
+                    <text x="38" y="20" text-anchor="middle" class="node-title" id="svg-n2">GraphDB</text>
+                    <text x="38" y="33" text-anchor="middle" class="node-sub" id="svg-s2">Ontology</text>
+                  </g>
+                  <g class="topo-node teal-node" transform="translate(142, 76)">
+                    <rect width="76" height="44" rx="10" />
+                    <text x="38" y="20" text-anchor="middle" class="node-title" id="svg-n3">Vector</text>
+                    <text x="38" y="33" text-anchor="middle" class="node-sub" id="svg-s3">Chroma</text>
+                  </g>
+                  <g class="topo-node" transform="translate(288, 44)">
+                    <rect width="58" height="44" rx="10" />
+                    <text x="29" y="20" text-anchor="middle" class="node-title" id="svg-n4">Grounded</text>
+                    <text x="29" y="33" text-anchor="middle" class="node-sub" id="svg-s4">Answer</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="topology-readout">
+                <div class="readout-row">
+                  <span class="readout-label mono" id="topo-stack">LangGraph · Neo4j · Ollama · FastAPI</span>
+                  <button type="button" class="text-action-btn" id="topo-inspect-btn">
+                    <span id="topo-cta-text">Inspect Case</span>
+                    <i class="ri-arrow-right-up-line"></i>
+                  </button>
+                </div>
+                <p class="readout-desc" id="topo-desc">
+                  Hybrid graph + vector retrieval grounded in manufacturing rules with local on-prem LLM inference.
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 4 Animated Metric Tiles -->
+        <div class="metrics-bento">
+          <div class="graphic-card stat-card spotlight-card reveal-up" style="--delay: 40ms">
+            <div class="stat-top">
+              <span class="stat-value" data-count-target="8" data-count-suffix="+ yrs" data-i18n="hero.stats.years.value">8+ yrs</span>
+              <i class="ri-time-line stat-icon"></i>
+            </div>
+            <p class="stat-label" data-i18n="hero.stats.years.label">building software, data, and algorithmic systems across research and industry</p>
+          </div>
+
+          <div class="graphic-card stat-card spotlight-card reveal-up" style="--delay: 90ms">
+            <div class="stat-top">
+              <span class="stat-value" data-i18n="hero.stats.genai.value">GenAI</span>
+              <i class="ri-brain-line stat-icon"></i>
+            </div>
+            <p class="stat-label" data-i18n="hero.stats.genai.label">LLMs, RAG, Agents, LangChain, LangGraph</p>
+          </div>
+
+          <div class="graphic-card stat-card spotlight-card reveal-up" style="--delay: 140ms">
+            <div class="stat-top">
+              <span class="stat-value" data-i18n="hero.stats.engineering.value">Engineering</span>
+              <i class="ri-code-s-slash-line stat-icon"></i>
+            </div>
+            <p class="stat-label" data-i18n="hero.stats.engineering.label">Python, FastAPI, Flask, Docker, CI/CD</p>
+          </div>
+
+          <div class="graphic-card stat-card spotlight-card reveal-up" style="--delay: 190ms">
+            <div class="stat-top">
+              <span class="stat-value" data-i18n="hero.stats.leadership.value">Leadership</span>
+              <i class="ri-compass-3-line stat-icon"></i>
+            </div>
+            <p class="stat-label" data-i18n="hero.stats.leadership.label">Product ownership, agile delivery, mentoring</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AFFILIATION & ECOSYSTEM MARQUEE -->
+    <section class="marquee-section" aria-label="Experience across research and industry">
+      <div class="container marquee-header">
+        <span class="mono-tag"><i class="ri-building-2-line"></i> <span data-i18n="hero.aside.title">Experience across research &amp; industry</span></span>
+        <span class="muted-text" data-i18n="hero.aside.body">Organizations and research ecosystems from my professional journey.</span>
+      </div>
+      <div class="affiliation-marquee">
+        <div class="affiliation-track">
+          <div class="affiliation-group">
+            <div class="affiliation-pill" title="Fraunhofer EMI"><img src="../assets/images/logo-emi.png" alt="Fraunhofer EMI" loading="lazy"></div>
+            <div class="affiliation-pill" title="cytena Bioprocess Solutions"><img src="../assets/images/cropped-Logotype_RGB_Cytena_Color.webp" alt="cytena" loading="lazy"><span>cytena</span></div>
+            <div class="affiliation-pill" title="Taiwan Tech (NTUST)"><img src="../assets/images/NTUST_logo.png" alt="NTUST" loading="lazy"></div>
+            <div class="affiliation-pill" title="INATECH Freiburg"><img src="../assets/images/inatech_long.png" alt="INATECH" loading="lazy"></div>
+            <div class="affiliation-pill" title="HERAKLION"><img src="../assets/images/logo-heraklion.gif" alt="HERAKLION" loading="lazy"></div>
+            <div class="affiliation-pill" title="Aurore Collection"><img src="../assets/images/aurore_co.png" alt="Aurore Collection" loading="lazy"></div>
+          </div>
+          <div class="affiliation-group" aria-hidden="true">
+            <div class="affiliation-pill"><img src="../assets/images/logo-emi.png" alt="" loading="lazy"></div>
+            <div class="affiliation-pill"><img src="../assets/images/cropped-Logotype_RGB_Cytena_Color.webp" alt="" loading="lazy"><span>cytena</span></div>
+            <div class="affiliation-pill"><img src="../assets/images/NTUST_logo.png" alt="" loading="lazy"></div>
+            <div class="affiliation-pill"><img src="../assets/images/inatech_long.png" alt="" loading="lazy"></div>
+            <div class="affiliation-pill"><img src="../assets/images/logo-heraklion.gif" alt="" loading="lazy"></div>
+            <div class="affiliation-pill"><img src="../assets/images/aurore_co.png" alt="" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE CAREER JOURNEY MAP -->
+    <section id="journey" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="eyebrow" data-i18n="journey.eyebrow">My journey</p>
+          <h2 class="section-title" data-i18n="journey.title">From engineering fundamentals to applied AI products.</h2>
+          <p class="section-lede" data-i18n="journey.body">
+            Click any stage along the path to inspect how physical engineering evolved into semantic data and agentic AI systems.
+          </p>
+        </div>
+
+        <div class="journey-interactive reveal-up">
+          <div class="journey-progress-rail" aria-hidden="true">
+            <div class="journey-progress-fill" id="journey-progress-fill"></div>
+          </div>
+          <div class="journey-nodes" id="journey-nodes" role="tablist" aria-label="Career evolution stages"></div>
+          <div class="graphic-card journey-detail-panel spotlight-card" id="journey-detail-panel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PROJECTS (FEATURED SPOTLIGHT + INTERACTIVE ARCHIVE) -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header row-between reveal-up">
+          <div>
+            <p class="eyebrow" data-i18n="projects.eyebrow">Selected projects</p>
+            <h2 class="section-title" data-i18n="projects.title">Shipping AI, data &amp; engineering products</h2>
+            <p class="section-lede" data-i18n="projects.lede">
+              Start with industrial copilots and AI integrations, then explore the rest of my work. Open any project for my role, architecture, and outcomes.
+            </p>
+          </div>
+          <div class="view-switcher" role="group" aria-label="Layout view switcher">
+            <button type="button" class="view-btn active" data-view="grid" aria-pressed="true" title="Grid View">
+              <i class="ri-layout-grid-line"></i>
+            </button>
+            <button type="button" class="view-btn" data-view="compact" aria-pressed="false" title="Compact List View">
+              <i class="ri-list-check-2"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured Spotlight -->
+        <div class="featured-block reveal-up">
+          <div class="sub-header">
+            <span class="mono-tag teal"><i class="ri-sparkling-2-line"></i> FLAGSHIP SYSTEMS</span>
+          </div>
+          <div class="featured-grid" id="featured-projects-grid"></div>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="filter-toolbar reveal-up" role="region" aria-label="Project filters">
+          <div class="filter-pills" id="project-filters" role="tablist">
+            <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">
+              <span data-i18n="projects.filter.all">All</span>
+              <span class="count-pill" id="count-all">23</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="genai" role="tab" aria-selected="false">
+              <i class="ri-brain-line"></i>
+              <span data-i18n="projects.filter.genai">GenAI</span>
+              <span class="count-pill" id="count-genai">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="data" role="tab" aria-selected="false">
+              <i class="ri-bar-chart-grouped-line"></i>
+              <span data-i18n="projects.filter.data">Data</span>
+              <span class="count-pill" id="count-data">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="web" role="tab" aria-selected="false">
+              <i class="ri-window-line"></i>
+              <span data-i18n="projects.filter.web">Website</span>
+              <span class="count-pill" id="count-web">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="mechanics" role="tab" aria-selected="false">
+              <i class="ri-settings-4-line"></i>
+              <span data-i18n="projects.filter.mechanics">Mechanics</span>
+              <span class="count-pill" id="count-mechanics">0</span>
+            </button>
+          </div>
+
+          <div class="search-box">
+            <i class="ri-search-line" aria-hidden="true"></i>
+            <input type="search" id="project-search" placeholder="Search Python, RAG, Docker, FastAPI..." aria-label="Search projects">
+            <button type="button" id="clear-search" class="clear-search-btn" hidden aria-label="Clear search">
+              <i class="ri-close-line"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Complete Project Grid -->
+        <div class="projects-grid" id="projects-grid"></div>
+        <div class="empty-state" id="projects-empty" hidden>
+          <i class="ri-folder-unknow-line"></i>
+          <p id="empty-state-text">No matching projects found. Try clearing your filter or search keyword.</p>
+          <button type="button" class="secondary-btn" id="reset-filters-btn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: EXPERIENCE CENTER-SPINE ROADMAP (SCROLL-DRAWN NODE MAP) -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-header row-between reveal-up">
+          <div>
+            <p class="eyebrow" data-i18n="experience.eyebrow">Experience</p>
+            <h2 class="section-title" data-i18n="experience.title">Recent impact</h2>
+            <p class="section-lede" data-i18n="experience.lede">
+              A timeline of roles, client work, and products; open any entry for the systems, ownership, and outcomes behind it.
+            </p>
+          </div>
+          <div class="exp-toolbar-right">
+            <span class="exp-span-badge mono" id="experience-span-badge">2012 – Present · 11 roles</span>
+            <button type="button" class="secondary-btn compact-btn" id="toggle-all-exp">
+              <i class="ri-expand-up-down-line"></i>
+              <span id="toggle-all-exp-label">Expand All</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Experience Category Filter Pills -->
+        <div class="exp-filter-row reveal-up" role="tablist" aria-label="Filter experience by track">
+          <button type="button" class="filter-pill active" data-exp-filter="all" role="tab" aria-selected="true" id="exp-filter-all">All Tracks</button>
+          <button type="button" class="filter-pill" data-exp-filter="industry" role="tab" aria-selected="false" id="exp-filter-industry">Industry &amp; Founder</button>
+          <button type="button" class="filter-pill" data-exp-filter="research" role="tab" aria-selected="false" id="exp-filter-research">Research &amp; Academic</button>
+        </div>
+
+        <!-- Alternating Center-Spine Timeline (Left-Rail on Mobile) -->
+        <div class="exp-spine-wrap" id="exp-spine-wrap">
+          <div class="exp-spine-rail" aria-hidden="true">
+            <div class="exp-spine-fill" id="exp-spine-fill"></div>
+          </div>
+          <div class="exp-roadmap-list" id="experience-list"></div>
+        </div>
+
+        <div class="exp-more-wrap" id="exp-more-wrap">
+          <button type="button" class="secondary-btn" id="toggle-more-exp">
+            <i class="ri-timeline-view"></i>
+            <span id="toggle-more-exp-label">Show Full Career Track (11)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EDUCATION HORIZONTAL 3-NODE ROADMAP -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="eyebrow" data-i18n="education.eyebrow">Education</p>
+          <h2 class="section-title" data-i18n="education.title">Academic foundation</h2>
+          <p class="section-lede" data-i18n="education.lede">
+            A chronological path from mechanical engineering to sustainable systems; expand each milestone for details.
+          </p>
+        </div>
+
+        <div class="edu-roadmap-wrap reveal-up" id="edu-roadmap-wrap">
+          <!-- Horizontal Progress Track (Desktop) -->
+          <div class="edu-track-line" aria-hidden="true">
+            <div class="edu-track-beam" id="edu-track-beam"></div>
+          </div>
+          <ol class="edu-roadmap-list" id="education-grid" aria-label="Education roadmap"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: INTERACTIVE SKILLS ARCHITECTURE MATRIX -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="eyebrow" data-i18n="skills.eyebrow">Skills</p>
+          <h2 class="section-title" data-i18n="skills.title">Skills at a glance</h2>
+          <p class="section-lede" data-i18n="skills.lede">
+            Four capability areas, from AI systems to product delivery and engineering foundations. Click any skill chip to filter related projects.
+          </p>
+        </div>
+
+        <!-- 4-Step Delivery Pipeline -->
+        <div class="workflow-strip reveal-up">
+          <div class="graphic-card workflow-step spotlight-card">
+            <span class="step-num mono">01 · FRAME</span>
+            <strong data-i18n="skills.path.frame.title">Frame</strong>
+            <small data-i18n="skills.path.frame.note">Requirements &amp; evidence</small>
+          </div>
+          <div class="graphic-card workflow-step spotlight-card">
+            <span class="step-num mono">02 · ARCHITECT</span>
+            <strong data-i18n="skills.path.architect.title">Architect</strong>
+            <small data-i18n="skills.path.architect.note">Data, models &amp; interfaces</small>
+          </div>
+          <div class="graphic-card workflow-step spotlight-card">
+            <span class="step-num mono">03 · BUILD</span>
+            <strong data-i18n="skills.path.build.title">Build</strong>
+            <small data-i18n="skills.path.build.note">Services &amp; experiences</small>
+          </div>
+          <div class="graphic-card workflow-step spotlight-card">
+            <span class="step-num mono">04 · SHIP</span>
+            <strong data-i18n="skills.path.ship.title">Ship</strong>
+            <small data-i18n="skills.path.ship.note">Tests, CI/CD &amp; operations</small>
+          </div>
+        </div>
+
+        <!-- Interactive Skill Matrix with Tool Chips -->
+        <div class="skills-matrix" id="skills-matrix"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CONTACT & RESUME HUB -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="graphic-card contact-banner spotlight-card reveal-up">
+          <div class="contact-copy">
+            <p class="eyebrow" data-i18n="contact.eyebrow">Let's collaborate</p>
+            <h2 class="section-title" data-i18n="contact.title">Let’s talk about applied AI</h2>
+            <p class="section-lede" data-i18n="contact.lede">
+              I’m open to full-time and consulting work in Taiwan and with teams hiring remotely from Taiwan.
+            </p>
+            <div class="contact-meta-tags">
+              <span><i class="ri-map-pin-line"></i> <span data-i18n="contact.location">Taipei, Taiwan</span></span>
+              <span><i class="ri-global-line"></i> <span data-i18n="contact.languages">Mandarin / English / German</span></span>
+            </div>
+          </div>
+
+          <div class="contact-actions-grid">
+            <a href="mailto:yushengtang1993@gmail.com" class="contact-tile">
+              <i class="ri-mail-line"></i>
+              <div>
+                <strong data-i18n="contact.email">Email Adam</strong>
+                <small>yushengtang1993@gmail.com</small>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/yu-sheng-tang/" target="_blank" rel="noopener" class="contact-tile">
+              <i class="ri-linkedin-box-line"></i>
+              <div>
+                <strong data-i18n="contact.linkedin">Connect on LinkedIn</strong>
+                <small>linkedin.com/in/yu-sheng-tang</small>
+              </div>
+            </a>
+
+            <a href="https://github.com/adam951502" target="_blank" rel="noopener" class="contact-tile">
+              <i class="ri-github-line"></i>
+              <div>
+                <strong>GitHub</strong>
+                <small>github.com/adam951502</small>
+              </div>
+            </a>
+
+            <a href="tel:+886927878287" class="contact-tile">
+              <i class="ri-phone-line"></i>
+              <div>
+                <strong data-i18n="contact.phone">Call Adam</strong>
+                <small>+886 927 878 287</small>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Adam Tang</strong>
+        <p data-i18n="footer.tagline">Applied AI, data &amp; software</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Main (v1.0)</a>
+        <a href="../portfolio-v1.1.0/index.html">v1.1.0</a>
+        <a href="../portfolio-gemini-v1.0.0/index.html">Gemini v1.0.0</a>
+        <a href="../travel/index.html">Travel</a>
+        <a href="../bike/index.html">Bike</a>
+        <a href="../server/index.html">Server</a>
+      </div>
+      <span class="mono footer-ver">portfolio-gemini-v1.2.1</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Floating Navigation Dock -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Quick Navigation">
+    <a href="#intro" class="bottom-nav-item active" data-nav="intro">
+      <i class="ri-compass-discover-line"></i>
+      <span data-i18n="nav.intro">Intro</span>
+    </a>
+    <a href="#projects" class="bottom-nav-item" data-nav="projects">
+      <i class="ri-stack-line"></i>
+      <span data-i18n="nav.projects">Projects</span>
+    </a>
+    <a href="#experience" class="bottom-nav-item" data-nav="experience">
+      <i class="ri-route-line"></i>
+      <span data-i18n="nav.experience">Work</span>
+    </a>
+    <a href="#education" class="bottom-nav-item" data-nav="education">
+      <i class="ri-graduation-cap-line"></i>
+      <span data-i18n="nav.education">Edu</span>
+    </a>
+    <a href="#contact" class="bottom-nav-item" data-nav="contact">
+      <i class="ri-chat-3-line"></i>
+      <span data-i18n="nav.contact">Contact</span>
+    </a>
+  </nav>
+
+  <!-- Project Detail Drawer (Interactive Architecture Inspector) -->
+  <div class="drawer-backdrop" id="project-drawer-backdrop" hidden>
+    <div class="project-drawer" id="project-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-handle-bar" id="drawer-close-area">
+        <span class="drawer-handle"></span>
+      </div>
+      <div class="drawer-top-bar">
+        <span class="category-badge" id="drawer-category">GenAI</span>
+        <div class="drawer-nav-controls">
+          <button type="button" class="icon-btn" id="drawer-prev" aria-label="Previous project" title="Previous (←)">
+            <i class="ri-arrow-left-s-line"></i>
+          </button>
+          <button type="button" class="icon-btn" id="drawer-next" aria-label="Next project" title="Next (→)">
+            <i class="ri-arrow-right-s-line"></i>
+          </button>
+          <button type="button" class="icon-btn" id="drawer-close" aria-label="Close project details" title="Close (Esc)">
+            <i class="ri-close-line"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-scroll-body" id="drawer-body"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
