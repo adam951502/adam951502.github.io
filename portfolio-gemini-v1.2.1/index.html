@@ -10,14 +10,14 @@
   <link rel="shortcut icon" href="../assets/images/web-icon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" media="print" onload="this.media='all'">
   <!-- BEGIN INLINE STYLES -->
   <style>
 /* ==========================================================================
    portfolio-gemini-v1.2.1
    Theme Color System: Based on the main portfolio (Warm Sand / Terracotta / Teal)
-   Typography: 2026 Design-Engineering Stack (Plus Jakarta Sans + Inter + JetBrains Mono)
+   Typography: SF Pro system stack and Noto Sans TC
    Node Roadmaps: Horizontal 3-Node Education Track + Scroll-Drawn Center-Spine Experience
    ========================================================================== */
 
@@ -39,16 +39,13 @@
   --accent-2: #22564b;
   --accent-soft: rgba(183, 111, 71, 0.12);
   --accent-soft-2: rgba(34, 86, 75, 0.1);
-  --grid-line: rgba(59, 45, 32, 0.045);
   --spotlight: rgba(183, 111, 71, 0.13);
   --shadow-soft: 0 22px 50px rgba(82, 60, 40, 0.08);
   --shadow-strong: 0 32px 90px rgba(46, 30, 17, 0.12);
   --radius-sm: 14px;
   --radius-md: 22px;
   --radius-lg: 30px;
-  --font-display: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-ui: -apple-system, BlinkMacSystemFont, system-ui, "Noto Sans TC", sans-serif;
   --header-h: 68px;
   --bottom-nav-h: 68px;
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -72,10 +69,13 @@
   --accent-2: #84c2b0;
   --accent-soft: rgba(225, 160, 114, 0.14);
   --accent-soft-2: rgba(132, 194, 176, 0.11);
-  --grid-line: rgba(250, 241, 231, 0.035);
   --spotlight: rgba(225, 160, 114, 0.14);
   --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.28);
   --shadow-strong: 0 42px 110px rgba(0, 0, 0, 0.42);
+}
+
+:lang(zh) {
+  --font-ui: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
 
 *,
@@ -93,10 +93,13 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(180deg, var(--bg-alt), var(--bg));
+  background:
+    radial-gradient(circle at 12% 14%, var(--accent-soft), transparent 28%),
+    radial-gradient(circle at 88% 6%, var(--accent-soft-2), transparent 26%),
+    radial-gradient(circle at 72% 82%, rgba(255, 255, 255, 0.45), transparent 24%),
+    linear-gradient(180deg, var(--bg-alt), var(--bg));
   color: var(--text);
-  font-family: var(--font-body);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-family: var(--font-ui);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
@@ -129,7 +132,7 @@ img {
 }
 
 .mono {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .container {
@@ -168,69 +171,20 @@ img {
   transition: transform 0.08s linear;
 }
 
-.ambient-canvas {
+.page-orb {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  overflow: hidden;
+  filter: blur(12px);
 }
 
-.blueprint-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 40%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 40%, transparent 100%);
+.orb-a {
+  background: radial-gradient(circle at 12% 18%, rgba(183, 111, 71, 0.16), transparent 26%);
 }
 
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(85px);
-  animation: floatOrb 18s ease-in-out infinite alternate;
-}
-
-.orb-1 {
-  width: 480px;
-  height: 480px;
-  top: -120px;
-  left: -80px;
-  background: var(--accent-soft);
-}
-
-.orb-2 {
-  width: 440px;
-  height: 440px;
-  top: 14%;
-  right: -110px;
-  background: var(--accent-soft-2);
-  animation-delay: -6s;
-}
-
-.orb-3 {
-  width: 380px;
-  height: 380px;
-  bottom: 8%;
-  left: 28%;
-  background: var(--accent-soft);
-  opacity: 0.7;
-  animation-delay: -12s;
-}
-
-@keyframes floatOrb {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(28px, -24px, 0) scale(1.07); }
-}
-
-.grain-overlay {
-  position: absolute;
-  inset: 0;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.orb-b {
+  background: radial-gradient(circle at 82% 10%, rgba(34, 86, 75, 0.14), transparent 24%);
 }
 
 /* ==========================================================================
@@ -268,7 +222,7 @@ img {
   border-radius: 12px;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: #fff;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-weight: 800;
   font-size: 1rem;
   letter-spacing: -0.02em;
@@ -285,7 +239,7 @@ img {
 }
 
 .brand-text strong {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 0.96rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -422,7 +376,7 @@ img {
   flex-shrink: 0;
   width: 44px;
   height: 44px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-weight: 700;
 }
 
@@ -572,7 +526,7 @@ img {
 
 .eyebrow {
   margin: 0 0 8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.76rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -582,7 +536,7 @@ img {
 
 .section-title {
   margin: 0 0 10px;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: clamp(1.75rem, 3.6vw, 2.55rem);
   font-weight: 800;
   line-height: 1.15;
@@ -671,7 +625,7 @@ img {
 
 .hero-title {
   margin: 0 0 12px;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: clamp(2.4rem, 5.5vw, 3.85rem);
   font-weight: 800;
   line-height: 1.06;
@@ -755,7 +709,7 @@ img {
 .portrait-img { width: 100%; height: 100%; object-fit: cover; }
 
 .portrait-fallback {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-weight: 800;
   font-size: 1.4rem;
   color: var(--accent);
@@ -801,7 +755,7 @@ img {
   border: none;
   background: transparent;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.71rem;
   font-weight: 600;
   padding: 7px 6px;
@@ -850,14 +804,14 @@ img {
 
 .node-title {
   fill: var(--text);
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 10.5px;
   font-weight: 700;
 }
 
 .node-sub {
   fill: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 8.5px;
 }
 
@@ -903,7 +857,7 @@ img {
 .stat-top { display: flex; align-items: center; justify-content: space-between; }
 
 .stat-value {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 1.65rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -932,7 +886,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.74rem;
   font-weight: 600;
   padding: 4px 11px;
@@ -1029,8 +983,8 @@ img {
   box-shadow: 0 12px 28px var(--accent-soft);
 }
 
-.j-step-badge { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; color: var(--accent); }
-.journey-node-btn strong { font-family: var(--font-display); font-size: 0.96rem; font-weight: 700; line-height: 1.25; }
+.j-step-badge { font-family: var(--font-ui); font-size: 0.7rem; font-weight: 600; color: var(--accent); }
+.journey-node-btn strong { font-family: var(--font-ui); font-size: 0.96rem; font-weight: 700; line-height: 1.25; }
 .journey-node-btn span.j-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
 
 .journey-detail-panel {
@@ -1043,7 +997,7 @@ img {
   gap: 16px;
 }
 
-.journey-detail-panel h3 { margin: 4px 0 6px; font-family: var(--font-display); font-size: 1.25rem; }
+.journey-detail-panel h3 { margin: 4px 0 6px; font-family: var(--font-ui); font-size: 1.25rem; }
 .journey-detail-panel p { margin: 0; color: var(--muted); font-size: 0.93rem; max-width: 68ch; }
 
 /* ==========================================================================
@@ -1118,7 +1072,7 @@ img {
 .filter-pill.active { background: var(--text); color: var(--bg-alt); border-color: var(--text); }
 
 .count-pill {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.71rem;
   padding: 1px 6px;
   border-radius: 999px;
@@ -1208,7 +1162,7 @@ img {
 }
 
 .thumb-fallback i { font-size: 2.2rem; }
-.thumb-fallback span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+.thumb-fallback span { font-family: var(--font-ui); font-size: 0.74rem; color: var(--muted); }
 
 .project-cat-tag {
   position: absolute;
@@ -1227,11 +1181,11 @@ img {
 }
 
 .project-body { padding: 20px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
-.project-dates { font-family: var(--font-mono); font-size: 0.73rem; color: var(--muted-soft); }
+.project-dates { font-family: var(--font-ui); font-size: 0.73rem; color: var(--muted-soft); }
 
 .project-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 1.08rem;
   font-weight: 700;
   line-height: 1.32;
@@ -1253,7 +1207,7 @@ img {
 .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 
 .tech-chip {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.7rem;
   padding: 3px 9px;
   border-radius: 999px;
@@ -1425,7 +1379,7 @@ img {
   background: var(--panel-strong);
   border: 1px solid var(--border);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--muted);
@@ -1493,14 +1447,14 @@ img {
 }
 
 .exp-index-num {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--muted-soft);
 }
 
 .exp-mobile-date {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.73rem;
   font-weight: 600;
   color: var(--accent);
@@ -1569,7 +1523,7 @@ img {
 
 .exp-card-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: clamp(1.06rem, 1.8vw, 1.24rem);
   font-weight: 800;
   line-height: 1.32;
@@ -1806,7 +1760,7 @@ img {
   border-radius: 999px;
   background: var(--panel-strong);
   border: 1px solid var(--border);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.74rem;
   font-weight: 600;
   color: var(--muted);
@@ -1908,7 +1862,7 @@ img {
 }
 
 .edu-date-sub {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.73rem;
   color: var(--muted-soft);
   white-space: nowrap;
@@ -1923,7 +1877,7 @@ img {
 
 .edu-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 1.08rem;
   font-weight: 800;
   line-height: 1.35;
@@ -2009,7 +1963,7 @@ img {
 }
 
 .step-num { font-size: 0.72rem; color: var(--accent); font-weight: 600; }
-.workflow-step strong { font-family: var(--font-display); font-size: 1.02rem; }
+.workflow-step strong { font-family: var(--font-ui); font-size: 1.02rem; }
 .workflow-step small { font-size: 0.8rem; color: var(--muted); }
 
 .skills-matrix { display: grid; grid-template-columns: 1fr; gap: 18px; }
@@ -2038,13 +1992,13 @@ img {
   flex-shrink: 0;
 }
 
-.skill-domain-head h3 { margin: 2px 0 0; font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; }
+.skill-domain-head h3 { margin: 2px 0 0; font-family: var(--font-ui); font-size: 1.12rem; font-weight: 700; }
 .skill-domain-note { margin: 0; font-size: 0.88rem; color: var(--muted); }
 .skill-cluster-block { display: flex; flex-direction: column; gap: 8px; }
 
 .cluster-label {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--muted-soft);
@@ -2230,7 +2184,7 @@ img {
 
 .drawer-header h2 {
   margin: 0 0 8px;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: clamp(1.55rem, 3.2vw, 2.1rem);
   font-weight: 800;
   line-height: 1.2;
@@ -2247,12 +2201,12 @@ img {
   border: 1px solid var(--border);
 }
 
-.drawer-meta-item small { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted-soft); }
+.drawer-meta-item small { display: block; font-family: var(--font-ui); font-size: 0.72rem; color: var(--muted-soft); }
 .drawer-meta-item strong { font-size: 0.88rem; }
 
 .drawer-section h3 {
   margin: 0 0 8px;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 0.98rem;
   color: var(--accent);
   display: flex;
@@ -2278,7 +2232,7 @@ img {
 .arch-box strong { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; margin-bottom: 4px; }
 
 .arch-step-pill {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.68rem;
   padding: 1px 6px;
   border-radius: 6px;
@@ -2307,14 +2261,8 @@ img {
     <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
   </div>
 
-  <!-- Graphic Blueprint Grid, Film Grain & Ambient Orbs (Exact portfolio-v1.1.0 Palette) -->
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="blueprint-grid"></div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="grain-overlay"></div>
-  </div>
+  <div class="page-orb orb-a" aria-hidden="true"></div>
+  <div class="page-orb orb-b" aria-hidden="true"></div>
 
   <!-- Top Sticky Glass Header -->
   <header class="top-header" id="top-header">
@@ -2369,7 +2317,7 @@ img {
 
         <button type="button" class="icon-btn lang-btn" id="lang-toggle" role="switch"
           aria-label="繁體中文 / Traditional Chinese" aria-checked="false">
-          <span id="lang-label" aria-hidden="true">EN</span>
+          <span id="lang-label" lang="en" aria-hidden="true">EN</span>
         </button>
 
         <button type="button" class="icon-btn theme-btn" id="theme-toggle" aria-label="Toggle Color Theme">
@@ -3196,7 +3144,9 @@ img {
     const isChinese = state.lang === 'zh';
     document.documentElement.lang = isChinese ? 'zh-Hant' : 'en';
     document.getElementById('lang-toggle').setAttribute('aria-checked', String(isChinese));
-    document.getElementById('lang-label').textContent = isChinese ? '中' : 'EN';
+    const langLabel = document.getElementById('lang-label');
+    langLabel.lang = document.documentElement.lang;
+    langLabel.textContent = isChinese ? '中' : 'EN';
 
     const searchInput = document.getElementById('project-search');
     if (searchInput) {
