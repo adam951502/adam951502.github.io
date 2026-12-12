@@ -47,6 +47,7 @@
   --radius-lg: 30px;
   --font-ui: -apple-system, BlinkMacSystemFont, system-ui, "Noto Sans TC", sans-serif;
   --header-h: 68px;
+  --header-control-size: 44px;
   --bottom-nav-h: 68px;
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -261,10 +262,10 @@ img {
   position: relative;
   display: none;
   align-items: center;
-  padding: 4px;
+  padding: 0 4px;
   border-radius: 999px;
   background: var(--panel);
-  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 
 @media (min-width: 960px) {
@@ -275,9 +276,9 @@ img {
 
 .nav-indicator {
   position: absolute;
-  top: 4px;
+  top: 0;
   left: 4px;
-  height: calc(100% - 8px);
+  height: var(--header-control-size);
   border-radius: 999px;
   background: var(--accent-soft);
   border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
@@ -288,7 +289,10 @@ img {
 .nav-link {
   position: relative;
   z-index: 1;
-  padding: 6px 13px;
+  display: inline-flex;
+  align-items: center;
+  height: var(--header-control-size);
+  padding: 0 13px;
   border-radius: 999px;
   font-size: 0.84rem;
   font-weight: 600;
@@ -371,11 +375,26 @@ img {
   font-size: 0.82rem;
 }
 
+.header-actions button {
+  height: var(--header-control-size);
+}
+
+.header-actions button:hover {
+  transform: none;
+}
+
+.header-actions .icon-btn {
+  flex: 0 0 auto;
+  width: var(--header-control-size);
+}
+
+@media (max-width: 390px) {
+  .header-actions { gap: 6px; }
+  #header-resume-btn { padding-inline: 10px; }
+}
+
 .lang-btn {
   position: relative;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
   font-family: var(--font-ui);
   font-weight: 700;
 }
@@ -901,38 +920,62 @@ img {
 .affiliation-marquee {
   position: relative;
   width: 100%;
+  overflow-x: auto;
+}
+
+.affiliation-marquee.is-looping {
   overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.affiliation-marquee.is-dragging { cursor: grabbing; }
+
+.affiliation-marquee:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: -2px;
 }
 
 .affiliation-track {
   display: flex;
   width: max-content;
-  gap: 16px;
-  animation: marqueeScroll 34s linear infinite;
 }
 
-.affiliation-marquee:hover .affiliation-track { animation-play-state: paused; }
-@keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-.affiliation-group { display: flex; align-items: center; gap: 16px; }
+.affiliation-group {
+  display: flex;
+  flex: none;
+  gap: 16px;
+  padding-inline-end: 16px;
+}
 
 .affiliation-pill {
-  height: 54px;
-  padding: 10px 20px;
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 62px;
+  padding: 10px 16px;
   border-radius: 16px;
-  background: rgba(255, 253, 250, 0.94);
   border: 1px solid var(--border);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #16120f;
-  font-size: 0.78rem;
-  font-weight: 700;
+  background: rgba(255, 253, 250, 0.94);
 }
 
-.affiliation-pill img { height: 28px; width: auto; max-width: 120px; object-fit: contain; }
+.affiliation-pill img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+#affiliation-pause[hidden],
+.to-top[hidden] { display: none; }
+
+#affiliation-pause[aria-pressed="true"] {
+  background: var(--accent-soft-2);
+  border-color: var(--accent-2);
+}
 
 /* ==========================================================================
    Interactive 5-Stage Career Journey Map
@@ -2066,6 +2109,28 @@ img {
 .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
 .footer-links a:hover { color: var(--accent); }
 
+.to-top {
+  position: fixed;
+  z-index: 56;
+  right: 24px;
+  bottom: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--panel-strong);
+  box-shadow: var(--shadow-soft);
+  font-size: 1.2rem;
+}
+
+@media (max-width: 959px) {
+  .to-top {
+    right: 14px;
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 18px);
+    width: 48px;
+    height: 48px;
+  }
+}
+
 .mobile-bottom-nav {
   position: fixed;
   bottom: 0;
@@ -2519,26 +2584,19 @@ img {
     <!-- AFFILIATION & ECOSYSTEM MARQUEE -->
     <section class="marquee-section" aria-label="Experience across research and industry">
       <div class="container marquee-header">
-        <span class="mono-tag"><i class="ri-building-2-line"></i> <span data-i18n="hero.aside.title">Experience across research &amp; industry</span></span>
+        <span class="mono-tag"><i class="ri-building-2-line"></i> <span id="affiliation-title" data-i18n="hero.aside.title">Experience across research &amp; industry</span></span>
         <span class="muted-text" data-i18n="hero.aside.body">Organizations and research ecosystems from my professional journey.</span>
+        <button class="secondary-btn compact-btn" id="affiliation-pause" type="button" aria-pressed="false" hidden>Pause scrolling</button>
       </div>
-      <div class="affiliation-marquee">
+      <div class="affiliation-marquee" role="region" aria-labelledby="affiliation-title" tabindex="0">
         <div class="affiliation-track">
-          <div class="affiliation-group">
-            <div class="affiliation-pill" title="Fraunhofer EMI"><img src="../assets/images/logo-emi.png" alt="Fraunhofer EMI" loading="lazy"></div>
-            <div class="affiliation-pill" title="cytena Bioprocess Solutions"><img src="../assets/images/cropped-Logotype_RGB_Cytena_Color.webp" alt="cytena" loading="lazy"><span>cytena</span></div>
-            <div class="affiliation-pill" title="Taiwan Tech (NTUST)"><img src="../assets/images/NTUST_logo.png" alt="NTUST" loading="lazy"></div>
-            <div class="affiliation-pill" title="INATECH Freiburg"><img src="../assets/images/inatech_long.png" alt="INATECH" loading="lazy"></div>
-            <div class="affiliation-pill" title="HERAKLION"><img src="../assets/images/logo-heraklion.gif" alt="HERAKLION" loading="lazy"></div>
-            <div class="affiliation-pill" title="Aurore Collection"><img src="../assets/images/aurore_co.png" alt="Aurore Collection" loading="lazy"></div>
-          </div>
-          <div class="affiliation-group" aria-hidden="true">
-            <div class="affiliation-pill"><img src="../assets/images/logo-emi.png" alt="" loading="lazy"></div>
-            <div class="affiliation-pill"><img src="../assets/images/cropped-Logotype_RGB_Cytena_Color.webp" alt="" loading="lazy"><span>cytena</span></div>
-            <div class="affiliation-pill"><img src="../assets/images/NTUST_logo.png" alt="" loading="lazy"></div>
-            <div class="affiliation-pill"><img src="../assets/images/inatech_long.png" alt="" loading="lazy"></div>
-            <div class="affiliation-pill"><img src="../assets/images/logo-heraklion.gif" alt="" loading="lazy"></div>
-            <div class="affiliation-pill"><img src="../assets/images/aurore_co.png" alt="" loading="lazy"></div>
+          <div class="affiliation-group" role="list">
+            <div class="affiliation-pill" role="listitem" title="Fraunhofer EMI"><img src="../assets/images/logo-emi.png" alt="Fraunhofer EMI" loading="lazy"></div>
+            <div class="affiliation-pill" role="listitem" title="cytena Bioprocess Solutions"><img src="../assets/images/cropped-Logotype_RGB_Cytena_Color.webp" alt="cytena Bioprocess Solutions" loading="lazy"></div>
+            <div class="affiliation-pill" role="listitem" title="Taiwan Tech (NTUST)"><img src="../assets/images/NTUST_logo.png" alt="NTUST" loading="lazy"></div>
+            <div class="affiliation-pill" role="listitem" title="INATECH Freiburg"><img src="../assets/images/inatech_long.png" alt="INATECH" loading="lazy"></div>
+            <div class="affiliation-pill" role="listitem" title="HERAKLION"><img src="../assets/images/logo-heraklion.gif" alt="HERAKLION" loading="lazy"></div>
+            <div class="affiliation-pill" role="listitem" title="Aurore Collection"><img src="../assets/images/aurore_co.png" alt="Aurore Collection" loading="lazy"></div>
           </div>
         </div>
       </div>
@@ -2802,6 +2860,10 @@ img {
   </main>
 
   <!-- Footer -->
+  <button id="backToTop" class="icon-btn to-top" type="button" aria-label="Back to top" hidden>
+    <span aria-hidden="true">↑</span>
+  </button>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
@@ -3147,6 +3209,8 @@ img {
     const langLabel = document.getElementById('lang-label');
     langLabel.lang = document.documentElement.lang;
     langLabel.textContent = isChinese ? '中' : 'EN';
+    document.getElementById('backToTop').setAttribute('aria-label', isChinese ? '回到頂端' : 'Back to top');
+    document.getElementById('affiliation-pause').textContent = isChinese ? '暫停輪播' : 'Pause scrolling';
 
     const searchInput = document.getElementById('project-search');
     if (searchInput) {
@@ -3842,6 +3906,119 @@ img {
     requestAnimationFrame(updateNavIndicator);
   }
 
+  function setupAffiliationCarousel() {
+    const viewport = document.querySelector('.affiliation-marquee');
+    const track = viewport.querySelector('.affiliation-track');
+    const original = track.firstElementChild;
+    const pauseButton = document.getElementById('affiliation-pause');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const loopDuration = 34_000;
+    let cycleWidth = 0;
+    let offset = 0;
+    let frame = 0;
+    let lastTime = 0;
+    let visible = false;
+    let hovered = false;
+    let paused = false;
+    let drag = null;
+
+    function moveBy(distance) {
+      offset = ((offset + distance) % cycleWidth + cycleWidth) % cycleWidth;
+      track.style.transform = `translateX(${-offset}px)`;
+    }
+
+    function resizeTrack() {
+      cycleWidth = original.getBoundingClientRect().width;
+      if (!cycleWidth) return;
+      const groups = Math.ceil(viewport.clientWidth / cycleWidth) + 1;
+      while (track.childElementCount > groups) track.lastElementChild.remove();
+      while (track.childElementCount < groups) {
+        const duplicate = original.cloneNode(true);
+        duplicate.setAttribute('aria-hidden', 'true');
+        track.append(duplicate);
+      }
+      moveBy(0);
+    }
+
+    function tick(time) {
+      if (lastTime) moveBy(Math.min(32, time - lastTime) * cycleWidth / loopDuration);
+      lastTime = time;
+      frame = requestAnimationFrame(tick);
+    }
+
+    function updateMotion() {
+      const canPlay = visible && cycleWidth > 0 && !paused && !drag && !hovered
+        && !reducedMotion.matches && !viewport.matches(':focus-visible');
+      if (canPlay && !frame) {
+        lastTime = 0;
+        frame = requestAnimationFrame(tick);
+      } else if (!canPlay && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }
+
+    function updateMotionPreference() {
+      pauseButton.hidden = reducedMotion.matches;
+      updateMotion();
+    }
+
+    viewport.classList.add('is-looping');
+    resizeTrack();
+    new ResizeObserver(() => {
+      resizeTrack();
+      updateMotion();
+    }).observe(viewport);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateMotion();
+    }).observe(viewport);
+    reducedMotion.addEventListener('change', updateMotionPreference);
+    updateMotionPreference();
+
+    pauseButton.addEventListener('click', () => {
+      paused = !paused;
+      pauseButton.setAttribute('aria-pressed', String(paused));
+      updateMotion();
+    });
+
+    viewport.addEventListener('pointerenter', event => {
+      hovered = event.pointerType === 'mouse';
+      updateMotion();
+    });
+    viewport.addEventListener('pointerleave', () => {
+      hovered = false;
+      updateMotion();
+    });
+    viewport.addEventListener('focus', updateMotion);
+    viewport.addEventListener('blur', updateMotion);
+
+    viewport.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0 || !cycleWidth) return;
+      drag = { id: event.pointerId, x: event.clientX };
+      viewport.setPointerCapture(event.pointerId);
+      viewport.classList.add('is-dragging');
+      updateMotion();
+    });
+    viewport.addEventListener('pointermove', event => {
+      if (drag?.id !== event.pointerId) return;
+      moveBy(drag.x - event.clientX);
+      drag.x = event.clientX;
+    });
+    viewport.addEventListener('lostpointercapture', event => {
+      if (drag?.id !== event.pointerId) return;
+      drag = null;
+      viewport.classList.remove('is-dragging');
+      updateMotion();
+    });
+    viewport.addEventListener('keydown', event => {
+      if (!cycleWidth || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+      event.preventDefault();
+      moveBy(cycleWidth / original.childElementCount * (event.key === 'ArrowRight' ? 1 : -1));
+      updateMotion();
+    });
+  }
+
   function setupEvents() {
     // Theme toggle
     document.getElementById('theme-toggle').addEventListener('click', () => {
@@ -3995,20 +4172,28 @@ img {
       document.getElementById('portrait-fallback').hidden = false;
     });
 
-    // Scroll Progress Telemetry Bar + Experience Scroll-Drawn Spine
+    // Scroll progress, experience spine, and return-to-top control.
     const progressBar = document.getElementById('scroll-progress-bar');
-    window.addEventListener('scroll', () => {
+    const backToTop = document.getElementById('backToTop');
+    const footer = document.querySelector('.site-footer');
+    function updateScrollState() {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight > 0 && progressBar) {
+      if (docHeight > 0) {
         progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / docHeight))})`;
       }
+      backToTop.hidden = window.scrollY < 260 || footer.getBoundingClientRect().top < window.innerHeight - 12;
       updateExpSpineProgress();
-    }, { passive: true });
-
+    }
+    backToTop.addEventListener('click', () => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
+    });
+    window.addEventListener('scroll', updateScrollState, { passive: true });
     window.addEventListener('resize', () => {
       updateNavIndicator();
-      updateExpSpineProgress();
+      updateScrollState();
     }, { passive: true });
+    updateScrollState();
 
     const sections = ['intro', 'journey', 'projects', 'experience', 'education', 'skills', 'contact'];
     const observer = new IntersectionObserver((entries) => {
@@ -4031,6 +4216,7 @@ img {
   async function init() {
     applyTheme(state.theme);
     setupEvents();
+    setupAffiliationCarousel();
 
     state.projects = EMBEDDED_FALLBACK.projects;
     state.experience = EMBEDDED_FALLBACK.experience;
