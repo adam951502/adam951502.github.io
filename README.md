@@ -11,6 +11,18 @@ Project case studies are modular: each project has one JSON file under [`assets/
 
 To add a project, copy `assets/data/projects/_template.json`, complete the new file, and list it in `assets/data/projects.json`.
 
+## Editing portfolio content
+
+The [main homepage](https://adam951502.github.io/) and [portfolio v1.3.0](https://adam951502.github.io/portfolio-v1.3.0/) share these sources.
+
+| What to change | Where to edit |
+| --- | --- |
+| Project titles, summaries, case studies, and links | One [project JSON file](assets/data/projects/) per case, with English and Traditional Chinese under `content.en` and `content.zh` |
+| Career entries and their order | [Experience data](assets/data/experience.json), with descriptions and bullet points in the translation files |
+| Hero copy, education, contact, and translated labels | [English](assets/i18n/en.json) and [Traditional Chinese](assets/i18n/zh.json) translation files. For example, use `hero.lede` for the opening paragraph and `education.freiburg.note` for that school’s note. |
+
+After editing, run `npm run build:content` and `npm run validate` from the repository root. Commit the source edits and any generated changes. The build updates the project bundle, the homepage’s static fallback, and the data embedded in v1.3.0. Edit the source files in the table for content updates.
+
 ## Structured-content validation
 
 The portfolio treats JSON Schema as the structural contract for its content:
