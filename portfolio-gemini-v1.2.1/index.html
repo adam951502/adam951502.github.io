@@ -16,7 +16,7 @@
   <style>
 /* ==========================================================================
    portfolio-gemini-v1.2.1
-   Theme Color System: Exact match to portfolio-v1.1.0 (Warm Sand / Terracotta / Teal)
+   Theme Color System: Based on the main portfolio (Warm Sand / Terracotta / Teal)
    Typography: 2026 Design-Engineering Stack (Plus Jakarta Sans + Inter + JetBrains Mono)
    Node Roadmaps: Horizontal 3-Node Education Track + Scroll-Drawn Center-Spine Experience
    ========================================================================== */
@@ -24,9 +24,9 @@
 :root {
   --bg: #f5efe8;
   --bg-alt: #fffaf5;
-  --panel: rgba(255, 251, 246, 0.78);
-  --panel-strong: rgba(255, 255, 255, 0.95);
-  --card: rgba(255, 252, 248, 0.86);
+  --panel: rgba(255, 251, 246, 0.76);
+  --panel-strong: rgba(255, 255, 255, 0.9);
+  --card: rgba(255, 252, 248, 0.82);
   --surface-subtle: rgba(59, 45, 32, 0.045);
   --border: rgba(59, 45, 32, 0.12);
   --border-strong: rgba(59, 45, 32, 0.22);
@@ -34,14 +34,15 @@
   --muted: #67594a;
   --muted-soft: #8b7d6e;
   --accent: #b76f47;
-  --accent-hover: #9f5b35;
+  --primary-start: #8b4e31;
+  --primary-text: #fffaf5;
   --accent-2: #22564b;
   --accent-soft: rgba(183, 111, 71, 0.12);
-  --accent-soft-2: rgba(34, 86, 75, 0.11);
+  --accent-soft-2: rgba(34, 86, 75, 0.1);
   --grid-line: rgba(59, 45, 32, 0.045);
   --spotlight: rgba(183, 111, 71, 0.13);
   --shadow-soft: 0 22px 50px rgba(82, 60, 40, 0.08);
-  --shadow-strong: 0 32px 90px rgba(46, 30, 17, 0.14);
+  --shadow-strong: 0 32px 90px rgba(46, 30, 17, 0.12);
   --radius-sm: 14px;
   --radius-md: 22px;
   --radius-lg: 30px;
@@ -56,24 +57,25 @@
 :root[data-theme="dark"] {
   --bg: #15110f;
   --bg-alt: #201815;
-  --panel: rgba(32, 24, 21, 0.78);
-  --panel-strong: rgba(37, 29, 25, 0.95);
-  --card: rgba(30, 23, 20, 0.86);
+  --panel: rgba(32, 24, 21, 0.72);
+  --panel-strong: rgba(37, 29, 25, 0.9);
+  --card: rgba(30, 23, 20, 0.82);
   --surface-subtle: rgba(250, 241, 231, 0.055);
-  --border: rgba(250, 241, 231, 0.11);
-  --border-strong: rgba(250, 241, 231, 0.2);
+  --border: rgba(250, 241, 231, 0.1);
+  --border-strong: rgba(250, 241, 231, 0.18);
   --text: #f5ede4;
   --muted: #d0c2b2;
   --muted-soft: #ab9a88;
   --accent: #e1a072;
-  --accent-hover: #ebb187;
+  --primary-start: var(--accent);
+  --primary-text: var(--bg);
   --accent-2: #84c2b0;
   --accent-soft: rgba(225, 160, 114, 0.14);
-  --accent-soft-2: rgba(132, 194, 176, 0.13);
+  --accent-soft-2: rgba(132, 194, 176, 0.11);
   --grid-line: rgba(250, 241, 231, 0.035);
   --spotlight: rgba(225, 160, 114, 0.14);
   --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.28);
-  --shadow-strong: 0 42px 110px rgba(0, 0, 0, 0.48);
+  --shadow-strong: 0 42px 110px rgba(0, 0, 0, 0.42);
 }
 
 *,
@@ -344,12 +346,12 @@ img {
 .nav-link.active { color: var(--accent); }
 
 .header-actions {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.pill-btn,
 .icon-btn,
 .primary-btn,
 .secondary-btn {
@@ -369,12 +371,6 @@ img {
     box-shadow 0.2s ease;
 }
 
-.pill-btn {
-  padding: 0 12px;
-  background: var(--panel);
-  color: var(--text);
-}
-
 .icon-btn {
   width: 40px;
   padding: 0;
@@ -391,15 +387,13 @@ img {
 
 .primary-btn {
   padding: 0 18px;
-  background: var(--accent);
-  color: #fff;
+  background: linear-gradient(135deg, var(--primary-start), var(--accent-2));
+  color: var(--primary-text);
   border-color: transparent;
   box-shadow: 0 8px 20px var(--accent-soft);
 }
 
 .primary-btn:hover {
-  background: var(--accent-hover);
-  color: #fff;
   transform: translateY(-2px);
   box-shadow: 0 12px 26px var(--accent-soft);
 }
@@ -411,7 +405,6 @@ img {
 }
 
 .secondary-btn:hover,
-.pill-btn:hover,
 .icon-btn:hover {
   border-color: var(--border-strong);
   background: var(--panel-strong);
@@ -424,16 +417,43 @@ img {
   font-size: 0.82rem;
 }
 
-/* Resume Dropdown */
-.resume-dropdown {
+.lang-btn {
   position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  font-family: var(--font-mono);
+  font-weight: 700;
 }
 
+.lang-btn::before {
+  position: absolute;
+  inset: 3px;
+  border: 2px solid transparent;
+  border-top-color: var(--accent-2);
+  border-right-color: var(--accent-2);
+  border-radius: 50%;
+  transform: rotate(-135deg);
+  transition: transform 0.32s var(--ease-spring);
+  pointer-events: none;
+  content: "";
+}
+
+.lang-btn[aria-checked="true"]::before {
+  transform: rotate(45deg);
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+/* Resume Dropdown */
 .dropdown-menu {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  width: 244px;
+  width: min(244px, calc(100vw - 36px));
   padding: 8px;
   border-radius: var(--radius-md);
   background: var(--panel-strong);
@@ -2323,15 +2343,6 @@ img {
 
       <!-- Utility Controls -->
       <div class="header-actions">
-        <button type="button" class="pill-btn lang-btn" id="lang-toggle" aria-label="Switch Language">
-          <i class="ri-translate-2" aria-hidden="true"></i>
-          <span id="lang-label">繁中</span>
-        </button>
-
-        <button type="button" class="icon-btn theme-btn" id="theme-toggle" aria-label="Toggle Color Theme">
-          <i class="ri-moon-line" id="theme-icon" aria-hidden="true"></i>
-        </button>
-
         <div class="resume-dropdown" id="header-resume-dropdown">
           <button type="button" class="primary-btn compact-btn" id="header-resume-btn" aria-expanded="false" aria-haspopup="true">
             <i class="ri-file-download-line" aria-hidden="true"></i>
@@ -2355,6 +2366,15 @@ img {
             </a>
           </div>
         </div>
+
+        <button type="button" class="icon-btn lang-btn" id="lang-toggle" role="switch"
+          aria-label="繁體中文 / Traditional Chinese" aria-checked="false">
+          <span id="lang-label" aria-hidden="true">EN</span>
+        </button>
+
+        <button type="button" class="icon-btn theme-btn" id="theme-toggle" aria-label="Toggle Color Theme">
+          <i class="ri-moon-line" id="theme-icon" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
   </header>
@@ -3173,9 +3193,10 @@ img {
   }
 
   function applyTranslations() {
-    document.documentElement.lang = state.lang === 'zh' ? 'zh-Hant' : 'en';
-    const langLabel = document.getElementById('lang-label');
-    if (langLabel) langLabel.textContent = state.lang === 'zh' ? 'EN' : '繁中';
+    const isChinese = state.lang === 'zh';
+    document.documentElement.lang = isChinese ? 'zh-Hant' : 'en';
+    document.getElementById('lang-toggle').setAttribute('aria-checked', String(isChinese));
+    document.getElementById('lang-label').textContent = isChinese ? '中' : 'EN';
 
     const searchInput = document.getElementById('project-search');
     if (searchInput) {
