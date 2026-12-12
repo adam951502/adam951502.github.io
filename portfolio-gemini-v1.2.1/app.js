@@ -268,9 +268,10 @@
   }
 
   function applyTranslations() {
-    document.documentElement.lang = state.lang === 'zh' ? 'zh-Hant' : 'en';
-    const langLabel = document.getElementById('lang-label');
-    if (langLabel) langLabel.textContent = state.lang === 'zh' ? 'EN' : '繁中';
+    const isChinese = state.lang === 'zh';
+    document.documentElement.lang = isChinese ? 'zh-Hant' : 'en';
+    document.getElementById('lang-toggle').setAttribute('aria-checked', String(isChinese));
+    document.getElementById('lang-label').textContent = isChinese ? '中' : 'EN';
 
     const searchInput = document.getElementById('project-search');
     if (searchInput) {
