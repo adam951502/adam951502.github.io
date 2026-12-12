@@ -31,6 +31,7 @@
   --radius-lg: 30px;
   --font-ui: -apple-system, BlinkMacSystemFont, system-ui, "Noto Sans TC", sans-serif;
   --header-h: 68px;
+  --header-control-size: 44px;
   --bottom-nav-h: 68px;
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -245,10 +246,10 @@ img {
   position: relative;
   display: none;
   align-items: center;
-  padding: 4px;
+  padding: 0 4px;
   border-radius: 999px;
   background: var(--panel);
-  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 
 @media (min-width: 960px) {
@@ -259,9 +260,9 @@ img {
 
 .nav-indicator {
   position: absolute;
-  top: 4px;
+  top: 0;
   left: 4px;
-  height: calc(100% - 8px);
+  height: var(--header-control-size);
   border-radius: 999px;
   background: var(--accent-soft);
   border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
@@ -272,7 +273,10 @@ img {
 .nav-link {
   position: relative;
   z-index: 1;
-  padding: 6px 13px;
+  display: inline-flex;
+  align-items: center;
+  height: var(--header-control-size);
+  padding: 0 13px;
   border-radius: 999px;
   font-size: 0.84rem;
   font-weight: 600;
@@ -355,11 +359,26 @@ img {
   font-size: 0.82rem;
 }
 
+.header-actions button {
+  height: var(--header-control-size);
+}
+
+.header-actions button:hover {
+  transform: none;
+}
+
+.header-actions .icon-btn {
+  flex: 0 0 auto;
+  width: var(--header-control-size);
+}
+
+@media (max-width: 390px) {
+  .header-actions { gap: 6px; }
+  #header-resume-btn { padding-inline: 10px; }
+}
+
 .lang-btn {
   position: relative;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
   font-family: var(--font-ui);
   font-weight: 700;
 }
@@ -885,38 +904,62 @@ img {
 .affiliation-marquee {
   position: relative;
   width: 100%;
+  overflow-x: auto;
+}
+
+.affiliation-marquee.is-looping {
   overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.affiliation-marquee.is-dragging { cursor: grabbing; }
+
+.affiliation-marquee:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: -2px;
 }
 
 .affiliation-track {
   display: flex;
   width: max-content;
-  gap: 16px;
-  animation: marqueeScroll 34s linear infinite;
 }
 
-.affiliation-marquee:hover .affiliation-track { animation-play-state: paused; }
-@keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-.affiliation-group { display: flex; align-items: center; gap: 16px; }
+.affiliation-group {
+  display: flex;
+  flex: none;
+  gap: 16px;
+  padding-inline-end: 16px;
+}
 
 .affiliation-pill {
-  height: 54px;
-  padding: 10px 20px;
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 62px;
+  padding: 10px 16px;
   border-radius: 16px;
-  background: rgba(255, 253, 250, 0.94);
   border: 1px solid var(--border);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #16120f;
-  font-size: 0.78rem;
-  font-weight: 700;
+  background: rgba(255, 253, 250, 0.94);
 }
 
-.affiliation-pill img { height: 28px; width: auto; max-width: 120px; object-fit: contain; }
+.affiliation-pill img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+#affiliation-pause[hidden],
+.to-top[hidden] { display: none; }
+
+#affiliation-pause[aria-pressed="true"] {
+  background: var(--accent-soft-2);
+  border-color: var(--accent-2);
+}
 
 /* ==========================================================================
    Interactive 5-Stage Career Journey Map
@@ -2049,6 +2092,28 @@ img {
 .footer-inner p { margin: 2px 0 0; font-size: 0.8rem; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
 .footer-links a:hover { color: var(--accent); }
+
+.to-top {
+  position: fixed;
+  z-index: 56;
+  right: 24px;
+  bottom: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--panel-strong);
+  box-shadow: var(--shadow-soft);
+  font-size: 1.2rem;
+}
+
+@media (max-width: 959px) {
+  .to-top {
+    right: 14px;
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 18px);
+    width: 48px;
+    height: 48px;
+  }
+}
 
 .mobile-bottom-nav {
   position: fixed;

@@ -274,6 +274,8 @@
     const langLabel = document.getElementById('lang-label');
     langLabel.lang = document.documentElement.lang;
     langLabel.textContent = isChinese ? '中' : 'EN';
+    document.getElementById('backToTop').setAttribute('aria-label', isChinese ? '回到頂端' : 'Back to top');
+    document.getElementById('affiliation-pause').textContent = isChinese ? '暫停輪播' : 'Pause scrolling';
 
     const searchInput = document.getElementById('project-search');
     if (searchInput) {
@@ -969,6 +971,119 @@
     requestAnimationFrame(updateNavIndicator);
   }
 
+  function setupAffiliationCarousel() {
+    const viewport = document.querySelector('.affiliation-marquee');
+    const track = viewport.querySelector('.affiliation-track');
+    const original = track.firstElementChild;
+    const pauseButton = document.getElementById('affiliation-pause');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const loopDuration = 34_000;
+    let cycleWidth = 0;
+    let offset = 0;
+    let frame = 0;
+    let lastTime = 0;
+    let visible = false;
+    let hovered = false;
+    let paused = false;
+    let drag = null;
+
+    function moveBy(distance) {
+      offset = ((offset + distance) % cycleWidth + cycleWidth) % cycleWidth;
+      track.style.transform = `translateX(${-offset}px)`;
+    }
+
+    function resizeTrack() {
+      cycleWidth = original.getBoundingClientRect().width;
+      if (!cycleWidth) return;
+      const groups = Math.ceil(viewport.clientWidth / cycleWidth) + 1;
+      while (track.childElementCount > groups) track.lastElementChild.remove();
+      while (track.childElementCount < groups) {
+        const duplicate = original.cloneNode(true);
+        duplicate.setAttribute('aria-hidden', 'true');
+        track.append(duplicate);
+      }
+      moveBy(0);
+    }
+
+    function tick(time) {
+      if (lastTime) moveBy(Math.min(32, time - lastTime) * cycleWidth / loopDuration);
+      lastTime = time;
+      frame = requestAnimationFrame(tick);
+    }
+
+    function updateMotion() {
+      const canPlay = visible && cycleWidth > 0 && !paused && !drag && !hovered
+        && !reducedMotion.matches && !viewport.matches(':focus-visible');
+      if (canPlay && !frame) {
+        lastTime = 0;
+        frame = requestAnimationFrame(tick);
+      } else if (!canPlay && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }
+
+    function updateMotionPreference() {
+      pauseButton.hidden = reducedMotion.matches;
+      updateMotion();
+    }
+
+    viewport.classList.add('is-looping');
+    resizeTrack();
+    new ResizeObserver(() => {
+      resizeTrack();
+      updateMotion();
+    }).observe(viewport);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateMotion();
+    }).observe(viewport);
+    reducedMotion.addEventListener('change', updateMotionPreference);
+    updateMotionPreference();
+
+    pauseButton.addEventListener('click', () => {
+      paused = !paused;
+      pauseButton.setAttribute('aria-pressed', String(paused));
+      updateMotion();
+    });
+
+    viewport.addEventListener('pointerenter', event => {
+      hovered = event.pointerType === 'mouse';
+      updateMotion();
+    });
+    viewport.addEventListener('pointerleave', () => {
+      hovered = false;
+      updateMotion();
+    });
+    viewport.addEventListener('focus', updateMotion);
+    viewport.addEventListener('blur', updateMotion);
+
+    viewport.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0 || !cycleWidth) return;
+      drag = { id: event.pointerId, x: event.clientX };
+      viewport.setPointerCapture(event.pointerId);
+      viewport.classList.add('is-dragging');
+      updateMotion();
+    });
+    viewport.addEventListener('pointermove', event => {
+      if (drag?.id !== event.pointerId) return;
+      moveBy(drag.x - event.clientX);
+      drag.x = event.clientX;
+    });
+    viewport.addEventListener('lostpointercapture', event => {
+      if (drag?.id !== event.pointerId) return;
+      drag = null;
+      viewport.classList.remove('is-dragging');
+      updateMotion();
+    });
+    viewport.addEventListener('keydown', event => {
+      if (!cycleWidth || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+      event.preventDefault();
+      moveBy(cycleWidth / original.childElementCount * (event.key === 'ArrowRight' ? 1 : -1));
+      updateMotion();
+    });
+  }
+
   function setupEvents() {
     // Theme toggle
     document.getElementById('theme-toggle').addEventListener('click', () => {
@@ -1122,20 +1237,28 @@
       document.getElementById('portrait-fallback').hidden = false;
     });
 
-    // Scroll Progress Telemetry Bar + Experience Scroll-Drawn Spine
+    // Scroll progress, experience spine, and return-to-top control.
     const progressBar = document.getElementById('scroll-progress-bar');
-    window.addEventListener('scroll', () => {
+    const backToTop = document.getElementById('backToTop');
+    const footer = document.querySelector('.site-footer');
+    function updateScrollState() {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight > 0 && progressBar) {
+      if (docHeight > 0) {
         progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / docHeight))})`;
       }
+      backToTop.hidden = window.scrollY < 260 || footer.getBoundingClientRect().top < window.innerHeight - 12;
       updateExpSpineProgress();
-    }, { passive: true });
-
+    }
+    backToTop.addEventListener('click', () => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
+    });
+    window.addEventListener('scroll', updateScrollState, { passive: true });
     window.addEventListener('resize', () => {
       updateNavIndicator();
-      updateExpSpineProgress();
+      updateScrollState();
     }, { passive: true });
+    updateScrollState();
 
     const sections = ['intro', 'journey', 'projects', 'experience', 'education', 'skills', 'contact'];
     const observer = new IntersectionObserver((entries) => {
@@ -1158,6 +1281,7 @@
   async function init() {
     applyTheme(state.theme);
     setupEvents();
+    setupAffiliationCarousel();
 
     state.projects = EMBEDDED_FALLBACK.projects;
     state.experience = EMBEDDED_FALLBACK.experience;
