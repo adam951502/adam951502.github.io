@@ -1,10 +1,10 @@
-# portfolio-gemini-v1.2.1
+# portfolio-v1.3.0
 
-Interactive Graphic Interface, Scroll-Drawn Node Roadmaps & Mobile-First UI/UX update for `https://adam951502.github.io/portfolio-gemini-v1.2.1/`.
+Interactive portfolio and roadmaps, published at [Portfolio v1.3.0](https://adam951502.github.io/portfolio-v1.3.0/).
 
 ## Highlights
-- **Exact `portfolio-v1.1.0` Theme Palette**: Warm sand (`#f5efe8` / `#fffaf5`), terracotta (`#b76f47`), deep forest teal (`#22564b`), and dark espresso (`#15110f` / `#e1a072` / `#84c2b0`).
-- **2026 Design-Engineering Typography**: `Plus Jakarta Sans` + `Inter` + `JetBrains Mono` + `Noto Sans TC`, eliminating awkward Chinese orphan line breaks.
+- **Homepage palette**: Warm sand (`#f5efe8` / `#fffaf5`), terracotta (`#b76f47`), deep forest teal (`#22564b`), and dark espresso (`#15110f` / `#e1a072` / `#84c2b0`).
+- **Typography**: The Apple system font for English on Apple devices and Noto Sans TC for Traditional Chinese.
 - **Node Roadmap Architecture (Experience & Education)**:
   - **Experience Center-Spine Roadmap**: Alternating left/right cards on desktop with a scroll-drawn vertical spine, horizontal connector arms, non-wrapping compact date pills, track filters (`All` / `Industry & Founder` / `Research & Academic`), and clean left-rail layout on mobile.
   - **Education Horizontal 3-Node Roadmap**: Interactive 3-milestone horizontal track with school logo badges (`CGU`, `NTUST`, `Freiburg`), hover-reactive progress beam, and smooth `+` to `×` animated expansion.
