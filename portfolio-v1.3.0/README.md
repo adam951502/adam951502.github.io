@@ -12,4 +12,6 @@ Interactive portfolio and roadmaps, published at [Portfolio v1.3.0](https://adam
 
 ## Update the page
 
-Edit `style.css` or `app.js`, then run `npm run build:gemini` from the repository root. Commit the regenerated `index.html` with the source edits. The published HTML includes its first-render styles and runtime so the browser can start with one request. Fonts and icons load independently.
+See the [content editing guide](../README.md#editing-portfolio-content) for projects, experience, and bilingual copy. Run `npm run build:content` from the repository root to publish those edits in both portfolio versions.
+
+For layout or interaction changes, edit `style.css`, `app.js`, or the HTML outside the generated blocks and run `npm run build:gemini`. The published HTML includes the styles, runtime, and data needed at startup. Fonts and icons load independently.
