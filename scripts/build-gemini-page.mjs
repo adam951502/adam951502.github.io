@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 
-const directory = new URL("../portfolio-gemini-v1.2.1/", import.meta.url);
+const directory = new URL("../portfolio-v1.3.0/", import.meta.url);
 const pageUrl = new URL("index.html", directory);
 const page = await readFile(pageUrl, "utf8");
 const sources = [
@@ -25,10 +25,10 @@ for (const { marker, tag, filename } of sources) {
 
 if (process.argv.includes("--check")) {
   if (built !== page) {
-    console.error("The Gemini page is out of date. Run npm run build:gemini.");
+    console.error("The v1.3.0 portfolio page is out of date. Run npm run build:gemini.");
     process.exitCode = 1;
   } else {
-    console.log("Gemini startup assets are current.");
+    console.log("Portfolio v1.3.0 startup assets are current.");
   }
 } else {
   await writeFile(pageUrl, built);
