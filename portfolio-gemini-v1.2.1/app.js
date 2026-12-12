@@ -271,7 +271,9 @@
     const isChinese = state.lang === 'zh';
     document.documentElement.lang = isChinese ? 'zh-Hant' : 'en';
     document.getElementById('lang-toggle').setAttribute('aria-checked', String(isChinese));
-    document.getElementById('lang-label').textContent = isChinese ? '中' : 'EN';
+    const langLabel = document.getElementById('lang-label');
+    langLabel.lang = document.documentElement.lang;
+    langLabel.textContent = isChinese ? '中' : 'EN';
 
     const searchInput = document.getElementById('project-search');
     if (searchInput) {
